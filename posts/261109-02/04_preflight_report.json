@@ -1,10 +1,10 @@
 {
   "post_id": "261109-02",
   "gate": "preflight_gate.py (machine gate #1)",
-  "timestamp": "2026-11-09T05:09:08.768348+00:00",
+  "timestamp": "2026-11-09T06:49:22.956501+00:00",
   "slide_count": 9,
   "status": "PASS",
-  "content_hash": "a41827aeac60c687",
+  "content_hash": "87f1775b473bd79a",
   "checks": {
     "upstream_deliverables": "PASS",
     "title_length": "PASS (20 chars): 高申本算账｜10-25万大马新西兰读本科",

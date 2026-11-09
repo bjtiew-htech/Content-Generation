@@ -59,7 +59,7 @@ def audit_post(post_dir: str) -> bool:
     combined = text_md + "\n" + visible
 
     # 2. 标题
-    m = re.search(r"1\.\s*\*\*([^*]+)\*\*\s*\*\(Selected", text_md)
+    m = re.search(r"1\.\s*\*\*([^*]+)\*\*\s*[*_]\(Selected", text_md)
     if not m:
         record("title_length", ["text.md missing '1. **<TITLE>** *(Selected...)*'"])
     else:

@@ -1,10 +1,10 @@
 {
   "post_id": "261109-01",
   "gate": "preflight_gate.py (machine gate #1)",
-  "timestamp": "2026-11-09T05:09:06.979515+00:00",
+  "timestamp": "2026-11-09T06:51:14.620799+00:00",
   "slide_count": 9,
   "status": "PASS",
-  "content_hash": "38e3f6dd91890e0b",
+  "content_hash": "4d2e44b2a9f95fe4",
   "checks": {
     "upstream_deliverables": "PASS",
     "title_length": "PASS (20 chars): 本申硕捡漏｜双非75-80申澳洲八大清单",

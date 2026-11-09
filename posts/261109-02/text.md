@@ -1,8 +1,8 @@
 ### Long-Tail SEO Title Options (All <= 20 total chars, matched with Pair_U2 Day A):
 
-1. **高申本算账｜10-25万大马新西兰读本科** _(Selected - 20 chars total, symmetrical with Pair_U1)_
-2. **高申本算账｜10-25万大马新西兰本科** _(19 chars total)_
-3. **高三家长必看｜10-25万马新本科账单** _(20 chars total)_
+1. **高申本算账｜10-25万大马新西兰读本科** *(Selected - 20 chars total, symmetrical with Pair_U1)*
+2. **高申本算账｜10-25万大马新西兰本科** *(19 chars total)*
+3. **高三家长必看｜10-25万马新本科账单** *(20 chars total)*
 
 ---
 

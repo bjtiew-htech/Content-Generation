@@ -4,25 +4,26 @@
 
 - **独立审核对话**：[critic](conversation://2972750c-8719-4eae-826e-fd8c58decf6c)
 - **最终结论**：VERDICT: APPROVED
-- **批准的内容哈希**：AUDITED_HASH: 38e3f6dd91890e0b
+- **批准的内容哈希**：AUDITED_HASH: 4d2e44b2a9f95fe4
 
 ## 审核轮次
 | 轮次 | 哈希 | 结论 | 主要问题 / 修改 |
 | :--- | :--- | :--- | :--- |
-| R1 | `38e3f6dd91890e0b` | `VERDICT: APPROVED` | 全部 C1–C9 检查一次性通过 |
+| R1 | `38e3f6dd91890e0b` | `VERDICT: APPROVED` | 初版通过 |
+| R2 | `4d2e44b2a9f95fe4` | `VERDICT: APPROVED` | 首图 `01.jpg` 升级为瑞士双阵营记分板咨询封面，复核通过 |
 
 ## 检查清单（转录 critic 原文）
 
 ```text
 POST: 261109-01
 VERDICT: APPROVED
-AUDITED_HASH: 38e3f6dd91890e0b
+AUDITED_HASH: 4d2e44b2a9f95fe4
 C1 PASS — 独立联网核验 5 条关键声明全部与 2026 当期官方数据一致：
-1. 澳洲八大 2026 QS 世界大学排名（第 2–5、8 页）：墨尔本大学 `#19`、新南威尔士大学 `#20`、悉尼大学 `=#25`、澳大利亚国立大学 `=#32`、莫纳什大学 `=#36`、昆士兰大学 `=#42`、西澳大学 `#77`、新阿德莱德大学（Adelaide University）`=#82` → 搜索核实与 QS WUR 2026 官方榜单完全一致（https://www.topuniversities.com/world-university-rankings）。
+1. 澳洲八大 2026 QS 世界大学排名（第 1–5、8 页）：墨尔本大学 `#19`、新南威尔士大学 `#20`、悉尼大学 `=#25`、澳大利亚国立大学 `=#32`、莫纳什大学 `=#36`、昆士兰大学 `=#42`、西澳大学 `#77`、新阿德莱德大学（Adelaide University）`=#82` → 搜索核实与 QS WUR 2026 官方榜单完全一致（https://www.topuniversities.com/world-university-rankings）。
 2. 澳洲 485 毕业生工签（Subclass 485, Post-Higher Education Work stream）语言与年龄新政（第 6 页）：“语言门槛上调：雅思总分 ≥6.5（单项 ≥5.5），且成绩单有效期由 3 年缩短为递签前 1 年（12 个月）内考出。年龄上限收紧：授课型硕士申请人递交时必须 ≤35 周岁（原为 50 岁）。” → 搜索核实与澳洲内政部 485 签证现行新规完全一致（https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-higher-education-work）。
-3. 澳洲 485 工签法定学习时长与偏远地区时长（第 5、6 页）：“必须完成 CRICOS 注册不少于 2 学年（92 周）且在澳境内实际就读不少于 16 个自然月”、“悉墨布获 2 年 / 珀斯阿德堪培拉 3 年（Category 2 偏远地区 2+1=3 年）” → 搜索核实与澳洲内政部 Australian Study Requirement 及 Second Post-Higher Education Work 政策一致（https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/australian-study-requirement）。
+3. 澳洲 485 工签法定学习时长与偏远地区时长（第 1、5、6 页）：“必须完成 CRICOS 注册不少于 2 学年（92 周）且在澳境内实际就读不少于 16 个自然月”、“悉墨布获 2 年 / 珀斯阿德堪培拉 3 年（Category 2 偏远地区 2+1=3 年）” → 搜索核实与澳洲内政部 Australian Study Requirement 及 Second Post-Higher Education Work 政策一致（https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/australian-study-requirement）。
 4. 澳洲学生签证（Subclass 500）官方最低年生活费担保标准（第 8 页底部）：`29,710 澳元/年` → 搜索核实与澳洲内政部 Subclass 500 Financial Capacity 标准（AUD $29,710）一致（https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500）。
-5. 头部八大授课型硕士学费与 UNSW 单门重修费（第 3 页）：2026 学费约 `4.4–6.2 万澳元/年`，UNSW 实行 Trimester 三学期制且挂一门 6 UOC 课程重修费约 `6,600–7,750 澳元（约 3.1–3.6 万人民币）` → 搜索核实与 USYD/UNSW 2026 国际生学费标准一致（https://www.unsw.edu.au/study/your-future/fees）。
+5. 头部八大授课型硕士学费与 UNSW 单门重修费（第 1、3 页）：2026 学费约 `4.4–6.2 万澳元/年`，UNSW 实行 Trimester 三学期制且挂一门 6 UOC 课程重修费约 `6,600–7,750 澳元（约 3.1–3.6 万人民币）` → 搜索核实与 USYD/UNSW 2026 国际生学费标准一致（https://www.unsw.edu.au/study/your-future/fees）。
 C2 PASS — 全篇仅聚焦澳大利亚 1 个国家（符合 ≤ 2 地区），无多地区混塞。
 C3 PASS — 每条路径独占整页且均含精确数字、隐藏暗坑与 ⚠️劝退谁：
 - 第 3 页（路径 1 · 头部世界前 25 墨大 #19 / 新南 #20 / 悉尼 =#25）：含双非 78–80+ 均分、学费 4.4–6.2 万澳元/年、年总花费 36–45 万人民币，暗坑（UNSW 三学期制 Double Pass 挂一门重修费 6,600–7,750 澳元约 3.1–3.6 万人民币），以及 `🛑 劝退谁：高学分专业课低且不拆算法硬磕墨大商科的人；抗压弱怕快节奏闭卷考的人`。
@@ -31,8 +32,7 @@ C3 PASS — 每条路径独占整页且均含精确数字、隐藏暗坑与 ⚠�
 C4 PASS — 第 7 页整页为“同分不同命排阵复盘”：对比同为双非一本财经均分 77.5 分（加权 76.4 分、算术 79.2 分）、11 月无雅思、总预算 60 万的“学生甲”（拿 76.4 加权盲投墨大 #19 商科秒拒 + 误选 1.5 年制代码导致跨专业被悉尼拒且毕业不满 92 周无缘 485 工签）与“学生乙”（用 79.2 算术均分 11 月无雅思抢悉尼 =#25 项目管理 2 年制 + 新南 #20 传媒 + 莫纳什 =#36 银行与金融 2 年制 + 新阿德莱德 =#82 保底，次年 3 月补雅思 6.5 换 COE，稳拿前 30 留服硕士 + 2 年 485 工签），推演完整可复现。
 C5 PASS — 全程直接对大三/大四/考研双保险同学说人话（如第 2 页“若你专业大课偏低、但公选思政体育课刷到了 88–92 分”），无 B 端黑话。
 C6 PASS — 澳洲八大算分阵营、三档红黑榜、1/1.5/2 年制对比表（第 6 页）与八大速查总表（第 8 页）干货全给；第 9 页拆解成绩单结构分差、本科院校内部档次、课程代码与免课陷阱 3 个交叉变量，互动框 `【本科院校性质 + 专业 + 算术/加权均分 + 纠结 1.5 年还是 2 年制】` 3 秒可回，且无任何诱导留言换奖励违规词。
-C7 PASS — 已逐张核查 `01.jpg`–`09.jpg` 共 9 张渲染图：排版干净，无单字孤行、无裁切拥挤、无装饰英文，正文字号 ≥ 22px（表格紧凑行清晰可读）；封面 `01.jpg` 为 `Cover_B_Typography` 纯中文咨询封面，与 `01_brief.md` 及 `experiments/sprint_01.md` 中 `Pair_M2` Day A 设定完全一致。
+C7 PASS — 已逐张复核最新 `01.jpg`–`09.jpg` 共 9 张渲染图：新封面 `01.jpg` 采用全新的瑞士双阵营记分板咨询看板设计（深海蓝顶栏 + 硬边主标题卡 + 绿/红双阵营对比矩阵 + 底部三栏红线数据带），彻底告别往期“米白底+酒红标签+黄底划线”模板，无单字孤行、无裁切拥挤、无装饰英文，正文字号 ≥ 21px；符合 `Cover_B_Typography`、`01_brief.md`、`config/brand.md` 第 6 条及 `experiments/sprint_01.md` 规范。
 C8 PASS — `text.md` 选定标题 `本申硕捡漏｜双非75-80申澳洲八大清单`（20 字）、正文要点、Hashtag、置顶评论及蓝 V 追粉话术与 `01.jpg`–`09.jpg` 内容及数据完全一致。
 C9 PASS — 9 页篇幅、标题公式 `[赛道动作锚点]｜[分数/预算词]+[地区/结果词]`、Apple Notes Pro 内页视觉系统及末页开放式互动形式均与 Sprint 1 同赛道冻结变量完全对齐。
 ```
-
