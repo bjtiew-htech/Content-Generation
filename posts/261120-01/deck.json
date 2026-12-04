@@ -1,0 +1,305 @@
+{
+  "post_id": "261120-01",
+  "track": "masters",
+  "template": {
+    "master_style": "custom",
+    "cover_mode": "graphical",
+    "cover_variant": "A1_split_diptych",
+    "bg_texture": "ruled_paper",
+    "palette": "forest_slate",
+    "card_style": "soft_white",
+    "typo_style": "sans_marker",
+    "chrome_style": "ios_memo",
+    "theme": "forest_slate",
+    "body_style": "apple_notes"
+  },
+  "cover": {
+    "has_cover": true,
+    "bg_mode": "bg_image",
+    "font_key": "sans_heavy",
+    "color_layout": "quote_left",
+    "bg_color_key": "sage_jennie",
+    "underline_key": "pink_jennie",
+    "image_layout": "bottom_mag_left",
+    "topic_lines": [
+      "均分 <span class=\"hl-1\">80–83</span>",
+      "申新加坡硕士",
+      "三大梯队怎么捡漏？"
+    ],
+    "sub_verdict": "交表必带雅思 · 20–56万三档算分总账",
+    "has_image": true,
+    "masthead": {
+      "badge": "26Fall 新硕内参",
+      "column": "大熙教育 · 本申硕专栏",
+      "right_meta": ""
+    },
+    "kicker": "双非 80–83 分 · 考研双保险必存 · 按 1 SGD=5.21 CNY 实算",
+    "title_lines": [
+      "双非均分 <span class=\"hl-1\">80–83</span>",
+      "申 <span class=\"hl-2\">新加坡硕士</span>",
+      "三大梯队怎么捡漏？"
+    ],
+    "verdict": {
+      "one_liner_html": "打破“无雅思先占坑”幻想！新加坡公立交表必带雅思，按预算与留新意愿三大梯队对号入座：",
+      "pills": [
+        {
+          "label": "🇸🇬 公立梯队：NUS #8 / NTU #12 / SMU =#511",
+          "verdict": "1年总花 32–56万 · 毕业享 1年求职 LTVP",
+          "tone": "green"
+        },
+        {
+          "label": "🏫 澳洲分校：科廷 #183 / JCU #440",
+          "verdict": "8–12个月 20–38万 · 中留服正规认证",
+          "tone": "amber"
+        }
+      ]
+    },
+    "media": {
+      "frame_style": "gallery_white",
+      "show_badges": true,
+      "slots": [
+        {
+          "id": "left",
+          "src": "./cover_sg_public.jpg",
+          "label": "🇸🇬 新加坡公立大学群",
+          "badge": "NUS #8 / NTU #12 / SMU",
+          "zoom": 1.0,
+          "pan_x": 50,
+          "pan_y": 50,
+          "brightness": 100,
+          "contrast": 100,
+          "warmth": 0,
+          "saturation": 100
+        },
+        {
+          "id": "right",
+          "src": "./cover_sg_branch.jpg",
+          "label": "🏫 澳洲名校新加坡分校",
+          "badge": "8–12个月 20–38万",
+          "zoom": 1.0,
+          "pan_x": 50,
+          "pan_y": 50,
+          "brightness": 100,
+          "contrast": 100,
+          "warmth": 0,
+          "saturation": 100
+        }
+      ]
+    },
+    "footer": {
+      "left": "大熙教育 · 本申硕专栏",
+      "right": "右滑看完整拆解 →"
+    }
+  },
+  "slides": [
+    {
+      "id": "xhs-02",
+      "top_left": "01 · 底层规则",
+      "top_mid": "",
+      "title_html": "双非 80–83 分申新加坡硕士，为什么全拒？<br>先看清 <span class=\"hl-yellow\">交表必带雅思 + 三大梯队</span> 真相！",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "🚨 底层铁律一：新加坡公立无“无雅思先拿 Con-Offer”！",
+          "body_html": "• <b>NUS（QS #8）&amp; NTU（QS #12）</b> 明确要求在申请截止日前上传有效期内（2 年）的合格雅思或托福；缺语言单的网申直接判为 <b>Incomplete 不予审理</b>（SMU 亦要求材料截止前补齐且拒收雅思单科重考 OSR 与多邻国）。<br>• <b>全额自费现实</b>：新加坡授课型硕士极少有政府津贴，国际生普遍自费（23.4–40.4 万仅学费）！"
+        },
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "🧭 底层铁律二：双非 80–83 分必须精准切分「三大梯队」",
+          "body_html": "• <b>冲刺梯队（NUS #8 / NTU #12 冷门交叉缝隙）</b>：放弃热门金融/纯 CS 陪跑池，靠高核心课均分与对口实习切入工程管理、材料、环境或教育自费交叉。<br>• <b>主力梯队（SMU =#511 / SUTD #519 / SUSS）</b>：公立实务名校，面试与实习权重极高。<br>• <b>保底梯队（科廷新加坡 #183 / JCU #440）</b>：澳洲总校直属分校，8–12 个月总花 20–38 万拿留服认证。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-03",
+      "top_left": "02 · 新二冲刺",
+      "top_mid": "",
+      "title_html": "双非 80–83 分还能进 <span class=\"hl-yellow\">NUS（QS #8）/ NTU（QS #12）</span> 吗？<br>绕开纯商铁壁，主攻 <span class=\"hl-green\">理工交叉与自费通道</span>！",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 可冲刺缝隙方向（注：新二官网未设固定双非数字线，属综合审理）",
+          "body_html": "• <b>避雷区</b>：NUS/NTU 商学院热门金融、管理及纯 CS 实质扎堆 985/211 高均分（85+）与高 GMAT/GRE，双非 80–83 硬撞极易陪跑。<br>• <b>缝隙区</b>：<b>工程管理、土木/机械/海事工程、环境可持续、应用语言学（NTU NIE）</b>等重看本科专业核心课成绩（82–85+）+ 对口实习/科研 + 合格雅思 <b>6.5–7.0</b>（或 GRE 320+）的交叉项目！"
+        },
+        {
+          "type": "card",
+          "accent": "blue",
+          "badge": "💰 2026/27 新二授课型硕士真实总账（含 9% GST · 1 SGD=5.21 CNY）",
+          "body_html": "• <b>学费账</b>：NUS/NTU 理工交叉自费学费约 <b>45,000–58,860+ SGD（23.4–30.7 万+ RMB）</b>；商科与数据方向普遍达 <b>52,000–77,608 SGD（27.1–40.4 万 RMB）</b>。<br>• <b>生活账与总账</b>：授课型硕校内宿位极少，校外组屋/公寓中等开支约 <b>8.8–15.6 万/年</b> → <span class=\"hl-yellow\">一年总花费实际需 32 万–56 万 RMB！</span>"
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "⚠️ 隐藏暗坑与买方劝退画像：",
+          "body_html": "缺合格雅思无条件退审；校外组屋单间月租 800–1,800 新币起步易低估。<br><b>🛑 劝退谁</b>：总预算死卡 25 万以内以为公立有津贴的人；1 月底前考不出雅思 6.5 还想裸投的人。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-04",
+      "top_left": "03 · 公立实务",
+      "top_mid": "",
+      "title_html": "为什么很多 80–83 分双非转投 <span class=\"hl-yellow\">SMU / SUTD / SUSS</span>？<br>公立雇主认可度 + <span class=\"hl-green\">全英面试突围</span> 真账！",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "🏛️ 新加坡管理大学（SMU · QS =#511）：双非实习党友好公立仓",
+          "body_html": "• <b>优势与突围点</b>：SMU 是新加坡 6 所公立大学之一，商科/商业信息技术（MITB）/应用金融本地雇主声誉极强，且在工签 <b>COMPASS 学历项自动拿满分 20 分</b>！招生极看重<b>实习含金量与全英面试</b>，支持 GMAT/GRE 或校内 <b>SMUAT</b> 入学考。<br>• <b>2026 学费与总账</b>：MITB/MiM/MAF 学费约 <b>52,000–59,950 SGD（27.1–31.2 万 RMB）</b>，连生活费一年总账 <b>36–47 万 RMB</b>。"
+        },
+        {
+          "type": "card",
+          "accent": "blue",
+          "badge": "🔧 新科大（SUTD #519）&amp; 新跃社科大（SUSS · 未上榜但公立同权）",
+          "body_html": "• <b>SUTD</b>：偏重设计与工程科技，学费约 <b>41,450–54,500 SGD（21.6–28.4 万）</b>，一年总花 <b>30–44 万</b>。<br>• <b>SUSS</b>：6 所公立之一，国际非津贴硕士主流约 <b>33,000–40,000 SGD（17.2–20.8 万，未含 GST）</b>，一年总花 <b>26–37 万</b>，且<b>设有全中文管理/金融科技硕士（免雅思）</b>！"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "⚠️ 隐藏暗坑与买方劝退画像（QS 排名机筛死线）：",
+          "body_html": "虽属新加坡本地优质公立并享 1 年求职 LTVP，但按 QS WUR 2026 口径 SMU 为 <b>=#511</b>、SUTD <b>#519</b>、SUSS 未上榜。<br><b>🛑 劝退谁</b>：回国瞄准强卡“QS 世界前 100/200”的国内定向选调生或头部券商总部网申党。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-05",
+      "top_left": "04 · 澳洲分校",
+      "top_mid": "",
+      "title_html": "20–38 万拿 <span class=\"hl-yellow\">澳洲总校硕士学位</span>？<br>看清科廷新加坡 &amp; JCU <span class=\"hl-green\">省钱与认证边界</span>！",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "🏫 科廷大学新加坡校区（母校 QS #183）：8–12 个月极速省钱仓",
+          "body_html": "• <b>学制与学费（含 9% GST）</b>：国际商务 MIB/供应链标准仅 <b>8 个月（2 学期）</b>，学费 <b>27,904 SGD（约 14.5 万 RMB）</b>，连生活费总花仅 <b>20.3–25.0 万</b>；无商科背景加读 4 个月 GC 凑满 <b>12 个月</b>，学费约 <b>41,856 SGD（约 21.8 万）</b>，一年总花 <b>28–37 万</b>。双非常规 60–70%+、雅思 <b>6.5(6.0)</b> 可申。"
+        },
+        {
+          "type": "card",
+          "accent": "blue",
+          "badge": "🌴 詹姆斯库克大学新加坡校区（JCU · 母校 QS #440 · EduTrust 星级）",
+          "body_html": "• <b>学制与学费</b>：<b>12 个月 MBA</b> 学费 <b>43,164 SGD（约 22.5 万 RMB）</b>，一年总花 <b>31.3–38.1 万</b>；<b>16 个月 MIT（IT 硕士）</b> 学费 <b>59,819.20 SGD（约 31.2 万）</b>，总花 <b>43–52 万</b>。"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "⚠️ 中留服认证真话与劝退画像：",
+          "body_html": "• <b>认证真相</b>：两校均获中留服正规认证（须实体全日制出境就读），毕业证由澳洲母校颁发不写分校，<b>但中留服认证书会客观体现新加坡就读校区属性</b>；且分校毕业<b>无 1 年求职 LTVP</b>（仅 30–89 天短期停留）！<br><b>🛑 劝退谁</b>：冲省定向选调/卡 QS 前百大厂者；幻想读完分校轻松留新拿高薪 EP 者。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-06",
+      "top_left": "05 · 工签红线",
+      "top_mid": "",
+      "title_html": "新加坡毕业没有英澳式 <span class=\"hl-yellow\">开放工签</span>！<br>算清 <span class=\"hl-green\">1 年求职 LTVP</span> 与 2027 EP 涨薪红线！",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["对比维度", "公立 6 校 (NUS/NTU/SMU/SUTD/SUSS/SIT)", "澳洲直属分校 (科廷新加坡 / JCU 新加坡)"],
+          "rows": [
+            { "tone": "green", "cells": ["毕业求职缓冲期", "<span style=\"color:#065F46;font-weight:800;\">可申 ICA 1 年不可续签 LTVP</span>（仅居留找工，不可直接工作）", "<span style=\"color:#DC2626;font-weight:800;\">✖ 不纳入常规 IHL LTVP</span>（取消学生签后仅约 30–89 天 STVP）"] },
+            { "tone": "normal", "cells": ["COMPASS 学历项 (C2)", "<span style=\"color:#065F46;font-weight:800;\">自动入选认可名校名单获 20 分</span>", "非百强分校常规学历通常获 <b>10 分</b>（需满总分 40 分）"] },
+            { "tone": "alt", "cells": ["EP 最低月薪 (2026 现行)", "一般行业 <b>5,600 SGD/月（2.92万）</b>", "金融服务业 <b>6,200 SGD/月（3.23万）</b>起（随年龄递增）"] },
+            { "tone": "red", "cells": ["2027-01-01 新门槛", "<span style=\"color:#DC2626;font-weight:800;\">一般行业调升至 6,000 SGD（3.13万）</span>", "<span style=\"color:#DC2626;font-weight:800;\">金融服务业调升至 6,600 SGD（3.44万）</span>（新申请适用）"] }
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "🚨 租房现金流与留新现实账：",
+          "body_html": "新加坡没有“毕业直接给 2 年自由找工签”的政策！拿到 Offer 仍须雇主为你担保申请 EP 且薪资达标（2027 年起 6,000/6,600 新币起）。普通双非若想留新，务必入学首月即启动实习与本地求职！"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-07",
+      "top_left": "06 · 同分推演",
+      "top_mid": "",
+      "title_html": "同为双非 81.5 分 · 雅思 6.5 · 预算 38 万：<br>为什么甲 <span style=\"color:#DC2626;\">全拒滑档</span>，乙 <span class=\"hl-green\">稳拿硕士 + 留服</span>？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "✖ 学生甲（死磕新二热门商科 → 全拒并错过次年春招窗口）",
+          "body_html": "• <b>误判</b>：轻信“81.5+ 雅思 6.5 稳申新二商科”，无 GMAT 硬投 NUS 管理学/金融学（学费 32–40 万+且加生活费超 45 万）与 NTU 热门商科。<br>• <b>结果</b>：985/211 85+ 扎堆竞争下 1 月底陆续收拒信；又没备保底方案，被迫空等一年或临时高价补申水硕！"
+        },
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 学生乙（阶梯配阵：NTU/NUS 交叉冲刺 + SMU 面试 + 科廷保底）",
+          "body_html": "• <b>第 1 步（冲刺+主攻）</b>：放弃 NUS 热门纯金，用两段对口互联网商业分析实习冲 <b>NTU/NUS 非纯商工程管理交叉</b>，并加考 SMUAT 主攻 <b>SMU 商业信息技术（MITB）</b>，靠全英面试拿下 SMU 公立录取（总花约 38 万，含 1 年 LTVP）。<br>• <b>第 2 步（极限保底预案）</b>：若未能拿下公立，则无缝启动 <b>科廷新加坡 12 个月硕士（28–35 万）</b> 拿中留服认证硕士，准时衔接国内秋招！"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-08",
+      "top_left": "07 · 速查总表",
+      "top_mid": "",
+      "title_html": "2026 新加坡硕士 <span class=\"hl-yellow\">QS · 均分 · 总账 · 工签</span> 总表",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["院校梯队 (2026 QS)", "双非 80–83 策略", "1年总账 (含租房)", "语言硬要求", "工签 / 留服 / 选调边界"],
+          "rows": [
+            { "tone": "green", "cells": ["NUS (#8) / NTU (#12)", "主攻理工/教育交叉", "<b>32–56 万</b>", "交表必带 6.5–7.0", "1年 LTVP + COMPASS 20分 · 强校招"] },
+            { "tone": "normal", "cells": ["SMU (=#511)", "实习+GMAT/SMUAT面试", "<b>36–47 万</b>", "6.5–7.0 (拒OSR)", "1年 LTVP + 20分 · 选调受QS排名限制"] },
+            { "tone": "alt", "cells": ["SUTD (#519) / SUSS", "工科设计 / 中文项目", "<b>26–44 万</b>", "英文6.5 / 中文免", "1年 LTVP + 20分 · 公立同权"] },
+            { "tone": "normal", "cells": ["科廷新加坡 (母校 #183)", "60–70%+ 快速衔接", "<b>20.3–37 万</b>", "雅思 6.5 (6.0)", "<span style=\"color:#DC2626;\">无 LTVP</span> + 10分 · 认证标新加坡校区"] },
+            { "tone": "alt", "cells": ["JCU 新加坡 (母校 #440)", "60–70%+ 12–16个月", "<b>31.3–52 万</b>", "雅思 6.5 (6.0)", "<span style=\"color:#DC2626;\">无 LTVP</span> + 10分 · EduTrust 星级认证"] }
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💡 新加坡网申时间窗与「公立 + 分校」双梯度排阵提醒：",
+          "body_html": "NUS/NTU/SMU 主轮次多在 11–1 月集中截止且<b>交表必须带合格雅思/托福</b>；若 1 月底前语言或均分卡线，可用<b>每年三季滚动开学的科廷新加坡（2/7/11 月）或 JCU 新加坡（1/5/9 月）</b>做无缝保底衔接，避免滑档空窗一年！"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-09",
+      "top_left": "08 · 决策边界",
+      "top_mid": "",
+      "kicker_html": "⚠️ 为什么同样均分 81，有人进 NTU/SMU，有人连面试都拿不到？",
+      "title_html": "决定双非 80–83 申新加坡的 <span class=\"hl-yellow\">3 个交叉变量</span>：<br>差一项条件，选校梯队与归宿就完全不同！",
+      "lead_html": "1. <b>语言与标化出分时间</b>：NUS/NTU 无合格雅思直接判不全不审；SMU 必须啃下全英面试与 GMAT/SMUAT。<br>2. <b>本科核心课与实习匹配度</b>：专业课 83+ 且带 2 段对口大厂实习，才能敲开新二冷门交叉与 SMU 大门。<br>3. <b>回国选调 vs 留新求职冲突</b>：要国内强卡排名的定向选调就别碰 #511/分校；要低预算快速拿留服硕士才选科廷/JCU。",
+      "blocks": [
+        {
+          "type": "cta_box",
+          "prompt_html": "💬 大家目前在规划新加坡硕士时，最纠结哪一个梯队？欢迎评论区聊聊：",
+          "pill_text": "【本科性质 + 专业 + 均分 + 雅思/六级 + 预算与去向】",
+          "examples": [
+            "📌 <b>处境 1</b>：「双非一本商科 + 均分82 雅思6.5 + 有2段实习想看NTU交叉还是SMU」",
+            "📌 <b>处境 2</b>：「公办二本工科 + 均分80 暂无雅思 + 预算35万内想冲公立还是科廷」",
+            "📌 <b>处境 3</b>：「独立学院管理 + 均分79 + 想低预算一年拿留服硕士回国考编」"
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "green",
+          "title_html": "💡 买方备忘录（建议先点 ⭐ 收藏本帖防刷走）：",
+          "body_html": "新加坡公立网申讲究“带齐语言早投早审”，千万别等到 1 月截止前才临时考雅思！欢迎同分段同学在评论区一起交流选校定校思路！"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    }
+  ]
+}

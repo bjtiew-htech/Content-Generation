@@ -1,0 +1,302 @@
+{
+  "post_id": "261204-02",
+  "track": "undergrad",
+  "template": {
+    "master_style": "custom",
+    "cover_mode": "text",
+    "cover_variant": "B1_swiss_duel",
+    "bg_texture": "blueprint_grid",
+    "palette": "cornell_oxford",
+    "card_style": "left_accent_note",
+    "typo_style": "sans_marker",
+    "chrome_style": "academic_bar",
+    "chrome_density": "minimal",
+    "body_style": "cornell_grid",
+    "typo": {
+      "title_px": 47,
+      "body_px": 23,
+      "spacing_scale": 1,
+      "table_px": 21
+    }
+  },
+  "cover": {
+    "has_cover": true,
+    "has_image": false,
+    "bg_mode": "bg_color",
+    "font_key": "serif_editorial",
+    "color_layout": "editorial_frame",
+    "bg_color_key": "british_racing",
+    "underline_key": "marker_yellow",
+    "topic_lines": [
+      "<span class=\"hl-1\">A-Level</span> 英港联申：",
+      "2027 截止·中文排雷",
+      "与 <span class=\"hl-2\">押金博弈</span> 全清单"
+    ],
+    "sub_verdict": "英国 1/13 UCAS 死线 vs 香港涨学费+两万押金 · 按 1 GBP=8.67 / 1 HKD=0.85 实算",
+    "masthead": {
+      "badge": "27Fall 英港联申",
+      "column": "大熙教育 · 高申本专栏",
+      "right_meta": ""
+    },
+    "title_lines": [
+      "A-Level 英港联申：",
+      "2027 截止·中文排雷",
+      "与押金博弈全清单"
+    ],
+    "verdict": {
+      "one_liner_html": "避开中文 A-Level 无效凑门、UCAS 志愿错配与港校连环押金沉没成本！"
+    },
+    "footer": {
+      "left": "大熙教育 · 高申本专栏",
+      "right": "右滑看完整拆解 →"
+    },
+    "typo": {
+      "scale": 1,
+      "line_height": null,
+      "letter_spacing": 0.01
+    }
+  },
+  "slides": [
+    {
+      "id": "xhs-02",
+      "top_left": "01 · 底层规则",
+      "top_mid": "",
+      "title_html": "A-Level 英港联申最怕哪两个坑？<br><span class=\"hl-yellow\">文书机制错位</span> + <span class=\"hl-green\">中文科目排雷</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "📝 误区一：拿英国 UCAS 文书硬套香港 Non-JUPAS",
+          "body_html": "• <b>英国 UCAS</b>：2026 起改为 <b>3 个结构化问题</b>（总计 4,000 字符、每题 ≥350），5 志愿共用 1 份，非临床多数无面试<br>• <b>香港 Non-JUPAS</b>：分项目独立网申且高度依赖 <b>全英单面/群面筛选</b>，不备面试主轮极易被刷"
+        },
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "🚨 误区二：靠「中文 A-Level」凑 3 门主科或冲全奖",
+          "body_html": "• <b>英国红线</b>：<br>◦ <b>LSE</b>：明确排除母语 A-Level 作为传统学术主科<br>◦ <b>UCL / Imperial</b>：理工经金核心 3 门不视母语中文为强学术主科（仅作第 4 门）<br>◦ <b>爱丁堡</b>：明确中文不能替代英语或满足常规主科要求<br>• <b>香港红线</b>：<b>HKU 与 PolyU</b> 入学奖学金白纸黑字排除语言/中文科目，用中文凑 4A*–5A* 拿不到顶档全奖"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-03",
+      "top_left": "02 · 英国UCAS",
+      "top_mid": "",
+      "title_html": "2027 UCAS 冲刺：<span class=\"hl-yellow\">1 月 13 日</span> 死线、<br>G5 王爱曼华 <span class=\"hl-green\">3 年真账与 PSW 缩水</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "📅 2027 节点与 3 年/4 年总账（1 GBP ≈ 8.67 CNY）",
+          "body_html": "• <b>主轮平等考虑截止</b>：<b>2027-01-13 18:00（英国时间）</b>（牛剑 10/15 已过；Extra 2/25；Clearing 7/2）<br>• <b>伦敦名校 3 年制</b>：<br>◦ <b>学费与生活费</b>：Imperial #2 / UCL #9 / LSE #56 / KCL #31 年总计 £46k–£71k+，3 年合计 <b>119.6万–184.7万+ CNY</b><br>◦ <b>UKVI 存款新线</b>：2026-11-30 起伦敦地区生活费证明涨至 <b>£1,570/月</b>（9 个月 £14,130）<br>• <b>非伦敦英格兰 & 爱丁堡</b>：<br>◦ <b>曼大 #35 / 布里斯托 #51 / 华威 #74（3 年）</b>：主流总账 <b>97.5万–134.0万 CNY</b>（曼大高费工科可达 158.7万）<br>◦ <b>爱丁堡（#34 · 4 年制）</b>：4 年合计 <b>144.3万–190.4万 CNY</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "⚠️ 隐藏暗坑与买方劝退画像：",
+          "body_html": "• <b>暗坑</b>：<br>◦ <b>PSW 工签缩水</b>：2027-01-01 起递交的毕业生工签由 2 年缩至 <b>18 个月</b><br>◦ <b>笔试前置</b>：冲 Imperial/LSE/UCL 理工经金法漏报 <b>TMUA / ESAT / LNAT</b> 直接出局<br>• <b>🛑 劝退谁</b>：漏考必须入学笔试硬塞 G5、或指望靠 2 年 PSW 慢熬留英工签的家庭"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-04",
+      "top_left": "03 · 英国实操",
+      "top_mid": "",
+      "title_html": "英国 <span class=\"hl-yellow\">进阶数学、重考与放榜</span>：<br>守住 <span class=\"hl-green\">双志愿不滑档</span> 的三条硬规",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "📐 进阶数学（Further Maths）与重考（Resit）红线",
+          "body_html": "• <b>进阶数学要求</b>：<br>◦ <b>Imperial / UCL</b>：CS、工程、数学、物理高度优先或硬要求（本校不开须推荐信说明）<br>◦ <b>LSE</b>：经济、数经、金融高度重视<br>• <b>重考（Resit）禁区</b>：<br>◦ <b>明确拒重考</b>：Imperial 医科与生科、UCL 数学及部分 CS/工科、KCL 法律<br>◦ <b>偏好首考/严审</b>：LSE 偏好单次出分；曼大与爱丁堡非临床高竞争专业严审"
+        },
+        {
+          "type": "card",
+          "accent": "blue",
+          "badge": "🛡️ 8 月放榜安全网与 3+1 学制红利",
+          "body_html": "• <b>Firm vs Insurance</b>：保底（Insurance）须比主志愿（Firm）低出 <b>1–2 个等级梯度</b>，防 8 月掉档进 Clearing<br>• <b>时间红利</b>：英格兰 <b>3 年本科 + 1 年硕士（3+1）</b> 比传统 4+1 早一年拿齐硕士"
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "⚠️ 隐藏暗坑与买方劝退画像：",
+          "body_html": "• <b>暗坑</b>：AS 实考虚弱或带多门重考，却把 5 个志愿全压高门槛校，8 月大考极易双落空<br>• <b>🛑 劝退谁</b>：无视重考禁区与等级梯度、只凭虚高预估分全冲顶校的学生"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-05",
+      "top_left": "04 · 香港港三",
+      "top_mid": "",
+      "title_html": "港前三 2027 真账：<span class=\"hl-yellow\">学费涨破 20 万</span><br>与 <span class=\"hl-green\">4A*–5A* 入学奖学金</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🏛️ 港前三 Non-JUPAS 截止、门槛与奖学金",
+          "body_html": "• <b>2027 截止窗口</b>：<br>◦ <b>CUHK（#32）</b>：常规主轮 <b>2027-01-07</b> 截止<br>◦ <b>HKU（#11）/ HKUST（#44）</b>：11 月底首轮后滚动评审（至 2027-08-25 / 06-30）<br>• <b>A-Level 梯度</b>：HKU 下限 <b>BBB–ABB</b>（热门 A*A*A–3A*1A）；CUHK 高竞争 AAA–A*A*A；HKUST 常规 ABB 至 A*A*A<br>• <b>入学奖学金（排除中文/语言）</b>：<br>◦ <b>5A* 档</b>：HKU 全额学费（部分学院奖 HK$200k）；CUHK 最高合计 <b>HK$410k（34.9万）</b>；HKUST 可续签全额+津贴<br>◦ <b>4A* 档</b>：HKUST 与 CUHK 常获可续签全额学费减免"
+        },
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "💸 2027/28 涨价与 4 年外宿总账（1 HKD ≈ 0.85 CNY）",
+          "body_html": "• <b>新学年学费</b>：<br>◦ <b>HKU</b>：非 STEM 涨至 <b>HK$250k/年（21.25万）</b>、STEM <b>HK$280k/年（23.80万）</b><br>◦ <b>HKUST / CUHK</b>：科大涨至 <b>HK$260k/年（22.10万）</b>；港中大 26/27 为 HK$214k（27/28 呈上调趋势）<br>• <b>4 年连外宿总账</b>：约 <b>97.2万–136.0万 CNY</b>（CUHK 调价后实际下限预计近 110万+）"
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "⚠️ 隐藏暗坑与买方劝退画像：",
+          "body_html": "• <b>暗坑</b>：早轮 Con-Offer 常在英国放榜前催交不可退押金（HKU/HKUST 各 <b>HK$20,000</b>，CUHK HK$5,000）<br>• <b>🛑 劝退谁</b>：预算死卡 90 万内且够不上奖学金线、或抗拒高强度全英面试者"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-06",
+      "top_left": "05 · 港五与IANG",
+      "top_mid": "",
+      "title_html": "港理工 / 港城大保底与 <span class=\"hl-yellow\">IANG 工签</span>：<br>算清 <span class=\"hl-green\">外宿成本</span> 与 <span class=\"hl-yellow\">7 年永居</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "🏫 港理工（PolyU #54）& 港城大（CityUHK #63）2027 保底仓",
+          "body_html": "• <b>截止与门槛</b>：<br>◦ <b>CityUHK</b>：常规主轮 <b>2027-01-15</b>（3 AL 及格并达先修要求）<br>◦ <b>PolyU</b>：主轮 <b>2027-02-11</b>（常规 3 门 <b>BBB+</b>）<br>• <b>奖学金（排除中文）</b>：<br>◦ <b>PolyU</b>：<b>5A*</b> 享全额学费 + 每年 HK$60k（5.1万）生活津贴；<b>4A*</b> 享全额 + HK$15k/年<br>◦ <b>CityUHK</b>：4A*–5A* 自动评审可续签全奖<br>• <b>2027/28 涨价与 4 年总账</b>：CityU 标准学费涨至 <b>HK$240k/年（20.40万）</b>；叠大二至大四外宿月租 HK$6,500–10,000+，两校 4 年总账 <b>92.4万–122.4万 CNY</b>（CityU 口径 106.0万–122.4万）"
+        },
+        {
+          "type": "card",
+          "accent": "blue",
+          "badge": "🪪 2 年无条件 IANG + 7 年永居（PR）",
+          "body_html": "• <b>24 个月无条件逗留</b>：毕业 6 个月内申 IANG 无需先拿雇主 offer，自由求职创业<br>• <b>7 年永居累计</b>：<b>4 年本科</b>全额计入 7 年连续通常居住（4 年读书 + 3 年受雇即可申 PR）"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "⚠️ 隐藏暗坑与买方劝退画像：",
+          "body_html": "• <b>暗坑</b>：PolyU 与 CityU 押金均 <b>HK$20,000 不可退不可转让</b>，占 2–3 校白亏 3.4万–5.1万；PR 须后 3 年在港受雇<br>• <b>🛑 劝退谁</b>：以为城大/理工仍低价、或幻想不用在港工作就能躺拿永居的家庭"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-07",
+      "top_left": "06 · 家庭推演",
+      "top_mid": "",
+      "title_html": "同为 4 门底子（含中文）+ 雅思 7.0 · 预算 140 万：<br>甲 <span style=\"color:#DC2626;\">白亏 5.1 万押金</span> vs 乙 <span class=\"hl-green\">英港双稳收</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "✖ 家庭甲（数学/经济/物理/中文 4 门 · 把中文当主力 + 盲交 3 份押金）",
+          "body_html": "• <b>误判</b>：错把母语中文当第 3 门学术核心（放松物理且未报 TMUA），1/13 前 5 个 UCAS 全冲顶且无保底梯度；又因恐慌连交 <b>HKU + HKUST + PolyU 三笔 HK$20,000</b> 不可退押金<br>• <b>结果</b>：LSE/UCL 因中文排除与缺笔试落空、8 月险进 Clearing，港校押金沉没 <b>HK$60,000（约 5.1 万 CNY）</b>"
+        },
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 家庭乙（同为 4 门起点 · 剔除中文依赖 + 单押主轮）",
+          "body_html": "• <b>策略</b>：提前剔除中文依赖，死守 <b>数学/经济/物理</b> 3 门纯学术主科并考出 TMUA；1/13 前按 <b>2冲2稳1保</b> 交齐 UCAS（拉开 Firm/Insurance 梯度）；香港在 1/7 前单押 <b>CUHK（押金仅 HK$5,000）</b> 或仅留 1 所 PolyU<br>• <b>结果</b>：140 万内稳落 <b>非伦敦英本 3 年制（97.5–134万）</b> 或 <b>港校 4 年 + 24 个月 IANG</b>，零浪费押金"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-08",
+      "top_left": "07 · 速查总表",
+      "top_mid": "",
+      "title_html": "2027 A-Level 英港联申 <span class=\"hl-yellow\">4 维速查总表</span>",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "阵营与 2027 截止",
+            "总花费 (RMB)",
+            "门槛与奖学金",
+            "工签与关键避坑"
+          ],
+          "rows": [
+            {
+              "tone": "navy",
+              "cells": [
+                "英国伦敦 G5+KCL<br>#2/#9/#31/#56 · <b>UCAS 1/13</b>",
+                "伦敦 3 年<br><b>120–185万+</b>",
+                "3 门纯学术(排中文)<br>重进阶数学与笔试",
+                "18个月 PSW<br>部分专业拒重考"
+              ]
+            },
+            {
+              "tone": "green",
+              "cells": [
+                "英国非伦敦名校<br>曼#35/布#51/华#74 · <b>UCAS 1/13</b>",
+                "非伦敦 3 年<br><b>97.5–134万</b>",
+                "拉开 Firm/Insurance<br>1–2 个等级梯度",
+                "爱丁堡(#34)4年 144–190万<br>18个月 PSW"
+              ]
+            },
+            {
+              "tone": "alt",
+              "cells": [
+                "香港港前三 (#11/#32/#44)<br>CUHK <b>1/7</b> · 港大/科大滚动",
+                "4 年<br><b>97.2–136.0万</b>",
+                "BBB–A*A*A<br>4A*–5A*(排中文)冲全奖",
+                "24月 IANG + 7年 PR<br>HKU/UST 押金 2万 HKD"
+              ]
+            },
+            {
+              "tone": "normal",
+              "cells": [
+                "港理工 & 城大 (#54/#63)<br>城大 <b>1/15</b> · 理工 <b>2/11</b>",
+                "4 年<br><b>92.4–122.4万</b>",
+                "3AL及格 / BBB+<br>4A*–5A*(排中文)奖学金",
+                "大二起外宿成本高<br>押金 2万 HKD 不退"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💡 汇率与时间差提醒（1 GBP=8.67 / 1 HKD=0.85）：",
+          "body_html": "• <b>总账接近</b>：2027 港校普遍涨价，4 年连外宿总账（92.4–136.0 万）已贴近英国非伦敦 3 年制<br>• <b>押金秩序</b>：港校多校占坑押金不可退，务必排好主次顺序再交钱"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-09",
+      "top_left": "08 · 决策边界",
+      "top_mid": "",
+      "kicker_html": "⚠️ 同样一份 A-Level 预估分，为什么不同家庭去向完全不同？",
+      "title_html": "决定「主攻英国」还是「主落香港」的 <span class=\"hl-yellow\">3 个变量</span>",
+      "lead_html": "1. <b>中文与重考干净度</b>：去掉中文 A-Level 后是否还有 3 门硬核学术科？是否踩中 Imperial/UCL/KCL 重考红线？<br>2. <b>全英面试与 4A* 奖学金</b>：港校重面试表现，若稳冲 4A*–5A*（不含中文）可直接免掉 80 万+ 学费。<br>3. <b>就业偏好与预算线</b>：英国 3 年省 1 年时间但 PSW 缩至 18 个月；香港 4 年学费看涨但 24 个月 IANG 可接 7 年永居。",
+      "blocks": [
+        {
+          "type": "cta_box",
+          "prompt_html": "💬 安排 A-Level 英港联申时，最卡在哪一步？欢迎评论区聊聊：",
+          "pill_text": "【年级 + AS实考/预估分与科目 + 笔试情况 + 预算与意向地】",
+          "examples": [
+            "📌 <b>家庭 1</b>：「高三 A-Level 数学+物理+经济预估 A*AA + 预算135万看华威还是港中文」",
+            "📌 <b>家庭 2</b>：「高三有1门重考 + 想冲英国前40同时用港理工/城大保底怕押金冲突」",
+            "📌 <b>家庭 3</b>：「高二 4门理科冲4A* + 想算清港大/科大2027涨价后奖学金与3年英本账单」"
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "green",
+          "title_html": "💡 家长买方备忘录（建议先点 ⭐ 收藏防刷走）：",
+          "body_html": "• 1 月 7 日（CUHK）与 1 月 13 日（UCAS）死线紧挨在一起，别等圣诞后才改选校和结构化 PS，欢迎交流思路"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    }
+  ]
+}

@@ -1,0 +1,1545 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>大熙教育 · XHS 模板工坊 & 按需导出面板</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700;800;900&family=Noto+Serif+SC:wght@700;900&family=ZCOOL+KuaiLe&family=ZCOOL+QingKe+HuangYou&family=ZCOOL+XiaoWei&display=swap">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0b1120;
+      --panel: #162032;
+      --panel-2: #1f2d44;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --green: #10b981;
+      --red: #ef4444;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 420px 1fr;
+    }
+    aside {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 16px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .brand-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .brand-hdr h1 { font-size: 16px; font-weight: 800; letter-spacing: 0.02em; }
+    .brand-hdr span {
+      font-size: 11px;
+      background: #065f46;
+      color: #a7f3d0;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .section {
+      background: rgba(11, 17, 32, 0.52);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .section-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sub-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2px;
+    }
+    .hint-pill {
+      font-size: 11px;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      padding: 5px 9px;
+      border-radius: 7px;
+      line-height: 1.4;
+    }
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    select, input[type="text"], input[type="date"], textarea {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-family: inherit;
+      resize: vertical;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    button, .file-btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    button:hover, .file-btn:hover { background: #2b3d59; border-color: #64748b; }
+    button.primary { background: #d97706; border-color: #f59e0b; color: #0f172a; }
+    button.primary:hover { background: #f59e0b; }
+    button.success { background: #059669; border-color: #10b981; color: #ffffff; }
+    button.success:hover { background: #10b981; }
+    button.sm { padding: 4px 8px; font-size: 11px; }
+
+    /* Mini Calendar */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .cal-month-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .cal-dow {
+      text-align: center;
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 700;
+      padding-bottom: 2px;
+    }
+    .cal-day {
+      background: rgba(31, 45, 68, 0.55);
+      border: 1px solid transparent;
+      border-radius: 7px;
+      height: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #64748b;
+      cursor: default;
+      position: relative;
+    }
+    .cal-day.has-posts {
+      color: #f8fafc;
+      background: var(--panel-2);
+      border-color: #475569;
+      cursor: pointer;
+    }
+    .cal-day.has-posts:hover { border-color: var(--accent); }
+    .cal-day.selected {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: #fbbf24;
+      font-weight: 900;
+    }
+    .cal-dot-row {
+      display: flex;
+      gap: 2px;
+      margin-top: 2px;
+    }
+    .cal-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #38bdf8;
+    }
+    .cal-day.selected .cal-dot { background: #0f172a; }
+
+    /* Post Selection Cards */
+    .post-list { display: flex; flex-direction: column; gap: 6px; }
+    .post-card {
+      background: var(--panel-2);
+      border: 1.5px solid #334155;
+      border-radius: 9px;
+      padding: 8px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .post-card:hover { border-color: #64748b; }
+    .post-card.active {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.12);
+    }
+    .post-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .post-card-sub {
+      font-size: 11px;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mini-tag {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #334155;
+      color: #e2e8f0;
+      font-weight: 700;
+    }
+    .mini-tag.img-on { background: #065f46; color: #a7f3d0; }
+
+    /* Toggle & Chips */
+    .seg-group { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .seg-btn {
+      padding: 8px 6px;
+      font-size: 11.5px;
+      text-align: center;
+      border-radius: 8px;
+      border: 1.5px solid #475569;
+      background: var(--panel-2);
+      color: #cbd5e1;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .seg-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: #fbbf24;
+      font-weight: 900;
+    }
+    .chip-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .style-card {
+      background: var(--panel-2);
+      border: 1.5px solid #334155;
+      border-radius: 9px;
+      padding: 7px 9px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      text-align: left;
+    }
+    .style-card:hover { border-color: #64748b; }
+    .style-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .style-card-title { font-size: 11.5px; font-weight: 800; color: #f8fafc; }
+    .style-card-desc { font-size: 10px; color: var(--muted); }
+
+    .opt-chip {
+      background: var(--panel-2);
+      border: 1px solid #475569;
+      color: #e2e8f0;
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .opt-chip:hover { border-color: #94a3b8; }
+    .opt-chip.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: #fbbf24;
+      font-weight: 800;
+    }
+    .swatch-dots { display: inline-flex; gap: 2px; align-items: center; }
+    .swatch-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.45);
+    }
+
+    .drop-zone {
+      border: 2px dashed #475569;
+      border-radius: 9px;
+      padding: 10px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .drop-zone.dragover {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--text);
+    }
+    .slider-row {
+      display: grid;
+      grid-template-columns: 68px 1fr 46px;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+    .slider-row input[type="range"] { width: 100%; accent-color: #f59e0b; }
+    .slider-val { text-align: right; font-variant-numeric: tabular-nums; color: #94a3b8; }
+
+    .qa-badge {
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      border: 1px solid;
+    }
+    .qa-badge.pass { background: rgba(16, 185, 129, 0.12); border-color: #059669; color: #6ee7b7; }
+    .qa-badge.fail { background: rgba(239, 68, 68, 0.12); border-color: #dc2626; color: #fca5a5; }
+    .status-toast { font-size: 11px; color: #fde68a; min-height: 16px; line-height: 1.4; }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      background: #0b1120;
+    }
+    .toolbar {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .toolbar-group { display: flex; align-items: center; gap: 8px; }
+    .canvas-scroll { flex: 1; overflow: auto; padding: 26px; }
+    #preview-stage {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .slide-shell { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .slide-caption { font-size: 12px; color: #94a3b8; font-weight: 700; }
+    .slide-scaler {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      border: 2px solid #334155;
+      cursor: pointer;
+    }
+    .slide-scaler.active-slide { border-color: #f59e0b; }
+    .slide-inner { transform-origin: top left; width: 1080px; height: 1440px; }
+    #measure-stage {
+      position: fixed;
+      left: -30000px;
+      top: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  </style>
+  <script src="./deck_engine.js"></script>
+  <script src="./decks_catalog.js"></script>
+</head>
+<body>
+  <aside>
+    <div class="brand-hdr">
+      <h1>大熙教育 · XHS 模板工坊</h1>
+      <span>Title+Verdict v2</span>
+    </div>
+
+    <!-- 1. Post Selection: Calendar -> Date Posts -->
+    <div class="section">
+      <div class="section-title">
+        <span>1. 日历选期 &amp; 帖子点选</span>
+        <input id="date-jump-input" type="date" style="width:128px;padding:3px 6px;font-size:11px;">
+      </div>
+
+      <div class="cal-header">
+        <button id="cal-prev-btn" class="sm">◀ 上月</button>
+        <span id="cal-month-label" class="cal-month-label">2026 年 11 月</span>
+        <button id="cal-next-btn" class="sm">下月 ▶</button>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+
+      <div class="sub-label">
+        <span id="selected-date-label">已选日期帖子</span>
+        <span id="selected-date-count" style="color:var(--muted);">0 篇</span>
+      </div>
+      <div id="day-post-list" class="post-list"></div>
+
+      <div class="btn-row" style="margin-top:2px;">
+        <label class="file-btn" style="flex:1;flex-direction:row;">
+          📂 打开本地 deck.json
+          <input id="deck-file-input" type="file" accept=".json" style="display:none;">
+        </label>
+        <button id="save-deck-btn" style="flex:1;">💾 导出 deck.json</button>
+      </div>
+    </div>
+
+    <!-- 2A. Cover Selection: Minimalist Cover (BG_Color / BG_Image) vs Text-Only Dry Goods Slide 1 -->
+    <div class="section">
+      <div class="section-title"><span>2A. 封面开关 &amp; 模式</span></div>
+      <div class="seg-group">
+        <div id="toggle-cov-off" class="seg-btn">📄 没有封面图<br><span style="font-size:10px;opacity:0.85;font-weight:500;">纯文字干货首页 (附件3)</span></div>
+        <div id="toggle-cov-on" class="seg-btn">🖼️ 有封面图<br><span style="font-size:10px;opacity:0.85;font-weight:500;">极简封面 (附件1 &amp; 2)</span></div>
+      </div>
+
+      <!-- Mode: 没有封面图 -> 纯文字干货首图 4 选 1 -->
+      <div id="text-cover-panel" style="display:flex;flex-direction:column;gap:8px;margin-top:2px;">
+        <div class="hint-pill">📄 第 1 页直接进入纯文字干货导读（绝不带任何插画），跟随下方 2B 内容风格。</div>
+        <div class="sub-label"><span>首页纯文字版式 (4 选 1)</span></div>
+        <div id="cover-variant-chips" class="chip-grid"></div>
+      </div>
+
+      <!-- Mode: 有封面图 -> BG_Color (纯色语录) 或 BG_Image (底图杂志/贴纸大字) -->
+      <div id="min-cover-panel" style="display:none;flex-direction:column;gap:9px;margin-top:4px;padding-top:9px;border-top:1px dashed #334155;">
+        <div class="sub-label"><span>极简封面底图形式</span></div>
+        <div class="seg-group">
+          <div id="toggle-bg-color" class="seg-btn">🎨 纯色语录大字<br><span style="font-size:10px;opacity:0.85;font-weight:500;">BG_Color (14色×6版式)</span></div>
+          <div id="toggle-bg-image" class="seg-btn">📸 底图杂志 / 贴纸字<br><span style="font-size:10px;opacity:0.85;font-weight:500;">BG_Image (8款版式)</span></div>
+        </div>
+
+        <div class="sub-label"><span>封面专属字体 (6 选 1)</span></div>
+        <div id="cover-font-chips" class="chip-wrap"></div>
+
+        <!-- BG_Color Controls -->
+        <div id="bg-color-controls" style="display:flex;flex-direction:column;gap:8px;">
+          <div class="sub-label"><span>纯色排版与对齐设计 (6 选 1)</span></div>
+          <div id="color-layout-chips" class="chip-grid"></div>
+          <div class="sub-label"><span>纯色 / 渐变画布色卡 (14 款)</span></div>
+          <div id="bg-color-chips" class="chip-wrap"></div>
+          <div class="sub-label"><span>关键词下划线 / 高亮色 (6 款)</span></div>
+          <div id="underline-color-chips" class="chip-wrap"></div>
+        </div>
+
+        <!-- BG_Image Controls -->
+        <div id="bg-image-controls" style="display:none;flex-direction:column;gap:8px;">
+          <div class="sub-label"><span>底图杂志 &amp; 贴纸排版 (8 选 1)</span></div>
+          <div id="image-layout-chips" class="chip-grid"></div>
+          <label class="field">
+            预设底图 / 仓库图
+            <select id="preset-select"></select>
+          </label>
+          <div id="drop-zone" class="drop-zone">
+            拖放本地照片到此处 · 或点击选择 (.jpg / .png / .webp)
+            <input id="img-file-input" type="file" accept="image/*" style="display:none;">
+          </div>
+          <div class="slider-row"><span>缩放 Zoom</span><input id="sl-zoom" type="range" min="1.0" max="2.6" step="0.05"><span id="val-zoom" class="slider-val">1.0x</span></div>
+          <div class="slider-row"><span>水平 Pan X</span><input id="sl-panx" type="range" min="0" max="100" step="1"><span id="val-panx" class="slider-val">50%</span></div>
+          <div class="slider-row"><span>垂直 Pan Y</span><input id="sl-pany" type="range" min="0" max="100" step="1"><span id="val-pany" class="slider-val">50%</span></div>
+          <div class="slider-row"><span>亮度</span><input id="sl-bright" type="range" min="60" max="140" step="1"><span id="val-bright" class="slider-val">100%</span></div>
+          <div class="slider-row"><span>对比度</span><input id="sl-contrast" type="range" min="60" max="140" step="1"><span id="val-contrast" class="slider-val">100%</span></div>
+          <div class="slider-row"><span>暖色调</span><input id="sl-warmth" type="range" min="0" max="60" step="1"><span id="val-warmth" class="slider-val">0%</span></div>
+          <div class="slider-row"><span>饱和度</span><input id="sl-sat" type="range" min="0" max="150" step="1"><span id="val-sat" class="slider-val">100%</span></div>
+        </div>
+
+        <!-- Shared Minimalist Cover Text Editor -->
+        <label class="field" style="padding-top:6px;border-top:1px dashed #334155;">
+          封面大字 (Topic · 每行一句，用 *词* 标记下划线/重点高亮)
+          <textarea id="cover-topic-input" rows="3"></textarea>
+        </label>
+        <label class="field">
+          一句定论 / 落款 (Verdict · 留空隐藏)
+          <input id="cover-sub-input" type="text" placeholder="可选：1 句短定论">
+        </label>
+      </div>
+
+      <!-- Cover Typography & Spacing (Always active for Cover Page · decoupled from Content Pages) -->
+      <div style="display:flex;flex-direction:column;gap:7px;margin-top:6px;padding-top:9px;border-top:1px dashed #334155;">
+        <div class="sub-label">
+          <span>📐 封面字号与间距</span>
+          <button id="reset-cov-typo-btn" type="button" class="sm" style="width:auto;padding:2px 8px;font-size:10px;flex-shrink:0;">重置默认</button>
+        </div>
+        <div class="slider-row"><span>整体缩放</span><input id="sl-cov-scale" type="range" min="0.75" max="1.35" step="0.02"><span id="val-cov-scale" class="slider-val">1.00x</span></div>
+        <div class="slider-row"><span>大字行距</span><input id="sl-cov-lh" type="range" min="1.12" max="1.75" step="0.02"><span id="val-cov-lh" class="slider-val">1.25</span></div>
+        <div class="slider-row"><span>大字字距</span><input id="sl-cov-ls" type="range" min="-0.04" max="0.16" step="0.01"><span id="val-cov-ls" class="slider-val">0.01em</span></div>
+      </div>
+    </div>
+
+    <!-- 2B. Content Style Selection: 6 Master Styles + 5 Orthogonal Dimensions -->
+    <div class="section">
+      <div class="section-title">
+        <span>2B. 内容视觉风格 (Style)</span>
+        <span id="custom-mode-badge" style="font-size:10px;color:#94a3b8;font-weight:700;">preset</span>
+      </div>
+
+      <div class="sub-label"><span>✨ 一键大师预设 (style_samples 同款 6 选 1)</span></div>
+      <div id="master-style-grid" class="chip-grid"></div>
+
+      <div class="sub-label" style="margin-top:6px;"><span>i. 画布底纹与背景 (Background)</span></div>
+      <div id="bg-texture-chips" class="chip-wrap"></div>
+
+      <div class="sub-label"><span>ii. 色彩调色板 (Color Palette · 自动对比度保护)</span></div>
+      <div id="palette-chips" class="chip-wrap"></div>
+
+      <div class="sub-label"><span>iii. 卡片容器与边框肌理 (Card &amp; Border)</span></div>
+      <div id="card-style-chips" class="chip-wrap"></div>
+
+      <div class="sub-label"><span>iv. 字体气质与高亮方式 (Typography)</span></div>
+      <div id="typo-style-chips" class="chip-wrap"></div>
+
+      <div class="sub-label"><span>v. 页眉页脚装饰件 (Chrome)</span></div>
+      <div id="chrome-density-chips" class="chip-wrap"></div>
+      <div id="chrome-style-wrap" style="display:flex;flex-direction:column;gap:5px;margin-top:4px;">
+        <div class="sub-label" style="font-size:10px;opacity:0.85;"><span>细栏样式</span></div>
+        <div id="chrome-style-chips" class="chip-wrap"></div>
+      </div>
+
+      <!-- Content Page Typography & Spacing (Title decoupled; Body/Table & Breathing Space correlated; machine floors enforced) -->
+      <div style="display:flex;flex-direction:column;gap:7px;margin-top:8px;padding-top:9px;border-top:1px dashed #334155;">
+        <div class="sub-label">
+          <span>📐 内容页字号与松紧度</span>
+          <button id="reset-body-typo-btn" type="button" class="sm" style="width:auto;padding:2px 8px;font-size:10px;flex-shrink:0;">重置默认</button>
+        </div>
+        <div class="slider-row"><span>主标题大小</span><input id="sl-body-title" type="range" min="44" max="56" step="0.5"><span id="val-body-title" class="slider-val">46.0px</span></div>
+        <div class="slider-row"><span>正文字号</span><input id="sl-body-text" type="range" min="21" max="28" step="0.5"><span id="val-body-text" class="slider-val">23.0px</span></div>
+        <div class="slider-row"><span>表格字号</span><input id="sl-body-table" type="range" min="19" max="23" step="0.5"><span id="val-body-table" class="slider-val">20.0px</span></div>
+        <div class="slider-row"><span>呼吸与行距</span><input id="sl-body-space" type="range" min="0.82" max="1.20" step="0.02"><span id="val-body-space" class="slider-val">1.00x</span></div>
+      </div>
+    </div>
+
+    <!-- 3. Live Preflight Inspector -->
+    <div id="qa-box" class="qa-badge pass">正在检查排版...</div>
+
+    <!-- 4. On-Demand Export -->
+    <div class="section">
+      <div class="section-title"><span>3. 按需导出 JPG (1080×1440)</span></div>
+      <div class="btn-row">
+        <button id="export-cur-btn" class="primary" style="flex:1;">⬇ 导出当前页 JPG</button>
+        <button id="export-all-btn" class="success" style="flex:1;">⬇ 导出全部 JPG</button>
+      </div>
+      <button id="copy-cli-btn">📋 复制无头渲染命令 (render_deck.py)</button>
+      <button id="copy-preset-btn">🎨 复制当前样式为 Preset JSON</button>
+      <div id="export-status" class="status-toast"></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <span style="font-size:13px;font-weight:800;" id="deck-title-bar">未加载帖子</span>
+      </div>
+      <div class="toolbar-group">
+        <button id="view-grid-btn" class="primary">网格全览</button>
+        <button id="view-single-btn">单页轮播</button>
+        <button id="prev-slide-btn">◀ 上一页</button>
+        <span id="slide-idx-label" style="font-size:12px;font-weight:700;min-width:60px;text-align:center;">1 / 9</span>
+        <button id="next-slide-btn">下一页 ▶</button>
+        <select id="zoom-select" style="width:auto;">
+          <option value="0.32">32% 预览</option>
+          <option value="0.42" selected>42% 预览</option>
+          <option value="0.60">60% 预览</option>
+          <option value="0.85">85% 预览</option>
+          <option value="1.0">100% 原图</option>
+        </select>
+      </div>
+    </div>
+    <div class="canvas-scroll">
+      <div id="preview-stage"></div>
+    </div>
+  </main>
+
+  <div id="measure-stage"></div>
+
+  <script>
+    (function () {
+      const Engine = window.DaxiDeckEngine;
+      const Catalog = window.DAXI_DECKS_CATALOG || {};
+
+      // Index posts by YYYY-MM-DD derived from post_id YYMMDD-NN
+      function postIdToDateStr(pid) {
+        const m = /^(\d{2})(\d{2})(\d{2})-/.exec(pid || "");
+        if (!m) return null;
+        return `20${m[1]}-${m[2]}-${m[3]}`;
+      }
+
+      const postsByDate = {};
+      Object.keys(Catalog).sort().forEach((pid) => {
+        const ds = postIdToDateStr(pid);
+        if (!ds) return;
+        if (!postsByDate[ds]) postsByDate[ds] = [];
+        postsByDate[ds].push(pid);
+      });
+
+      const availableDates = Object.keys(postsByDate).sort().reverse();
+      const latestDate = availableDates[0] || "2026-11-20";
+      const [initYear, initMonth] = latestDate.split("-").map(Number);
+
+      const state = {
+        calYear: initYear,
+        calMonth: initMonth,
+        selectedDate: latestDate,
+        deck: null,
+        viewMode: "grid",
+        currentSlide: 0,
+        previewScale: 0.42,
+        activeSlotIdx: 0
+      };
+
+      const el = {
+        dateJumpInput: document.getElementById("date-jump-input"),
+        calPrevBtn: document.getElementById("cal-prev-btn"),
+        calNextBtn: document.getElementById("cal-next-btn"),
+        calMonthLabel: document.getElementById("cal-month-label"),
+        calGrid: document.getElementById("cal-grid"),
+        selectedDateLabel: document.getElementById("selected-date-label"),
+        selectedDateCount: document.getElementById("selected-date-count"),
+        dayPostList: document.getElementById("day-post-list"),
+        deckFileInput: document.getElementById("deck-file-input"),
+        saveDeckBtn: document.getElementById("save-deck-btn"),
+        toggleCovOff: document.getElementById("toggle-cov-off"),
+        toggleCovOn: document.getElementById("toggle-cov-on"),
+        textCoverPanel: document.getElementById("text-cover-panel"),
+        minCoverPanel: document.getElementById("min-cover-panel"),
+        coverVariantChips: document.getElementById("cover-variant-chips"),
+        toggleBgColor: document.getElementById("toggle-bg-color"),
+        toggleBgImage: document.getElementById("toggle-bg-image"),
+        coverFontChips: document.getElementById("cover-font-chips"),
+        bgColorControls: document.getElementById("bg-color-controls"),
+        bgImageControls: document.getElementById("bg-image-controls"),
+        colorLayoutChips: document.getElementById("color-layout-chips"),
+        bgColorChips: document.getElementById("bg-color-chips"),
+        underlineColorChips: document.getElementById("underline-color-chips"),
+        imageLayoutChips: document.getElementById("image-layout-chips"),
+        coverTopicInput: document.getElementById("cover-topic-input"),
+        coverSubInput: document.getElementById("cover-sub-input"),
+        presetSelect: document.getElementById("preset-select"),
+        dropZone: document.getElementById("drop-zone"),
+        imgFileInput: document.getElementById("img-file-input"),
+        slZoom: document.getElementById("sl-zoom"),
+        slPanX: document.getElementById("sl-panx"),
+        slPanY: document.getElementById("sl-pany"),
+        slBright: document.getElementById("sl-bright"),
+        slContrast: document.getElementById("sl-contrast"),
+        slWarmth: document.getElementById("sl-warmth"),
+        slSat: document.getElementById("sl-sat"),
+        valZoom: document.getElementById("val-zoom"),
+        valPanX: document.getElementById("val-panx"),
+        valPanY: document.getElementById("val-pany"),
+        valBright: document.getElementById("val-bright"),
+        valContrast: document.getElementById("val-contrast"),
+        valWarmth: document.getElementById("val-warmth"),
+        valSat: document.getElementById("val-sat"),
+        slCovScale: document.getElementById("sl-cov-scale"),
+        valCovScale: document.getElementById("val-cov-scale"),
+        slCovLh: document.getElementById("sl-cov-lh"),
+        valCovLh: document.getElementById("val-cov-lh"),
+        slCovLs: document.getElementById("sl-cov-ls"),
+        valCovLs: document.getElementById("val-cov-ls"),
+        resetCovTypoBtn: document.getElementById("reset-cov-typo-btn"),
+        customModeBadge: document.getElementById("custom-mode-badge"),
+        masterStyleGrid: document.getElementById("master-style-grid"),
+        bgTextureChips: document.getElementById("bg-texture-chips"),
+        paletteChips: document.getElementById("palette-chips"),
+        cardStyleChips: document.getElementById("card-style-chips"),
+        typoStyleChips: document.getElementById("typo-style-chips"),
+        chromeDensityChips: document.getElementById("chrome-density-chips"),
+        chromeStyleWrap: document.getElementById("chrome-style-wrap"),
+        chromeStyleChips: document.getElementById("chrome-style-chips"),
+        slBodyTitle: document.getElementById("sl-body-title"),
+        valBodyTitle: document.getElementById("val-body-title"),
+        slBodyText: document.getElementById("sl-body-text"),
+        valBodyText: document.getElementById("val-body-text"),
+        slBodyTable: document.getElementById("sl-body-table"),
+        valBodyTable: document.getElementById("val-body-table"),
+        slBodySpace: document.getElementById("sl-body-space"),
+        valBodySpace: document.getElementById("val-body-space"),
+        resetBodyTypoBtn: document.getElementById("reset-body-typo-btn"),
+        qaBox: document.getElementById("qa-box"),
+        exportCurBtn: document.getElementById("export-cur-btn"),
+        exportAllBtn: document.getElementById("export-all-btn"),
+        copyCliBtn: document.getElementById("copy-cli-btn"),
+        copyPresetBtn: document.getElementById("copy-preset-btn"),
+        exportStatus: document.getElementById("export-status"),
+        deckTitleBar: document.getElementById("deck-title-bar"),
+        viewGridBtn: document.getElementById("view-grid-btn"),
+        viewSingleBtn: document.getElementById("view-single-btn"),
+        prevSlideBtn: document.getElementById("prev-slide-btn"),
+        nextSlideBtn: document.getElementById("next-slide-btn"),
+        slideIdxLabel: document.getElementById("slide-idx-label"),
+        zoomSelect: document.getElementById("zoom-select"),
+        previewStage: document.getElementById("preview-stage"),
+        measureStage: document.getElementById("measure-stage")
+      };
+
+      function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+      function plainTitle(deck) {
+        const raw = ((deck.cover && deck.cover.title_lines) || []).join(" ");
+        const tmp = document.createElement("div");
+        tmp.innerHTML = raw;
+        return (tmp.textContent || deck.post_id).trim();
+      }
+
+      // ---------------- 1. Calendar & Post Selection ----------------
+      function renderCalendar() {
+        const y = state.calYear;
+        const m = state.calMonth;
+        el.calMonthLabel.textContent = `${y} 年 ${String(m).padStart(2, "0")} 月`;
+        el.dateJumpInput.value = state.selectedDate || "";
+
+        const dows = ["一", "二", "三", "四", "五", "六", "日"];
+        const firstDay = new Date(y, m - 1, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7; // Monday = 0
+        const daysInMonth = new Date(y, m, 0).getDate();
+
+        let html = dows.map((d) => `<div class="cal-dow">${d}</div>`).join("");
+        for (let i = 0; i < startOffset; i++) {
+          html += `<div></div>`;
+        }
+        for (let day = 1; day <= daysInMonth; day++) {
+          const ds = `${y}-${String(m).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          const list = postsByDate[ds] || [];
+          const has = list.length > 0;
+          const isSel = state.selectedDate === ds;
+          const dots = has
+            ? `<div class="cal-dot-row">${list.map(() => `<span class="cal-dot"></span>`).join("")}</div>`
+            : "";
+          html += `<div class="cal-day ${has ? "has-posts" : ""} ${isSel ? "selected" : ""}" data-date="${ds}">${day}${dots}</div>`;
+        }
+        el.calGrid.innerHTML = html;
+        el.calGrid.querySelectorAll(".cal-day.has-posts").forEach((cell) => {
+          cell.onclick = () => selectDate(cell.dataset.date, true);
+        });
+      }
+
+      function selectDate(ds, autoLoadFirst) {
+        state.selectedDate = ds;
+        const [y, m] = ds.split("-").map(Number);
+        state.calYear = y;
+        state.calMonth = m;
+        renderCalendar();
+
+        const pids = postsByDate[ds] || [];
+        el.selectedDateLabel.textContent = `${ds} 帖子`;
+        el.selectedDateCount.textContent = `${pids.length} 篇`;
+
+        if (!pids.length) {
+          el.dayPostList.innerHTML = `<div style="font-size:11px;color:#64748b;padding:4px 2px;">该日期暂无 deck.json，可点击带蓝点日期或打开本地 JSON。</div>`;
+          return;
+        }
+
+        el.dayPostList.innerHTML = pids.map((pid) => {
+          const d = Catalog[pid];
+          const norm = Engine.normalizeDeckConfig(d);
+          const isNoon = pid.endsWith("-01");
+          const slotTag = isNoon ? "☀️ 午间 · 本申硕" : "🌙 晚间 · 高申本";
+          const imgBadge = norm.cover.has_cover
+            ? `<span class="mini-tag img-on">${norm.cover.bg_mode === "bg_image" ? "📸 有封面·底图" : "🎨 有封面·纯色"}</span>`
+            : `<span class="mini-tag">📄 无封面图</span>`;
+          const isActive = state.deck && state.deck.post_id === pid;
+          return `
+            <div class="post-card ${isActive ? "active" : ""}" data-pid="${pid}">
+              <div class="post-card-top">
+                <span>${slotTag} · ${pid}</span>
+                ${imgBadge}
+              </div>
+              <div class="post-card-sub">${plainTitle(d)}</div>
+            </div>`;
+        }).join("");
+
+        el.dayPostList.querySelectorAll(".post-card").forEach((card) => {
+          card.onclick = () => {
+            const d = Catalog[card.dataset.pid];
+            if (d) loadDeck(d);
+          };
+        });
+
+        if (autoLoadFirst && (!state.deck || !pids.includes(state.deck.post_id))) {
+          loadDeck(Catalog[pids[0]]);
+        }
+      }
+
+      // ---------------- 2A & 2B Controls ----------------
+      function initPresetsDropdown() {
+        el.presetSelect.innerHTML = `<option value="">-- 选择预设底图 / 仓库图 --</option>` +
+          Object.entries(Engine.GRAPHIC_PRESETS)
+            .map(([k, v]) => `<option value="${k}">${v.label}</option>`)
+            .join("");
+      }
+
+      function topicLinesToStars(lines) {
+        return (lines || []).map((ln) =>
+          String(ln).replace(/<span[^>]*class=["'][^"']*hl-[^"']*["'][^>]*>([\s\S]*?)<\/span>/gi, "*$1*")
+        ).join("\n");
+      }
+
+      function starsToTopicLines(txt) {
+        return String(txt || "").split("\n").map((ln) =>
+          ln.replace(/\*([^*\n]+)\*/g, "<span class=\"hl-1\">$1</span>")
+        ).filter((ln) => ln.length > 0);
+      }
+
+      function ensureMediaSlots() {
+        if (!state.deck.cover.media) {
+          state.deck.cover.media = { frame_style: "frameless", show_badges: false, slots: [] };
+        }
+        if (!Array.isArray(state.deck.cover.media.slots) || !state.deck.cover.media.slots.length) {
+          state.deck.cover.media.slots = [
+            { id: "bg", src: Engine.GRAPHIC_PRESETS.sg_public_repo.src, zoom: 1, pan_x: 50, pan_y: 50, brightness: 100, contrast: 100, warmth: 0, saturation: 100 }
+          ];
+        }
+      }
+
+      function syncCoverMetadata() {
+        if (!state.deck) return;
+        const cov = state.deck.cover;
+        const tpl = state.deck.template;
+        cov.has_image = Boolean(cov.has_cover);
+        tpl.cover_mode = cov.has_cover && cov.bg_mode === "bg_image" ? "graphical" : "text";
+      }
+
+      function renderStyleControls() {
+        if (!state.deck) return;
+        const norm = Engine.normalizeDeckConfig(state.deck);
+        const tpl = state.deck.template;
+        const cov = state.deck.cover;
+        const hasCov = norm.cover.has_cover;
+        const bgMode = norm.cover.bg_mode;
+        const coverVar = norm.tpl.cover_variant;
+
+        // 2A Toggle: 没有封面图 vs 有封面图
+        el.toggleCovOff.classList.toggle("active", !hasCov);
+        el.toggleCovOn.classList.toggle("active", hasCov);
+        el.textCoverPanel.style.display = hasCov ? "none" : "flex";
+        el.minCoverPanel.style.display = hasCov ? "flex" : "none";
+
+        if (!hasCov) {
+          el.coverVariantChips.innerHTML = Object.entries(Engine.COVER_TEMPLATES)
+            .map(([k, meta]) => `
+              <div class="opt-chip ${coverVar === k ? "active" : ""}" data-cv="${k}" style="justify-content:flex-start;">
+                ${meta.label}
+              </div>`)
+            .join("");
+          el.coverVariantChips.querySelectorAll(".opt-chip").forEach((ch) => {
+            ch.onclick = () => {
+              state.deck.template.cover_variant = ch.dataset.cv;
+              renderStyleControls();
+              renderAndInspect();
+            };
+          });
+        } else {
+          el.toggleBgColor.classList.toggle("active", bgMode === "bg_color");
+          el.toggleBgImage.classList.toggle("active", bgMode === "bg_image");
+          el.bgColorControls.style.display = bgMode === "bg_color" ? "flex" : "none";
+          el.bgImageControls.style.display = bgMode === "bg_image" ? "flex" : "none";
+
+          // Cover Fonts (shared across BG_Color and BG_Image)
+          el.coverFontChips.innerHTML = Object.entries(Engine.COVER_FONTS).map(([k, m]) => `
+            <div class="opt-chip ${norm.cover.font_key === k ? "active" : ""}" data-fk="${k}" style="font-family:${m.family};">${m.label}</div>`
+          ).join("");
+          el.coverFontChips.querySelectorAll(".opt-chip").forEach((ch) => {
+            ch.onclick = () => {
+              cov.font_key = ch.dataset.fk;
+              renderStyleControls();
+              renderAndInspect();
+            };
+          });
+
+          // BG_Color layouts, swatches & underline colors
+          el.colorLayoutChips.innerHTML = Object.entries(Engine.COVER_COLOR_LAYOUTS).map(([k, m]) => `
+            <div class="opt-chip ${norm.cover.color_layout === k ? "active" : ""}" data-clk="${k}" style="justify-content:flex-start;">${m.label}</div>`
+          ).join("");
+          el.colorLayoutChips.querySelectorAll(".opt-chip").forEach((ch) => {
+            ch.onclick = () => {
+              cov.color_layout = ch.dataset.clk;
+              renderStyleControls();
+              renderAndInspect();
+            };
+          });
+
+          el.bgColorChips.innerHTML = Object.entries(Engine.COVER_BG_COLORS).map(([k, m]) => `
+            <div class="opt-chip ${norm.cover.bg_color_key === k ? "active" : ""}" data-bgk="${k}">
+              <span class="swatch-dot" style="background:${m.bgCss};width:12px;height:12px;"></span>
+              <span>${m.label}</span>
+            </div>`).join("");
+          el.bgColorChips.querySelectorAll(".opt-chip").forEach((ch) => {
+            ch.onclick = () => {
+              cov.bg_color_key = ch.dataset.bgk;
+              renderStyleControls();
+              renderAndInspect();
+            };
+          });
+
+          el.underlineColorChips.innerHTML = Object.entries(Engine.COVER_UNDERLINE_COLORS).map(([k, m]) => {
+            const dotBg = m.color === "none" ? "linear-gradient(135deg,#B91C1C,#0F766E)" : m.color;
+            return `<div class="opt-chip ${norm.cover.underline_key === k ? "active" : ""}" data-ulk="${k}">
+              <span class="swatch-dot" style="background:${dotBg};width:12px;height:12px;"></span>
+              <span>${m.label}</span>
+            </div>`;
+          }).join("");
+          el.underlineColorChips.querySelectorAll(".opt-chip").forEach((ch) => {
+            ch.onclick = () => {
+              cov.underline_key = ch.dataset.ulk;
+              renderStyleControls();
+              renderAndInspect();
+            };
+          });
+
+          // BG_Image layouts (8 options)
+          el.imageLayoutChips.innerHTML = Object.entries(Engine.COVER_IMAGE_LAYOUTS).map(([k, m]) => `
+            <div class="opt-chip ${norm.cover.image_layout === k ? "active" : ""}" data-ilk="${k}" style="justify-content:flex-start;">${m.label}</div>`
+          ).join("");
+          el.imageLayoutChips.querySelectorAll(".opt-chip").forEach((ch) => {
+            ch.onclick = () => {
+              cov.image_layout = ch.dataset.ilk;
+              renderStyleControls();
+              renderAndInspect();
+            };
+          });
+
+          if (document.activeElement !== el.coverTopicInput) {
+            el.coverTopicInput.value = topicLinesToStars(norm.cover.topic_lines);
+          }
+          if (document.activeElement !== el.coverSubInput) {
+            el.coverSubInput.value = norm.cover.sub_verdict;
+          }
+
+          if (bgMode === "bg_image") {
+            ensureMediaSlots();
+            const slot = state.deck.cover.media.slots[0];
+            el.slZoom.value = slot.zoom != null ? slot.zoom : 1.0;
+            el.slPanX.value = slot.pan_x != null ? slot.pan_x : 50;
+            el.slPanY.value = slot.pan_y != null ? slot.pan_y : 50;
+            el.slBright.value = slot.brightness != null ? slot.brightness : 100;
+            el.slContrast.value = slot.contrast != null ? slot.contrast : 100;
+            el.slWarmth.value = slot.warmth != null ? slot.warmth : 0;
+            el.slSat.value = slot.saturation != null ? slot.saturation : 100;
+            el.valZoom.textContent = Number(el.slZoom.value).toFixed(2) + "x";
+            el.valPanX.textContent = el.slPanX.value + "%";
+            el.valPanY.textContent = el.slPanY.value + "%";
+            el.valBright.textContent = el.slBright.value + "%";
+            el.valContrast.textContent = el.slContrast.value + "%";
+            el.valWarmth.textContent = el.slWarmth.value + "%";
+            el.valSat.textContent = el.slSat.value + "%";
+          }
+        }
+
+        // 2B Top-level Master Presets
+        const activeMs = norm.tpl.master_style;
+        el.customModeBadge.textContent = activeMs === "custom" ? "自定义混搭" : `预设: ${activeMs}`;
+        el.masterStyleGrid.innerHTML = Object.entries(Engine.MASTER_STYLES).map(([k, ms]) => {
+          const pal = Engine.PALETTES[ms.palette];
+          const dots = pal.swatches.map((hex) => `<span class="swatch-dot" style="background:${hex};"></span>`).join("");
+          return `
+            <div class="style-card ${activeMs === k ? "active" : ""}" data-ms="${k}">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="style-card-title">${ms.label}</span>
+                <span class="swatch-dots">${dots}</span>
+              </div>
+              <div class="style-card-desc">${ms.desc}</div>
+            </div>`;
+        }).join("");
+        el.masterStyleGrid.querySelectorAll(".style-card").forEach((card) => {
+          card.onclick = () => {
+            const k = card.dataset.ms;
+            const ms = Engine.MASTER_STYLES[k];
+            tpl.master_style = k;
+            tpl.bg_texture = ms.bg_texture;
+            tpl.palette = ms.palette;
+            tpl.card_style = ms.card_style;
+            tpl.typo_style = ms.typo_style;
+            tpl.chrome_style = ms.chrome_style;
+            renderStyleControls();
+            renderAndInspect();
+          };
+        });
+
+        // Helper for 5 orthogonal chip rows
+        function bindDimChips(container, dict, tplField) {
+          const curVal = norm.tpl[tplField];
+          container.innerHTML = Object.entries(dict).map(([k, meta]) => {
+            const dots = meta.swatches
+              ? `<span class="swatch-dots">${meta.swatches.map((hex) => `<span class="swatch-dot" style="background:${hex};"></span>`).join("")}</span>`
+              : "";
+            const lbl = meta.name || meta.label;
+            return `<div class="opt-chip ${curVal === k ? "active" : ""}" data-val="${k}">${dots}<span>${lbl}</span></div>`;
+          }).join("");
+          container.querySelectorAll(".opt-chip").forEach((ch) => {
+            ch.onclick = () => {
+              tpl.master_style = "custom";
+              tpl[tplField] = ch.dataset.val;
+              // Sync preset dimension defaults so unchanged dims keep their resolved values
+              ["bg_texture", "palette", "card_style", "typo_style", "chrome_style"].forEach((f) => {
+                if (!tpl[f]) tpl[f] = norm.tpl[f];
+              });
+              renderStyleControls();
+              renderAndInspect();
+            };
+          });
+        }
+
+        bindDimChips(el.bgTextureChips, Engine.BG_TEXTURES, "bg_texture");
+        bindDimChips(el.paletteChips, Engine.PALETTES, "palette");
+        bindDimChips(el.cardStyleChips, Engine.CARD_STYLES, "card_style");
+        bindDimChips(el.typoStyleChips, Engine.TYPO_STYLES, "typo_style");
+        bindDimChips(el.chromeDensityChips, Engine.CHROME_DENSITIES, "chrome_density");
+        bindDimChips(el.chromeStyleChips, Engine.CHROME_STYLES, "chrome_style");
+        const hideChromeStyle = norm.tpl.chrome_density === "none" || norm.tpl.chrome_density === "number_only";
+        el.chromeStyleWrap.style.display = hideChromeStyle ? "none" : "flex";
+
+        // 2A Cover Typography Sync
+        const covTypo = norm.cover.typo || { scale: 1.0, line_height: null, letter_spacing: 0.01 };
+        const effCovLh = covTypo.line_height != null
+          ? covTypo.line_height
+          : Engine.defaultCoverLineHeight(norm.cover, norm.tpl);
+        el.slCovScale.value = covTypo.scale;
+        el.slCovLh.value = effCovLh;
+        el.slCovLs.value = covTypo.letter_spacing;
+        el.valCovScale.textContent = Number(covTypo.scale).toFixed(2) + "x";
+        el.valCovLh.textContent = Number(effCovLh).toFixed(2);
+        el.valCovLs.textContent = Number(covTypo.letter_spacing).toFixed(2) + "em";
+
+        // 2B Content Page Typography Sync
+        const bodyTypo = norm.tpl.typo || { title_px: 46, body_px: 23.0, table_px: 20.0, spacing_scale: 1.0 };
+        el.slBodyTitle.value = bodyTypo.title_px;
+        el.slBodyText.value = bodyTypo.body_px;
+        el.slBodyTable.value = bodyTypo.table_px != null ? bodyTypo.table_px : 20.0;
+        el.slBodySpace.value = bodyTypo.spacing_scale;
+        el.valBodyTitle.textContent = Number(bodyTypo.title_px).toFixed(1) + "px";
+        el.valBodyText.textContent = Number(bodyTypo.body_px).toFixed(1) + "px";
+        el.valBodyTable.textContent = Number(el.slBodyTable.value).toFixed(1) + "px";
+        el.valBodySpace.textContent = Number(bodyTypo.spacing_scale).toFixed(2) + "x";
+      }
+
+      function renderAndInspect() {
+        if (!state.deck) return;
+        Engine.renderDeck(state.deck, el.measureStage);
+        const qa = Engine.inspectGeometry(el.measureStage);
+
+        const issues = [];
+        qa.posters.forEach((p, idx) => {
+          const sNum = String(idx + 1).padStart(2, "0");
+          if (p.scrollHeight > 1442) issues.push(`第 ${sNum} 页垂直溢出 (${p.scrollHeight}px)`);
+          if (p.scrollWidth > 1082) issues.push(`第 ${sNum} 页水平溢出 (${p.scrollWidth}px)`);
+          p.innerOverflows.forEach((e) => issues.push(`第 ${sNum} 页内框溢出: ${e}`));
+          p.fontViolations.forEach((e) => issues.push(`第 ${sNum} 页排版/对比度: ${e}`));
+          p.orphanLines.forEach((e) => issues.push(`第 ${sNum} 页单字孤行: ${e}`));
+        });
+        if (!issues.length) {
+          el.qaBox.className = "qa-badge pass";
+          el.qaBox.textContent = `✅ ${qa.posters.length}/${qa.posters.length} 页全部通过：1080×1440 零溢出 · WCAG 对比度达标 · 零孤行`;
+        } else {
+          el.qaBox.className = "qa-badge fail";
+          el.qaBox.innerHTML = `❌ 发现 ${issues.length} 项问题：<br>` + issues.slice(0, 5).map((i) => `• ${i}`).join("<br>");
+        }
+
+        const posters = [...el.measureStage.querySelectorAll(".poster")];
+        const total = posters.length;
+        if (state.currentSlide >= total) state.currentSlide = total - 1;
+        el.slideIdxLabel.textContent = `${state.currentSlide + 1} / ${total}`;
+        const norm = Engine.normalizeDeckConfig(state.deck);
+        const covLabel = norm.cover.has_cover
+          ? (norm.cover.bg_mode === "bg_image" ? "有封面图·底图贴纸" : "有封面图·纯色语录")
+          : "没有封面图·纯文字首页";
+        el.deckTitleBar.textContent = `${state.deck.post_id} · ${covLabel} · ${Engine.PALETTES[norm.tpl.palette]?.name || ""} · ${total} 页`;
+
+        const scale = state.previewScale;
+        const wScaled = Math.round(1080 * scale);
+        const hScaled = Math.round(1440 * scale);
+        const styleText = el.measureStage.querySelector("style")?.outerHTML || "";
+
+        el.previewStage.innerHTML = "";
+        posters.forEach((posterEl, idx) => {
+          if (state.viewMode === "single" && idx !== state.currentSlide) return;
+          const shell = document.createElement("div");
+          shell.className = "slide-shell";
+
+          const cap = document.createElement("div");
+          cap.className = "slide-caption";
+          cap.textContent = `Slide ${String(idx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+
+          const scaler = document.createElement("div");
+          scaler.className = "slide-scaler" + (idx === state.currentSlide ? " active-slide" : "");
+          scaler.style.width = `${wScaled}px`;
+          scaler.style.height = `${hScaled}px`;
+          scaler.onclick = () => {
+            state.currentSlide = idx;
+            renderAndInspect();
+          };
+
+          const inner = document.createElement("div");
+          inner.className = "slide-inner daxi-deck-root";
+          inner.style.transform = `scale(${scale})`;
+          inner.innerHTML = styleText + posterEl.outerHTML;
+
+          scaler.appendChild(inner);
+          shell.appendChild(cap);
+          shell.appendChild(scaler);
+          el.previewStage.appendChild(shell);
+        });
+      }
+
+      function loadDeck(deckObj) {
+        state.deck = deepClone(deckObj);
+        state.currentSlide = 0;
+        state.activeSlotIdx = 0;
+        const ds = postIdToDateStr(state.deck.post_id);
+        if (ds && ds !== state.selectedDate) {
+          selectDate(ds, false);
+        } else {
+          el.dayPostList.querySelectorAll(".post-card").forEach((c) => {
+            c.classList.toggle("active", c.dataset.pid === state.deck.post_id);
+          });
+        }
+        renderStyleControls();
+        renderAndInspect();
+        el.exportStatus.textContent = "";
+      }
+
+      // ---------------- JPG Export ----------------
+      function resolveEmbeddedMedia(src) {
+        const map = window.DAXI_MEDIA_DATA_URIS;
+        if (!map) return null;
+        if (map[src]) return map[src];
+        if (src.startsWith("./") && state.deck && state.deck.post_id) {
+          const alt = `../posts/${state.deck.post_id}/${src.slice(2)}`;
+          if (map[alt]) return map[alt];
+        }
+        return null;
+      }
+
+      async function inlineImagesForExport(rootEl) {
+        const imgs = [...rootEl.querySelectorAll("img")];
+        for (const img of imgs) {
+          const src = img.getAttribute("src") || "";
+          if (!src || src.startsWith("data:")) continue;
+          const cached = resolveEmbeddedMedia(src);
+          if (cached) {
+            img.setAttribute("src", cached);
+            img.removeAttribute("crossorigin");
+            continue;
+          }
+          let loaded = null;
+          try {
+            const resp = await fetch(src);
+            if (resp.ok) {
+              const b = await resp.blob();
+              loaded = await new Promise((res) => {
+                const fr = new FileReader();
+                fr.onload = () => res(fr.result);
+                fr.onerror = () => res(null);
+                fr.readAsDataURL(b);
+              });
+            }
+          } catch (e) {}
+          if (!loaded) {
+            loaded = await new Promise((res) => {
+              const tmp = new Image();
+              if (location.protocol.startsWith("http")) tmp.crossOrigin = "anonymous";
+              tmp.onload = () => {
+                try {
+                  const c = document.createElement("canvas");
+                  c.width = tmp.naturalWidth || 1080;
+                  c.height = tmp.naturalHeight || 1440;
+                  c.getContext("2d").drawImage(tmp, 0, 0);
+                  res(c.toDataURL("image/jpeg", 0.95));
+                } catch (e) { res(null); }
+              };
+              tmp.onerror = () => res(null);
+              tmp.src = src;
+            });
+          }
+          if (!loaded) throw new Error("LOCAL_FILE_TAINTED");
+          img.setAttribute("src", loaded);
+          img.removeAttribute("crossorigin");
+        }
+      }
+
+      async function exportSlideIndex(idx) {
+        const styleEl = el.measureStage.querySelector("style");
+        const posters = [...el.measureStage.querySelectorAll(".poster")];
+        const target = posters[idx];
+        if (!target) return;
+
+        const cloneWrap = document.createElement("div");
+        cloneWrap.className = "daxi-deck-root";
+        cloneWrap.setAttribute("xmlns", "http://www.w3.org/1999/xhtml");
+        if (styleEl) cloneWrap.appendChild(styleEl.cloneNode(true));
+        const clonedPoster = target.cloneNode(true);
+        cloneWrap.appendChild(clonedPoster);
+        await inlineImagesForExport(cloneWrap);
+
+        // WebKit/Safari skips <img> nested inside SVG <foreignObject>, so composite cover-bg onto Canvas 2D directly
+        let bgLayer = null;
+        const coverBgEl = clonedPoster.querySelector('img[alt="cover-bg"]');
+        if (coverBgEl) {
+          const bgSrc = coverBgEl.getAttribute("src") || "";
+          if (bgSrc) {
+            const bgImgObj = await new Promise((resolve, reject) => {
+              const bi = new Image();
+              bi.onload = () => resolve(bi);
+              bi.onerror = () => reject(new Error("COVER_BG_LOAD_ERROR"));
+              bi.src = bgSrc;
+            });
+            if (bgImgObj.decode) await bgImgObj.decode().catch(() => {});
+            const slot = (state.deck.cover && state.deck.cover.media && state.deck.cover.media.slots && state.deck.cover.media.slots[0]) || {};
+            bgLayer = {
+              img: bgImgObj,
+              px: slot.pan_x != null ? Number(slot.pan_x) : 50,
+              py: slot.pan_y != null ? Number(slot.pan_y) : 50,
+              z: slot.zoom != null ? Number(slot.zoom) : 1.0,
+              filterCss: coverBgEl.style.filter || "none"
+            };
+            coverBgEl.remove();
+            clonedPoster.style.background = "transparent";
+            clonedPoster.style.backgroundColor = "transparent";
+          }
+        }
+
+        const xhtml = new XMLSerializer().serializeToString(cloneWrap);
+        const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440"><foreignObject width="100%" height="100%">${xhtml}</foreignObject></svg>`;
+        const dataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr);
+
+        const img = await new Promise((resolve, reject) => {
+          const i = new Image();
+          i.onload = () => resolve(i);
+          i.onerror = (e) => reject(new Error("SVG_RENDER_ERROR"));
+          i.src = dataUrl;
+        });
+        const canvas = document.createElement("canvas");
+        canvas.width = 1080;
+        canvas.height = 1440;
+        const ctx = canvas.getContext("2d");
+        if (bgLayer) {
+          ctx.fillStyle = "#0F172A";
+          ctx.fillRect(0, 0, 1080, 1440);
+          ctx.save();
+          if (bgLayer.filterCss && bgLayer.filterCss !== "none") ctx.filter = bgLayer.filterCss;
+          const iw = bgLayer.img.naturalWidth || 1080;
+          const ih = bgLayer.img.naturalHeight || 1440;
+          const originX = 1080 * (bgLayer.px / 100);
+          const originY = 1440 * (bgLayer.py / 100);
+          ctx.translate(originX, originY);
+          ctx.scale(bgLayer.z, bgLayer.z);
+          ctx.translate(-originX, -originY);
+          const scaleCover = Math.max(1080 / iw, 1440 / ih);
+          const dw = iw * scaleCover;
+          const dh = ih * scaleCover;
+          const ox = (1080 - dw) * (bgLayer.px / 100);
+          const oy = (1440 - dh) * (bgLayer.py / 100);
+          ctx.drawImage(bgLayer.img, ox, oy, dw, dh);
+          ctx.restore();
+        } else {
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(0, 0, 1080, 1440);
+        }
+        ctx.drawImage(img, 0, 0, 1080, 1440);
+
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.95));
+        const href = blob ? URL.createObjectURL(blob) : canvas.toDataURL("image/jpeg", 0.95);
+        const a = document.createElement("a");
+        a.style.display = "none";
+        a.href = href;
+        a.download = `${state.deck.post_id}_${String(idx + 1).padStart(2, "0")}.jpg`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        if (blob) {
+          setTimeout(() => URL.revokeObjectURL(href), 2000);
+        }
+      }
+
+      async function handleExport(all) {
+        if (!state.deck) return;
+        const posters = [...el.measureStage.querySelectorAll(".poster")];
+        el.exportStatus.textContent = "正在生成高清 JPG...";
+        try {
+          if (all) {
+            for (let i = 0; i < posters.length; i++) {
+              el.exportStatus.textContent = `正在生成高清 JPG (${i + 1}/${posters.length})...`;
+              await exportSlideIndex(i);
+              if (i < posters.length - 1) await new Promise((r) => setTimeout(r, 120));
+            }
+            el.exportStatus.textContent = `✅ 已导出全部 ${posters.length} 张 1080×1440 JPG！`;
+          } else {
+            await exportSlideIndex(state.currentSlide);
+            el.exportStatus.textContent = `✅ 已导出第 ${String(state.currentSlide + 1).padStart(2, "0")} 页 JPG！`;
+          }
+        } catch (err) {
+          if (err && err.message === "LOCAL_FILE_TAINTED") {
+            const cmd = `python3 scripts/render_deck.py posts/${state.deck.post_id} --from-deck`;
+            el.exportStatus.innerHTML = `⚠️ file:// 安全限制阻断本地路径图片 canvas 导出，请拖入本地图片或运行：<br><code>${cmd}</code>`;
+          } else {
+            el.exportStatus.textContent = `❌ 导出失败：${err}`;
+          }
+        }
+      }
+
+      // ---------------- Event Bindings ----------------
+      el.calPrevBtn.onclick = () => {
+        state.calMonth--;
+        if (state.calMonth < 1) { state.calMonth = 12; state.calYear--; }
+        renderCalendar();
+      };
+      el.calNextBtn.onclick = () => {
+        state.calMonth++;
+        if (state.calMonth > 12) { state.calMonth = 1; state.calYear++; }
+        renderCalendar();
+      };
+      el.dateJumpInput.onchange = () => {
+        if (el.dateJumpInput.value) selectDate(el.dateJumpInput.value, true);
+      };
+
+      el.toggleCovOff.onclick = () => {
+        if (!state.deck) return;
+        state.deck.cover.has_cover = false;
+        syncCoverMetadata();
+        renderStyleControls();
+        renderAndInspect();
+      };
+      el.toggleCovOn.onclick = () => {
+        if (!state.deck) return;
+        state.deck.cover.has_cover = true;
+        if (!state.deck.cover.bg_mode) state.deck.cover.bg_mode = "bg_color";
+        syncCoverMetadata();
+        renderStyleControls();
+        renderAndInspect();
+      };
+      el.toggleBgColor.onclick = () => {
+        if (!state.deck) return;
+        state.deck.cover.bg_mode = "bg_color";
+        syncCoverMetadata();
+        renderStyleControls();
+        renderAndInspect();
+      };
+      el.toggleBgImage.onclick = () => {
+        if (!state.deck) return;
+        state.deck.cover.bg_mode = "bg_image";
+        ensureMediaSlots();
+        syncCoverMetadata();
+        renderStyleControls();
+        renderAndInspect();
+      };
+
+      el.coverTopicInput.oninput = () => {
+        if (!state.deck) return;
+        const lines = starsToTopicLines(el.coverTopicInput.value);
+        if (lines.length) state.deck.cover.topic_lines = lines;
+        renderAndInspect();
+      };
+      el.coverSubInput.oninput = () => {
+        if (!state.deck) return;
+        state.deck.cover.sub_verdict = el.coverSubInput.value;
+        renderAndInspect();
+      };
+
+      el.deckFileInput.onchange = (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try { loadDeck(JSON.parse(reader.result)); }
+          catch (err) { alert("JSON 解析失败: " + err.message); }
+        };
+        reader.readAsText(f);
+      };
+      el.saveDeckBtn.onclick = () => {
+        if (!state.deck) return;
+        const blob = new Blob([JSON.stringify(state.deck, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "deck.json";
+        a.click();
+        el.exportStatus.textContent = `💾 已下载 ${state.deck.post_id} 的 deck.json`;
+      };
+
+      function activeSlot() {
+        ensureMediaSlots();
+        return state.deck.cover.media.slots[0];
+      }
+      el.presetSelect.onchange = () => {
+        const key = el.presetSelect.value;
+        if (!key || !Engine.GRAPHIC_PRESETS[key]) return;
+        const slot = activeSlot();
+        slot.src = Engine.GRAPHIC_PRESETS[key].src;
+        slot.zoom = 1.0; slot.pan_x = 50; slot.pan_y = 50;
+        renderStyleControls(); renderAndInspect();
+      };
+
+      function handleImageFile(file) {
+        if (!file || !file.type.startsWith("image/")) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const slot = activeSlot();
+          slot.src = reader.result;
+          slot.zoom = 1.0; slot.pan_x = 50; slot.pan_y = 50;
+          renderStyleControls(); renderAndInspect();
+        };
+        reader.readAsDataURL(file);
+      }
+      el.dropZone.onclick = () => el.imgFileInput.click();
+      el.imgFileInput.onchange = (e) => handleImageFile(e.target.files[0]);
+      el.dropZone.ondragover = (e) => { e.preventDefault(); el.dropZone.classList.add("dragover"); };
+      el.dropZone.ondragleave = () => el.dropZone.classList.remove("dragover");
+      el.dropZone.ondrop = (e) => { e.preventDefault(); el.dropZone.classList.remove("dragover"); handleImageFile(e.dataTransfer.files[0]); };
+      function bindSlider(inputEl, valEl, key, suffix, decimals) {
+        inputEl.oninput = () => {
+          const v = Number(inputEl.value);
+          activeSlot()[key] = v;
+          valEl.textContent = (decimals ? v.toFixed(decimals) : v) + suffix;
+          renderAndInspect();
+        };
+      }
+      bindSlider(el.slZoom, el.valZoom, "zoom", "x", 2);
+      bindSlider(el.slPanX, el.valPanX, "pan_x", "%", 0);
+      bindSlider(el.slPanY, el.valPanY, "pan_y", "%", 0);
+      bindSlider(el.slBright, el.valBright, "brightness", "%", 0);
+      bindSlider(el.slContrast, el.valContrast, "contrast", "%", 0);
+      bindSlider(el.slWarmth, el.valWarmth, "warmth", "%", 0);
+      bindSlider(el.slSat, el.valSat, "saturation", "%", 0);
+
+      function bindTypoSlider(inputEl, valEl, getTarget, key, suffix, decimals) {
+        inputEl.oninput = () => {
+          if (!state.deck) return;
+          const v = Number(inputEl.value);
+          getTarget()[key] = v;
+          valEl.textContent = v.toFixed(decimals) + suffix;
+          renderAndInspect();
+        };
+      }
+      const ensureCovTypo = () => (state.deck.cover.typo = state.deck.cover.typo || {});
+      const ensureBodyTypo = () => (state.deck.template.typo = state.deck.template.typo || {});
+
+      bindTypoSlider(el.slCovScale, el.valCovScale, ensureCovTypo, "scale", "x", 2);
+      bindTypoSlider(el.slCovLh, el.valCovLh, ensureCovTypo, "line_height", "", 2);
+      bindTypoSlider(el.slCovLs, el.valCovLs, ensureCovTypo, "letter_spacing", "em", 2);
+      el.resetCovTypoBtn.onclick = () => {
+        if (!state.deck) return;
+        delete state.deck.cover.typo;
+        renderStyleControls();
+        renderAndInspect();
+      };
+
+      bindTypoSlider(el.slBodyTitle, el.valBodyTitle, ensureBodyTypo, "title_px", "px", 1);
+      bindTypoSlider(el.slBodyText, el.valBodyText, ensureBodyTypo, "body_px", "px", 1);
+      bindTypoSlider(el.slBodyTable, el.valBodyTable, ensureBodyTypo, "table_px", "px", 1);
+      bindTypoSlider(el.slBodySpace, el.valBodySpace, ensureBodyTypo, "spacing_scale", "x", 2);
+      el.resetBodyTypoBtn.onclick = () => {
+        if (!state.deck) return;
+        delete state.deck.template.typo;
+        renderStyleControls();
+        renderAndInspect();
+      };
+
+      el.exportCurBtn.onclick = () => handleExport(false);
+      el.exportAllBtn.onclick = () => handleExport(true);
+      el.copyCliBtn.onclick = () => {
+        if (!state.deck) return;
+        const cmd = `python3 scripts/render_deck.py posts/${state.deck.post_id} --from-deck`;
+        navigator.clipboard?.writeText(cmd);
+        el.exportStatus.textContent = `📋 已复制: ${cmd}`;
+      };
+      el.copyPresetBtn.onclick = () => {
+        if (!state.deck) return;
+        const d = state.deck;
+        const tpl = d.template || {};
+        const cov = d.cover || {};
+        const presetSnippet = {
+          id: `${d.track || "custom"}_${tpl.cover_variant || "preset"}_${tpl.palette || "style"}`,
+          label: `${d.post_id || "custom"} 导出样式预设`,
+          template: {
+            master_style: tpl.master_style || "custom",
+            cover_mode: tpl.cover_mode,
+            cover_variant: tpl.cover_variant,
+            bg_texture: tpl.bg_texture,
+            palette: tpl.palette,
+            card_style: tpl.card_style,
+            typo_style: tpl.typo_style,
+            chrome_style: tpl.chrome_style,
+            chrome_density: tpl.chrome_density || "minimal",
+            body_style: tpl.body_style
+          },
+          cover: {
+            has_cover: Boolean(cov.has_cover),
+            has_image: Boolean(cov.has_image),
+            bg_mode: cov.bg_mode || "bg_color",
+            ...(cov.bg_mode === "bg_image"
+              ? { image_layout: cov.image_layout }
+              : cov.has_cover
+              ? {
+                  color_layout: cov.color_layout,
+                  bg_color_key: cov.bg_color_key,
+                  underline_key: cov.underline_key
+                }
+              : {}),
+            ...(cov.has_cover ? { font_key: cov.font_key } : {})
+          }
+        };
+        navigator.clipboard?.writeText(JSON.stringify(presetSnippet, null, 2));
+        el.exportStatus.textContent = `🎨 已复制 Preset JSON（可粘贴到 config/design_presets.json）`;
+      };
+
+      el.viewGridBtn.onclick = () => { state.viewMode = "grid"; el.viewGridBtn.classList.add("primary"); el.viewSingleBtn.classList.remove("primary"); renderAndInspect(); };
+      el.viewSingleBtn.onclick = () => { state.viewMode = "single"; el.viewSingleBtn.classList.add("primary"); el.viewGridBtn.classList.remove("primary"); renderAndInspect(); };
+      el.prevSlideBtn.onclick = () => { if (!state.deck) return; const total = state.deck.slides.length + 1; state.currentSlide = (state.currentSlide - 1 + total) % total; renderAndInspect(); };
+      el.nextSlideBtn.onclick = () => { if (!state.deck) return; const total = state.deck.slides.length + 1; state.currentSlide = (state.currentSlide + 1) % total; renderAndInspect(); };
+      el.zoomSelect.onchange = () => { state.previewScale = Number(el.zoomSelect.value); renderAndInspect(); };
+
+      initPresetsDropdown();
+      selectDate(latestDate, true);
+    })();
+  </script>
+</body>
+</html>

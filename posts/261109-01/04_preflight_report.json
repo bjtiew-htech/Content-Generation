@@ -1,7 +1,8 @@
 {
   "post_id": "261109-01",
+  "mode": "legacy-html (index.html)",
   "gate": "preflight_gate.py (machine gate #1)",
-  "timestamp": "2026-11-09T06:51:14.620799+00:00",
+  "timestamp": "2026-11-19T13:56:28.618089+00:00",
   "slide_count": 9,
   "status": "PASS",
   "content_hash": "4d2e44b2a9f95fe4",
@@ -15,8 +16,16 @@
     "pagination_consistency": "PASS",
     "render_freshness_and_dimensions": "PASS",
     "chromium_dom_geometry": "PASS",
+    "typography_and_inner_overflow": "PASS",
+    "regions_limit": "PASS (1/2: 澳大利亚)",
+    "pair_slide_delta": "PASS (delta=0 vs 261120-01)",
+    "cover_image_uniqueness": "PASS",
+    "graphical_cover_real_asset": "PASS",
     "text_md_sections": "PASS",
-    "qs_rank_traceability": "PASS"
+    "qs_rank_traceability": "PASS",
+    "fact_freshness_90d": "PASS",
+    "cross_region_leak": "PASS",
+    "chrome_brevity": "PASS"
   },
   "errors": []
 }

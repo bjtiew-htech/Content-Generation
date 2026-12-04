@@ -1,0 +1,299 @@
+{
+  "post_id": "261205-02",
+  "track": "undergrad",
+  "template": {
+    "master_style": "custom",
+    "cover_mode": "graphical",
+    "cover_variant": "A3_full_bleed_scrim",
+    "bg_texture": "blueprint_grid",
+    "palette": "forest_slate",
+    "card_style": "left_accent_note",
+    "typo_style": "sans_marker",
+    "chrome_style": "academic_bar",
+    "chrome_density": "minimal",
+    "body_style": "cornell_grid",
+    "typo": {
+      "title_px": 47,
+      "body_px": 23,
+      "spacing_scale": 1,
+      "table_px": 21
+    }
+  },
+  "cover": {
+    "has_cover": true,
+    "has_image": true,
+    "bg_mode": "bg_image",
+    "image_layout": "frosted_glass_box",
+    "font_key": "sans_heavy",
+    "topic_lines": [
+      "<span class=\"hl-1\">IB / AP / OSSD</span>",
+      "澳美混申全清单：",
+      "<span class=\"hl-2\">换算 · 账单 · 工签</span>"
+    ],
+    "sub_verdict": "澳八大 105–135万(3年) vs 美本 120–293万(4年) · 1 AUD=4.41 / 1 USD=6.66",
+    "masthead": {
+      "badge": "27Fall 澳美混申",
+      "column": "大熙教育 · 高申本专栏",
+      "right_meta": ""
+    },
+    "title_lines": [
+      "IB / AP / OSSD",
+      "澳美混申全清单：",
+      "换算·账单·工签算清"
+    ],
+    "verdict": {
+      "one_liner_html": "美本查 9–12 年级全账且 1 月 RD 冲刺；澳八大看纯分但严卡 AP 裸考与 OSSD 实体！"
+    },
+    "media": {
+      "frame_style": "frameless",
+      "show_badges": false,
+      "slots": [
+        {
+          "id": "bg",
+          "src": "./cover_aus_us_intl.jpg",
+          "zoom": 1.0,
+          "pan_x": 50,
+          "pan_y": 50,
+          "brightness": 100,
+          "contrast": 100,
+          "warmth": 0,
+          "saturation": 100
+        }
+      ]
+    },
+    "footer": {
+      "left": "大熙教育 · 高申本专栏",
+      "right": "右滑看完整拆解 →"
+    },
+    "typo": {
+      "scale": 1,
+      "line_height": null,
+      "letter_spacing": 0.01
+    }
+  },
+  "slides": [
+    {
+      "id": "xhs-02",
+      "top_left": "01 · 底层规则",
+      "top_mid": "",
+      "title_html": "IB / AP / OSSD 澳美混申，<br>为什么最容易在 <span class=\"hl-yellow\">评估逻辑</span> 上踩雷？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "💬 两个国家，招生的底层玩法完全反着来",
+          "body_html": "很多国际部家长把“美本+澳八大”当成同一套表格投递，我经常要在最后关头帮家庭踩刹车。<br><b>美本</b>看的是 <b>9–12 年级完整 GPA</b> + 活动 + 文书，4 年制、主流 RD 死线卡在 1 月；<b>澳八大</b>则是纯分说话，无主文书、看达标发 Con-Offer，常规商科/CS 是 <b>3 年制</b>（荣誉工程 4 年）。"
+        },
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "🚨 换句话说，两条隐蔽红线刚好互相卡死",
+          "body_html": "不少家庭指望高三转读一年 <b>OSSD</b> 靠 6 门高分逆袭美本前 50——但美本必查 9–11 年级原始成绩单，前三年底子根本藏不住。<br>反过来用 <b>AP</b> 申澳八大也不收“纯裸考”，必须配高中毕业证 + GPA 与 SAT 或 3–4 门实考；另外 <b>墨大商科（#19）</b> 明确不认 IB Math AI SL！"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-03",
+      "top_left": "02 · 美本IB与AP",
+      "top_mid": "",
+      "title_html": "IB / AP 冲 2027 美本 RD：<br><span class=\"hl-yellow\">1 月截止</span>、<span class=\"hl-green\">四年真账</span> 与学分上限",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "📅 当前可赶 2027 美本 RD 校与四年总账（1 USD = 6.66 CNY）",
+          "body_html": "• <b>1 月还能递交的主力校（UC 11/30 已关门）</b>：<br>◦ <b>Purdue（=#88，1/15）</b>：4 年 <b>119.9万–146.5万</b>，强制 SAT/ACT<br>◦ <b>UIUC（=#70，1/5）与 UW-Mad（=#110，1/15）</b>：4 年 <b>165.6万–194.4万</b><br>◦ <b>NYU（=#55，1/5）与 USC（=#146，1/10）</b>：4 年 <b>269.1万–292.6万</b><br>• <b>IB / AP 换学分现实</b>：<br>◦ 美本普遍仅认 <b>IB HL 5–7 分</b> 与 <b>AP 4–5 分</b>，NYU/USC 封顶 <b>32 学分</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "别轻信“靠 IB/AP 换学分就能稳省 1 年学费”——NYU 不认 IB SL，且美本核心课有前置顺序、私立多按年收费，大部分孩子仍要读 3.5–4 年。<br>如果家庭本科总预算卡在 <b>150 万内</b>却执念 UC（223.6万+）/美私，或没 SAT 却想赶 1 月 RD 冲 Purdue，这轮我劝退。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-04",
+      "top_left": "03 · 美本OSSD与OPT",
+      "top_mid": "",
+      "title_html": "OSSD 申美本真能“曲线进前 30”？<br>看清 <span class=\"hl-yellow\">四年全查</span> 与 <span class=\"hl-green\">36 月 STEM OPT</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "📄 美本对 OSSD 的审核逻辑与 F-1 毕业工签",
+          "body_html": "• <b>成绩单与语言审查</b>：<br>◦ <b>9–12 年级全查</b>：11 年级权重极高，高三转 OSSD 盖不住过往低分<br>◦ <b>语言豁免不保险</b>：高三仅读 1 年 OSSD 仍常需赶出托福/雅思<br>• <b>毕业后留美工签（OPT）</b>：<br>◦ <b>常规 OPT 12 个月</b>：累计失业天数 ≤ 90 天<br>◦ <b>STEM 延 24 个月（共 36 个月）</b>：需 E-Verify 雇主与 Form I-983"
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "高三才转 OSSD 又没提前备语言，1 月 RD 死线前非常容易两头踏空；另外非量化常规商科本科毕业只有 12 个月 OPT（仅 1 次抽签机会）。<br>9–11 年级均分偏弱却指望花 1 年靠 OSSD 6 门课冲美本前 30–50，或不读 STEM 却幻想毕业稳留美 3 年的家庭，我直接劝退。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-05",
+      "top_left": "04 · 澳八大IB与AP",
+      "top_mid": "",
+      "title_html": "IB / AP 直录澳八大：<br><span class=\"hl-yellow\">3 年 105–135 万</span>，避 <span class=\"hl-green\">裸考 AP 与 AI SL</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "🎓 澳洲主力八大课程红线与真实总账（1 AUD ≈ 4.41 CNY）",
+          "body_html": "• <b>IB 门槛（分差与数学一票否决）</b>：<br>◦ <b>墨大（#19）商科 35</b>：需 Math AA 或 AI HL ≥ 4，<b>拒 Math AI SL</b><br>◦ <b>UNSW（#20）/ USYD（=#25）</b>：CS 30–35、标准商科 <b>36 / 38</b><br>• <b>美高 + AP/SAT 与本科总账</b>：<br>◦ <b>AP 拒裸考</b>：须配高中毕业证 + GPA + SAT（商科常见 1300–1400+）或 3–4 门 AP<br>◦ <b>总账</b>：3 年实操 <b>105万–135万</b>，4 年制荣誉工程 <b>154.7万–164.6万+</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "UNSW 三学期节奏极紧；墨大工程走“3+2”，拿职业认证需再读 2 年硕；悉尼/墨尔本真实房租也远高于移民局法定生活费（AUD 29,710/年）。<br>没有正规高中毕业证的脱产裸考 AP 党，或 IB 选了 Math AI SL 却非墨大商科不读的孩子，这条直录路径我不建议硬碰。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-06",
+      "top_left": "05 · 澳八大OSSD与485",
+      "top_mid": "",
+      "title_html": "OSSD 直录澳八大 &amp; 485：<br>严查 <span class=\"hl-yellow\">BSID 实体</span> 与 <span class=\"hl-green\">7 月无缝衔接</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🍁 OSSD 算分逻辑、实体红线与 485 工签",
+          "body_html": "• <b>12 年级 6 门算分与网考禁区</b>：<br>◦ <b>最佳 6 门 4U/4M（70%–85%+）</b>：<b>ENG4U</b> 必算入，商科/理工常要 MCV4U<br>◦ <b>实体资质审查</b>：必须有安省有效 <b>BSID 编号</b>；Monash 严审纯线上 OSSD<br>◦ <b>语言网考拒收</b>：若补语言，墨大/USYD 严拒 IELTS Online 与 TOEFL 家考<br>• <b>澳洲 485 毕业生工签</b>：<br>◦ <b>本科标准 2 年</b>：ANU/阿德（=#82）/UWA（#77）偏远区可续至 <b>3 年</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "北美 6 月底才出最终成绩单，想赶澳洲 7 月开学，换无条件 Offer、发 CoE 和递 500 签证时间极紧；485 还要求雅思 6.5(5.5) 仅 1 年有效。<br>花钱买无实体“水 OSSD”保分的家庭（一查 BSID 就翻车），或没算清线下雅思考期却硬赶 7 月入学的拖延型申请者，我直接劝退。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-07",
+      "top_left": "06 · 同分推演",
+      "top_mid": "",
+      "title_html": "同为高三、预算 140 万、雅思 7.0：<br>为什么一家 <span class=\"hl-yellow\">超支滑档</span>，一家稳收 <span class=\"hl-green\">前 30</span>？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "❌ 我见过最扎心的反例：家庭甲（高三转 OSSD · 9–11 年级均分82 · 无 SAT · 预算140万）",
+          "body_html": "这位家长听信“一年 OSSD 高分逆袭美本前 30”，完全没把美本必查 9–12 年级全成绩单当回事。1 月 RD 硬冲 NYU/USC（269万+）和 UIUC（165.6万+），连 120 万的 Purdue 也因没考 SAT 报不了。<br>结果 9–11 年级均分 82 拖后腿大概率滑档，就算录了，家庭现金流也会直接透支 <b>30 万–150 万</b>！"
+        },
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 我给同背景家庭乙的务实方案（同高三 OSSD · 预算 140 万 · 雅思 7.0）",
+          "body_html": "我们先核实了孩子所在 OSSD 学校的安省 <b>BSID 实体资质</b>，果断放弃高价美本硬碰，把精力全压在 12 年级最佳 6 门 4U/4M（含 ENG4U + MCV4U），主申 <b>UNSW（#20）/ USYD（=#25）/ ANU（=#32）</b> 3 年制商科。<br>3 年总账稳稳压在 <b>105万–135万 CNY</b> 内落袋前 30；若选堪培拉 ANU，毕业还能借偏远地区政策把 485 工签拉到 <b>3 年</b>。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-08",
+      "top_left": "07 · 速查总表",
+      "top_mid": "",
+      "title_html": "2027 IB / AP / OSSD 澳美混申<br><span class=\"hl-yellow\">门槛 · 总账 · 工签</span> 速查总表",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "路线与代表校 (2026 QS)",
+            "核心课程门槛",
+            "总账 (CNY)",
+            "学制与工签红线"
+          ],
+          "rows": [
+            {
+              "tone": "green",
+              "cells": [
+                "澳八大：墨大#19/UNSW#20/USYD=#25",
+                "IB 30–38 / 美高+SAT / OSSD 6门",
+                "<b>105–135 万</b>",
+                "3年 · 485标准2年 · 拒裸考AP与水OSSD"
+              ]
+            },
+            {
+              "tone": "normal",
+              "cells": [
+                "澳偏远/工程：ANU=#32 / 荣誉工程",
+                "同上 · 工程看数学物理先修",
+                "<b>105–165 万</b>",
+                "3–4年 · ANU可续485至3年"
+              ]
+            },
+            {
+              "tone": "alt",
+              "cells": [
+                "美公立：Purdue=#88 / UIUC=#70",
+                "9–12全GPA · Purdue必SAT · 1月RD",
+                "<b>120–194 万</b>",
+                "4年 · 常规12月 / STEM 36月OPT"
+              ]
+            },
+            {
+              "tone": "red",
+              "cells": [
+                "美UC/私立：UC系/NYU=#55/USC=#146",
+                "UC 11/30截 · 外部学分上限32",
+                "<b>224–293 万</b>",
+                "4年 · STEM 36月OPT · 现金流门槛高"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 大熙提醒（1 AUD=4.41 / 1 USD=6.66 CNY）：",
+          "body_html": "澳洲 3 年实操总账已按 4%–7% 年涨幅与悉墨真实房租留了缓冲。报名前再盯死两件事：<b>IB 选 Math AI SL 避开墨大商科</b>；美本 1 月 RD 卡紧 <b>1/5（UIUC/NYU）、1/10（USC）、1/15（Purdue/UW-Mad）</b>。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-09",
+      "top_left": "08 · 决策边界",
+      "top_mid": "",
+      "kicker_html": "⚠️ 为什么同是国际课程高三家庭，有人 125 万稳收前 25，有人多花 100 万还滑档？",
+      "title_html": "决定澳美混申配比的 <span class=\"hl-yellow\">3 个交叉变量</span><br>差一项前提，组合彻底反转",
+      "lead_html": "1. <b>9–11 年级历史成绩完整度</b>：全程高 GPA + SAT 可主攻美本前 50（Purdue/UIUC/UC）；高三转读 OSSD 或前三年有短板，主战场应放在澳洲八大 12 年级 6 门换算。<br>2. <b>本科现金流天花板</b>：预算 <b>105–145 万</b> 优先锁澳洲 3 年制或美本 Purdue（须有 SAT）；预算 <b>200 万+</b> 才从容覆盖 UC/美私 4 年账单。<br>3. <b>课程先修与资质核验</b>：核清 IB 数学级别（AA vs AI）、美高毕业证+AP/SAT 组合、OSSD 颁证校 BSID 实体资质及线下雅思考位。",
+      "blocks": [
+        {
+          "type": "cta_box",
+          "prompt_html": "💬 各位家长目前用 IB / AP / OSSD 做澳美混申，最纠结哪一环？欢迎评论区聊聊：",
+          "pill_text": "【年级 + 课程(IB/AP/OSSD) + 预估分/均分 + SAT与语言 + 预算与专业】",
+          "examples": [
+            "📌 <b>处境 1</b>：「高三 IB 预估 37(Math AA HL) + SAT 1460 + 预算180万，UIUC 和墨大/UNSW 怎么配」",
+            "📌 <b>处境 2</b>：「高三实体 OSSD 6门 84% + 9–11年级普高81 + 预算130万，主攻澳八大哪几所稳」",
+            "📌 <b>处境 3</b>：「高二美高 AP 4门5分 + 预算220万，明年想 UC 联申悉尼/墨大怎么排时间线」"
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "green",
+          "title_html": "💬 大熙备忘（建议 ⭐ 收藏备用）：",
+          "body_html": "定校前一定把官网的 <b>IB 数学先修</b>、<b>OSSD 实体 BSID 资质</b> 和 <b>美本 1 月 RD 截止日</b> 对齐一遍！欢迎同课程体系家长在评论区交流规划。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    }
+  ]
+}

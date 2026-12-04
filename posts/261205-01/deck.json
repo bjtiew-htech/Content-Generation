@@ -1,0 +1,284 @@
+{
+  "post_id": "261205-01",
+  "track": "masters",
+  "template": {
+    "master_style": "custom",
+    "cover_mode": "text",
+    "cover_variant": "B3_tier_ladder",
+    "bg_texture": "ruled_paper",
+    "palette": "notes_gold",
+    "card_style": "soft_white",
+    "typo_style": "sans_marker",
+    "chrome_style": "ios_memo",
+    "chrome_density": "minimal",
+    "body_style": "apple_notes",
+    "typo": {
+      "title_px": 50,
+      "body_px": 25,
+      "spacing_scale": 1.08,
+      "table_px": 21
+    }
+  },
+  "cover": {
+    "has_cover": true,
+    "has_image": false,
+    "bg_mode": "bg_color",
+    "font_key": "sans_heavy",
+    "color_layout": "split_card_inset",
+    "bg_color_key": "midnight_navy",
+    "underline_key": "coral_orange",
+    "topic_lines": [
+      "考研后双保险：",
+      "美研 <span class=\"hl-1\">理工 / BA</span>",
+      "<span class=\"hl-2\">春季入学</span> 真实清单"
+    ],
+    "sub_verdict": "公立 44–64万 vs 私立 64–93万 · 按 2026-12 汇率 1 USD=6.66 实算",
+    "masthead": {
+      "badge": "28Spring 美研内参",
+      "column": "大熙教育 · 本申硕专栏",
+      "right_meta": ""
+    },
+    "title_lines": [
+      "考研后双保险：",
+      "美研理工 / BA",
+      "春季入学真实清单"
+    ],
+    "verdict": {
+      "one_liner_html": "头部 MSBA 全不开春季，且春季入学首年暑假原则上不可做校外 CPT！"
+    },
+    "footer": {
+      "left": "大熙教育 · 本申硕专栏",
+      "right": "右滑看完整拆解 →"
+    },
+    "typo": {
+      "scale": 1,
+      "line_height": null,
+      "letter_spacing": 0.01
+    }
+  },
+  "slides": [
+    {
+      "id": "xhs-02",
+      "top_left": "01 · 底层规则",
+      "top_mid": "",
+      "title_html": "考研后走美研春季能少等半年？<br>先看清 <span class=\"hl-yellow\">BA 真相</span> 与 <span class=\"hl-green\">CPT 铁律</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "💬 我先泼一盆冷水：头部 MSBA 基本不开春",
+          "body_html": "12 月上考场，心里留一条美研退路很正常。但我每年都要拦住好多冲着“春季捡漏名校商科”去的同学。<br>实话讲，<b>MIT（#1）、UCLA（=#46）、UT Austin（#68）、USC（=#146）</b> 的主力 MSBA 全部只开秋季（Fall-only）。春季真正敞开门的，是 <b>CS / ECE 等理工项目</b>。"
+        },
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "⚖️ 更隐蔽的红线：春季入学首年暑假难做 CPT",
+          "body_html": "移民法 <b>8 CFR 214.2(f)(10)(i)</b> 卡得很死：F-1 学生必须全日制读满 <b>1 个完整学年（2 个连续学期 / 约 9 个月）</b>，才有资格做校外带薪实习（CPT）。<br>2028 年 1 月入学到 5 月只算 1 学期，首年暑假原则上不能校外实习（仅全体必修首学期实习项目例外）。想靠实习找全职，必须选 <b>1.5–2 年制</b>。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-03",
+      "top_left": "02 · 私立理工",
+      "top_mid": "",
+      "title_html": "春季私立理工：<span class=\"hl-yellow\">64–93 万</span><br>避开 <span class=\"hl-green\">哥大假春季</span> 与 BU 计费坑",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🏛️ 明确开春的四大私立理工（1 USD = 6.66 CNY）",
+          "body_html": "• <b>NYU Tandon（=#55）与 USC（=#146）</b>：<br>◦ <b>NYU MS CS</b>：11/1 截、GRE 可选，含生活费总账 <b>75.8万–87.8万</b><br>◦ <b>USC Viterbi MS CS</b>：优先 9/1 截、免 GRE，总账 <b>82.4万–93.1万</b><br>• <b>NEU（#384）与 BU MET（=#88）</b>：<br>◦ <b>NEU Khoury MS CS</b>：国际生 11/1 截，总账 <b>64.3万–74.3万</b><br>◦ <b>BU MET MS CS</b>：滚动开春免 GRE，全职定额 <b>24.32万/学期</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "<b>Columbia SEAS（=#38）</b> 核心工程基本只开秋季，网传 BU 每学分 $1,030 也仅限非全职身份可用，F-1 按 2–3 学期算纯学费就要 48.6万–73.0万。<br>预算死卡 <b>65 万内</b>又不打算借钱的同学，或指望哥大春季捡漏工程的，这条线我直接劝退。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-04",
+      "top_left": "03 · 公立理工",
+      "top_mid": "",
+      "title_html": "春季公立理工：<span class=\"hl-green\">44–67 万</span><br>抢 <span class=\"hl-yellow\">9 月早截止</span>，防 NCSU 禁春",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "⚙️ 性价比最高的公立春招阵营（1.5–2 年制）",
+          "body_html": "• <b>冲刺主力：UIUC 与 Purdue</b>：<br>◦ <b>UIUC（=#70）MCS</b>：10/15 截，总账 <b>49.6万–63.6万</b>（27 秋起转自筹）<br>◦ <b>Purdue（=#88）MS ECE</b>：9/1 早截，总账 <b>43.6万–59.0万</b><br>• <b>稳妥补充：ASU 与 UTD</b>：<br>◦ <b>ASU（#173）MS CS</b>：8/1 极早截止，总账 <b>52.6万–73.3万</b><br>◦ <b>UTD（#597）MS CS</b>：终截 10/1，总账 <b>44.6万–66.6万</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "盯着 <b>NC State（#272）CS</b> 官网 10/15 截止日的同学快停下——系里明写仅限美籍与绿卡，国际生只开 Fall！另外 UIUC/Purdue 低价 Online 版均无 F-1 签证与 OPT。<br>如果 2 月出分前英语底子太薄、5 个月内考不出托福/雅思赶不上 <b>8/1–9/1</b> 死线，别硬挤公立早班车。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-05",
+      "top_left": "04 · 春季BA真相",
+      "top_mid": "",
+      "title_html": "真开春季的 <span class=\"hl-yellow\">STEM 商分</span> 清单：<br>留美工签与 <span class=\"hl-green\">回国 QS 落户</span> 很撕裂",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "📊 真正开放春季且具 STEM 认证的 MSBA",
+          "body_html": "• <b>低成本拿 STEM：UTD 与 GWU</b>：<br>◦ <b>UTD（#597）MSBA &amp; AI</b>：12/1 截，总账 <b>51.3万–56.6万</b><br>◦ <b>GWU（#358）MSBA</b>：学费约 43.86 万，春季名额受限需先核实<br>• <b>大纽约圈双选：Stevens 与 Fordham</b>：<br>◦ <b>Stevens（#675）BA &amp; AI</b>：优先 11/1 截，总账 <b>67.3万–73.9万</b><br>◦ <b>Fordham（#1001–1200）</b>：11 月中旬截，总账 <b>62.7万–72.7万</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "这几所都带 STEM 认证能延 36 个月 OPT（注意 Stevens 低价 Online 版无 F-1），但 QS 排名全在 <b>#358–#1001+</b> 档位。<br>如果毕业就打算<b>立刻回国考编、进央国企或走北上广 QS 前 100/200 落户</b>，春季 STEM BA 很容易直接被机筛，我诚恳劝退这类同学，宁可等秋季。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-06",
+      "top_left": "05 · 时间轴与工签",
+      "top_mid": "",
+      "title_html": "2026.12 考研 → 2028.1 入学：<br>防 <span class=\"hl-yellow\">CPT 断档</span> 与 <span class=\"hl-green\">221(g) Check</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "🗓️ 考研后 12 个月倒排轴 &amp; STEM OPT 规则",
+          "body_html": "• <b>出分与冲刺节奏</b>：<br>◦ <b>2027.2–7</b>：2 月出分决策，集中 5 个月考出语言+打磨文书<br>◦ <b>2027.8–10</b>：抢投 Purdue（9/1）、UTD（10/1）、UIUC（10/15）<br>• <b>毕业后留美工签（OPT）</b>：<br>◦ <b>常规 OPT 12 个月</b>：累计失业期上限 ≤ 90 天<br>◦ <b>STEM 延 24 个月（共 36 个月）</b>：总失业 ≤ 150 天，需 E-Verify+I-983"
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "春季 9–11 月下录、次年 1 月就开学，中间仅留 <b>1–2 个月</b> 办签证。AI/机器人等高敏理工一旦撞上 <b>INA 221(g) 行政审查</b>，极大概率被迫 Defer 到秋季。<br>想留美却挑了 <b>1 年制春季</b>（零暑期 CPT），或高敏方向完全无法承受 Defer 风险的同学，慎走春季。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-07",
+      "top_left": "06 · 同分推演",
+      "top_mid": "",
+      "title_html": "同样考研均分 83、预算 65 万：<br>为什么有人 <span class=\"hl-yellow\">零实习</span>，有人拿 <span class=\"hl-green\">36 月 OPT</span>？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "❌ 我见过最可惜的弯路：学生甲（工科均分83 · 无托福 · 预算65万）",
+          "body_html": "去年我劝过一位考完 83 分的同学：2 月出分没达标，他拖到 5 月才背单词，不仅错过公立早截止，还迷信春季捡漏先申了哥大（核心不开春）和 NCSU（国际生禁春）。<br>最后病急乱投高费私立或短平快项目，要么总账超支 <b>10 万–28 万</b>，要么因 1 年制春季卡死 2 学期 CPT 门槛，毕业前零美国实习。"
+        },
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 我给同背景学生乙的稳妥打法（同均分 83 · 预算 65 万）",
+          "body_html": "2 月出分当天我们就把目标钉死在 <b>1.5–2 年制公立 STEM 理工</b>：3–7 月脱产冲托福，赶在 <b>9/1–10/15</b> 前投齐 Purdue MS ECE（=#88）、UIUC On-Campus MCS（=#70）和 UTD（#597）。<br>总账稳控 <b>43.6万–63.6万 CNY</b> 没透支，2028 年读满 2 学期后，2029 春/暑合法做 CPT，毕业稳拿 <b>36 个月 STEM OPT</b>。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-08",
+      "top_left": "07 · 速查总表",
+      "top_mid": "",
+      "title_html": "2028 春季美研理工 / BA<br><span class=\"hl-yellow\">截止 · 总账 · 红线</span> 速查总表",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "梯队与代表校 (2026 QS)",
+            "春季截止",
+            "总账 (CNY)",
+            "学制与核心红线"
+          ],
+          "rows": [
+            {
+              "tone": "green",
+              "cells": [
+                "公立：UIUC(=#70)/Purdue(=#88)",
+                "9/1–10/15",
+                "<b>43.6–63.6 万</b>",
+                "1.5–2年 STEM · UIUC 27秋转自筹"
+              ]
+            },
+            {
+              "tone": "normal",
+              "cells": [
+                "公立：ASU(#173)/UTD(#597)",
+                "8/1–10/1",
+                "<b>44.6–73.3 万</b>",
+                "1.5–2年 · 避开 NCSU 国际禁春"
+              ]
+            },
+            {
+              "tone": "alt",
+              "cells": [
+                "私立：NYU(=#55)/USC(=#146)/NEU",
+                "9/1–11/1",
+                "<b>64.3–93.1 万</b>",
+                "1.5–2年 · 哥大核心多不开春"
+              ]
+            },
+            {
+              "tone": "red",
+              "cells": [
+                "STEM BA：UTD/Stevens/Fordham",
+                "11/1–12/1",
+                "<b>51.3–73.9 万</b>",
+                "QS #597–1001+ · 慎走回国落户"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 大熙提醒（按 1 USD = 6.66 CNY 实算）：",
+          "body_html": "表内总账均为官方学费 + 城市合理生活费估算。下手前一定看清两行字：<b>On-Campus 全日制</b>（避开无 F-1 的 Online 版）和 <b>STEM CIP Code</b>，留出 1.5–2 年学制才能在 2029 年合法做暑期 CPT。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-09",
+      "top_left": "08 · 决策边界",
+      "top_mid": "",
+      "kicker_html": "⚠️ 同是考研后转申美研，为什么有人 50 万拿满 36 个月 OPT，有人踩坑 Defer？",
+      "title_html": "决定 2028 春季美研的 <span class=\"hl-yellow\">3 个交叉变量</span><br>差一项条件，选校全盘改写",
+      "lead_html": "1. <b>2027.3–7 语言出分速度</b>：ASU（8/1）和 Purdue（9/1）截止极早，出分慢半拍就只能退守 10–11 月截止校。<br>2. <b>留美实习 vs 回国 QS 落户</b>：留美务必选 <b>1.5–2 年 STEM</b>；回国卡 QS 前 100 则春季 BA 基本出局，优先盯 UIUC/Purdue/NYU/BU。<br>3. <b>资金上限与 Check 承受度</b>：65 万内锁公立理工（43.6–63.6 万）；高敏方向尽早 10 月前拿录防 221(g) Defer。",
+      "blocks": [
+        {
+          "type": "cta_box",
+          "prompt_html": "💬 考研党目前在盘算 2028 春季美研双保险，卡在哪一步？欢迎评论区聊聊：",
+          "pill_text": "【本科背景 + 专业 + 均分/GPA + 方向(理工/BA) + 预算与去向】",
+          "examples": [
+            "📌 <b>处境 1</b>：「211 电子信息 + 均分83 无托福 + 预算60万想冲 Purdue ECE 或 UIUC MCS」",
+            "📌 <b>处境 2</b>：「双非一本经管 + GPA 3.4 + 想走春季 STEM BA 但纠结回国 QS 排名」",
+            "📌 <b>处境 3</b>：「985 计算机考研 + 预算80万 + 纠结 NYU Tandon 春季还是等 2028 秋」"
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "green",
+          "title_html": "💬 大熙备忘（建议 ⭐ 收藏备用）：",
+          "body_html": "递交前一定把官网的<b>国际生春季资格</b>、<b>On-Campus 全日制学费</b>和 <b>STEM 代码</b>逐项核一遍！欢迎同考季同学在评论区交流进度。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    }
+  ]
+}

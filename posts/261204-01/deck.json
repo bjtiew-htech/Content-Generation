@@ -1,0 +1,311 @@
+{
+  "post_id": "261204-01",
+  "track": "masters",
+  "template": {
+    "master_style": "custom",
+    "cover_mode": "graphical",
+    "cover_variant": "A2_single_hero",
+    "bg_texture": "ruled_paper",
+    "palette": "navy_emerald",
+    "card_style": "soft_white",
+    "typo_style": "sans_marker",
+    "chrome_style": "ios_memo",
+    "chrome_density": "minimal",
+    "body_style": "apple_notes",
+    "typo": {
+      "title_px": 47,
+      "body_px": 23,
+      "spacing_scale": 1,
+      "table_px": 21
+    }
+  },
+  "cover": {
+    "has_cover": true,
+    "has_image": true,
+    "bg_mode": "bg_image",
+    "image_layout": "top_editorial",
+    "font_key": "sans_heavy",
+    "topic_lines": [
+      "预算 <span class=\"hl-1\">12–22 万</span>",
+      "读 QS 前百硕士：",
+      "<span class=\"hl-2\">大马</span> vs <span class=\"hl-1\">新西兰</span> 真实账"
+    ],
+    "sub_verdict": "UM 7.5–17万全包 vs 奥大 180-pt 36–43万 · 2026-12 汇率实算",
+    "masthead": {
+      "badge": "26Fall 申硕真账",
+      "column": "大熙教育 · 本申硕专栏",
+      "right_meta": ""
+    },
+    "title_lines": [
+      "预算 12–22 万",
+      "读 QS 前百硕士：",
+      "大马 vs 新西兰真实账"
+    ],
+    "verdict": {
+      "one_liner_html": "12–22 万真正落在大马公立/分校；新西兰奥大 180-pt 实际破 36 万！"
+    },
+    "media": {
+      "frame_style": "frameless",
+      "show_badges": false,
+      "slots": [
+        {
+          "id": "bg",
+          "src": "./cover_my_nz_masters.jpg",
+          "zoom": 1.0,
+          "pan_x": 50,
+          "pan_y": 50,
+          "brightness": 100,
+          "contrast": 100,
+          "warmth": 0,
+          "saturation": 100
+        }
+      ]
+    },
+    "footer": {
+      "left": "大熙教育 · 本申硕专栏",
+      "right": "右滑看完整拆解 →"
+    },
+    "typo": {
+      "scale": 1,
+      "line_height": null,
+      "letter_spacing": 0.01
+    }
+  },
+  "slides": [
+    {
+      "id": "xhs-02",
+      "top_left": "01 · 底层规则",
+      "top_mid": "",
+      "title_html": "“12–22 万读 QS 前百硕”是真是假？<br>算清 <span class=\"hl-yellow\">马来西亚</span> 与 <span class=\"hl-green\">新西兰</span> 的断层",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 真能卡在 12–22 万内：马来西亚公立 & 分校",
+          "body_html": "• <b>两类落地路径</b>（按 1 MYR = 1.60 CNY 实算）：<br>◦ <b>马来亚大学（UM #58）</b>：非 MBA 授课型连杂费及生活费全包 <b>7.50万–16.96万 CNY</b><br>◦ <b>诺丁汉大马分校（母校 #97）</b>：加完 6% SST 税后含生活费总账约 <b>13.0万–19.5万 CNY</b>"
+        },
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "🚨 别轻信“20 万读奥大”：按 1 NZD = 3.61 CNY 必超支",
+          "body_html": "• <b>奥克兰大学（UoA #65）120-pt（1 年制）</b>：光学费加法定生活费已达 <b>24.16万–28.66万 CNY</b><br>• <b>普通陆本直申多入 180-pt（1.5 年制）</b>：总账直接冲上 <span class=\"hl-yellow\">36.24万–42.99万 CNY</span>，与大马不在同一预算档"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-03",
+      "top_left": "02 · 大马公立",
+      "top_mid": "",
+      "title_html": "大马公立五校：<span class=\"hl-yellow\">免 6% SST</span>，<br>UM <span class=\"hl-green\">7.5–17 万全包</span> 的门槛与延毕真相",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "🏛️ 马来亚大学（UM #58）& 四虎 2026 总账（1 MYR=1.60 CNY）",
+          "body_html": "• <b>UM 授课型学费</b>（另一次性杂费 ~0.65 万，公立免 6% SST）：<br>◦ <b>文教经管</b>：文科/教育 <b>3.97万–7.20万</b>（RM 24,800–45,000）；经济 ~5.39万、管理 ~6.96万<br>◦ <b>理工商</b>：CS/数据/AI/传媒 <b>6.67万–7.70万</b>；工程 ~8.82万；MBA ~12.66万<br>• <b>生活费与 UM 全包总账</b>：吉隆坡月花 <b>2,400–4,160+ 元</b>（RM 1,500–2,600+），1–1.5 年全包 <b>7.50万–16.96万 CNY</b><br>• <b>另有四虎低价仓</b>（纯学费区间）：<br>◦ <b>UKM（=#126）/ UPM（=#134）</b>：<b>2.88万–5.60万</b> / <b>3.84万–6.72万</b><br>◦ <b>USM（=#134）/ UTM（=#153）</b>：<b>4.48万–6.72万</b> / <b>4.24万–5.36万</b>"
+        },
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "📌 均分、语言与毕业去向门槛",
+          "body_html": "• <b>学术与语言</b>：常规需 <b>CGPA ≥ 3.00/4.00</b>（2.50–2.99 须 1 年经验/发表/面试破格）；多数要 <b>IELTS 6.0</b>（部分 5.5，语言/法学 6.5–7.0），不认托福家考<br>• <b>留马限制</b>：无无条件全职 PSW，合资格可申 12 个月 Graduate Pass，长期须雇主担保 EP（RM 5,000+/月起）"
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "⚠️ 隐藏暗坑与买方劝退画像：",
+          "body_html": "• <b>暗坑</b>：<br>◦ <b>EMGS 签证</b>：官方 14 工作日，旺季实操常拖至 <b>4–8 周</b><br>◦ <b>隐形延毕</b>：部分项目含论文/答辩（Mixed Mode），1 年制常拖到 <b>1.5–2 年</b><br>• <b>🛑 劝退谁</b>：死磕无条件留当地拿永居、均分低于 2.50 且零经验、或抗拒湿热气候者"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-04",
+      "top_left": "03 · 大马分校",
+      "top_mid": "",
+      "title_html": "莫纳什 & 诺丁汉大马分校：<br>看清 <span class=\"hl-yellow\">6% SST 税</span> 与 <span class=\"hl-green\">中留服校区标注</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "blue",
+          "badge": "🏫 海外名校大马分校（2025-07 起非大马籍加征 6% SST）",
+          "body_html": "• <b>莫纳什大马分校（母校 =#36 · 1.5–2 年制）</b>：<br>◦ <b>税后学费</b>：基础 RM 48k–90k+，加 6% SST 后 <b>8.14万–15.26万</b>（主流 IT/商科 <b>12.72万–14.42万</b>）<br>◦ <b>全包总账与门槛</b>：含生活费约 <b>17.0万–24.0万 CNY</b>，常规要 CGPA 2.50–3.00+、IELTS 6.0–6.5<br>• <b>诺丁汉大马分校（母校 #97 · 1–1.5 年制）</b>：<br>◦ <b>税后学费</b>：主流基础 RM 57k–70k，加 6% SST 后 <b>9.67万–11.87万</b><br>◦ <b>全包总账</b>：含 1–1.5 年生活费约 <b>13.0万–19.5万 CNY</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "⚠️ 隐藏暗坑与买方劝退画像：",
+          "body_html": "• <b>三大暗坑</b>：<br>◦ <b>6% SST 溢价</b>：私立/分校学费、申请费、注册费统一加税，实付高于裸价<br>◦ <b>专业目录窄</b>：硕士开设数量远少于本科，跨专业选择受限<br>◦ <b>留服标注校区</b>：受 CSCSE 正规认证且学位与母校同源，但客观标注大马就读校区且无开放工签<br>• <b>🛑 劝退谁</b>：误以为 15 万能读莫纳什硕士、或对考公选调分校属地极敏感者"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-05",
+      "top_left": "04 · 新西兰奥大",
+      "top_mid": "",
+      "title_html": "新西兰奥大（#65）硕士真账：<br><span class=\"hl-yellow\">120-pt vs 180-pt</span> 差出 14 万",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🎓 120-pt（1 年）vs 180-pt（1.5 年）真账（1 NZD = 3.61 CNY）",
+          "body_html": "• <b>120-pt（1 年制 · 限荣誉学士 / PGDip / 高度对口本科）</b>：<br>◦ <b>分科学费</b>：文教 <b>16.53万–17.04万</b>、商科 <b>18.23万–19.17万+</b>、理工建筑 <b>21.03万</b><br>◦ <b>全包总账</b>：加服务费 ~0.41 万与法定生活费 7.22 万（NZD 20k），合计 <b>24.16万–28.66万+ CNY</b><br>• <b>180-pt（1.5 年制 · 绝大多数陆本直申 / 跨专业）</b>：<br>◦ <b>全包总账</b>：学费加服务费 25.41万–32.16万+，叠 1.5 年生活费 10.83 万，直冲 <span class=\"hl-yellow\">36.24万–42.99万+ CNY</span><br>• <b>同国备选院校</b>：奥塔哥（=#197）、梅西（=#230）、维多利亚（=#240）、坎特伯雷（#261）"
+        },
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "📏 中国本科 9 分制 GPE 与语言线",
+          "body_html": "• <b>GPE 5.0 对应均分</b>（常规硕士要求 4.0–5.0，热门 6.5+ 对应 83%–88%+）：<br>◦ <b>清单内院校</b>：约 <b>78.4%</b>；<b>清单外院校（多数双非）</b>：约 <b>81.7%</b><br>• <b>语言硬线</b>：标准要求 <b>Academic IELTS 6.5（单项 ≥ 6.0）</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "⚠️ 隐藏暗坑与买方劝退画像：",
+          "body_html": "• <b>暗坑</b>：法定 NZD 20,000 仅为签证底线，奥克兰实际房租更高，且陆本多被分入 180-pt<br>• <b>🛑 劝退谁</b>：总预算死卡 22 万以内、或只为拿前百文凭立刻回国考编却多花一倍钱者"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-06",
+      "top_left": "05 · 新西兰工签",
+      "top_mid": "",
+      "title_html": "多花 18 万去新西兰图什么？<br>看清 <span class=\"hl-yellow\">3 年 PSWV</span> 与 <span class=\"hl-green\">25 小时打工</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ Level 9 硕士四大政策杠杆（immigration.govt.nz 现行）",
+          "body_html": "• <b>3 年开放工签 PSWV</b>：境内全日制读满 <b>≥30 周</b> 完成 Level 9 硕士，毕业获 <b>3 年无雇主限制开放工签</b><br>• <b>配偶与在读打工政策</b>：<br>◦ <b>配偶开放工签</b>：硕士在读期间配偶即可申请开放工签，无需先拿雇主 offer<br>◦ <b>兼职工时放宽</b>：合资格全日制学生学期内合法打工上限已上调至 <b>25 小时/周</b>（假期可全职）<br>• <b>6 分制技术移民（SMC）</b>：凑满 <b>6 分</b> 且持 <b>认证雇主（Accredited Employer）</b> 全职技能工作或 offer"
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "⚠️ 隐藏暗坑与买方劝退画像：",
+          "body_html": "• <b>暗坑</b>：<br>◦ <b>就业池体量小</b>：跨专业或无本地实习者找认证雇主技能岗竞争激烈<br>◦ <b>兼职难覆全局</b>：180-pt 课业紧，靠 25 小时/周兼职难覆盖全额学费与奥克兰房租<br>• <b>🛑 劝退谁</b>：误以为读完硕士自动发永居、或口语薄弱不愿扎根本地职场者"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-07",
+      "top_left": "06 · 同分推演",
+      "top_mid": "",
+      "title_html": "同为双非均分 81、雅思 6.5：<br>甲选 <span class=\"hl-green\">16 万 UM</span> vs 乙选 <span class=\"hl-yellow\">38 万奥大</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 学生甲（死预算 16–18 万 · 回国考编/进国企）",
+          "body_html": "• <b>策略</b>：放弃高杠杆贷款去新西兰，主申 <b>马来亚大学 UM（#58）</b> 对口授课型（免 6% SST），提前 3 个月办 EMGS<br>• <b>结果</b>：1.5 年内总花 <b>14万–17万</b> 拿 QS 前百留服硕士，零负债轻装赶国内秋招与考编"
+        },
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "✅ 学生乙（可协调至 35–40 万 · 留当地工作与移民）",
+          "body_html": "• <b>策略</b>：避开“20 万读奥大”假话后备足资金，用均分 81+ 冲 <b>奥克兰大学（#65）180-pt 1.5 年制</b>（双非 GPE 5.0 约卡 81.7%），读满 ≥30 周拿 <b>3 年开放工签 PSWV</b><br>• <b>结果</b>：在读靠 <b>25 小时/周</b> 兼职攒本地履历，毕业借 3 年自由求职期冲认证雇主与 6 分制"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-08",
+      "top_left": "07 · 速查总表",
+      "top_mid": "",
+      "title_html": "2026 大马 vs 新西兰硕士 <span class=\"hl-yellow\">4 维速查总表</span>",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "路径与学制 (2026 QS)",
+            "含生活费总账",
+            "均分与语言门槛",
+            "工签与认证边界"
+          ],
+          "rows": [
+            {
+              "tone": "green",
+              "cells": [
+                "马来亚大学 UM (#58)<br>1–1.5 年",
+                "<b>7.50–16.96 万</b>",
+                "CGPA 3.00+<br>雅思 6.0",
+                "免 6% SST · 12个月求职签<br>回国考编性价比极高"
+              ]
+            },
+            {
+              "tone": "normal",
+              "cells": [
+                "大马分校 莫(=#36)/诺(#97)<br>1–2 年",
+                "<b>13.0–24.0 万</b>",
+                "CGPA 2.50–3.00+<br>雅思 6.0–6.5",
+                "含 6% SST · 留服标校区<br>无开放 PSW 工签"
+              ]
+            },
+            {
+              "tone": "alt",
+              "cells": [
+                "奥克兰大学 120-pt (#65)<br>1 年",
+                "<b>24.16–28.66 万+</b>",
+                "荣誉/对口本科<br>GPE 5.0 / 雅思 6.5",
+                "3年 PSWV + 配偶工签<br>学期内打工 25h/周"
+              ]
+            },
+            {
+              "tone": "red",
+              "cells": [
+                "奥克兰大学 180-pt (#65)<br>1.5 年",
+                "<b>36.24–42.99 万+</b>",
+                "普通陆本/跨申<br>双非 GPE5.0 ~81.7%",
+                "3年 PSWV + 配偶工签<br>可走 6分制认证雇主"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💡 汇率与时间窗口实操（1 MYR=1.60 / 1 NZD=3.61）：",
+          "body_html": "• <b>预算 12–22 万回国</b>：大马公立与诺丁汉分校才是真正落地的方案，注意提前 <b>4–8 周</b> 办 EMGS<br>• <b>冲新西兰工签</b>：务必核清录取给的是 <b>120-pt 还是 180-pt</b>，再核算家庭现金流"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-09",
+      "top_left": "08 · 决策边界",
+      "top_mid": "",
+      "kicker_html": "⚠️ 同样均分 80，为什么有人 15 万落地前百，有人多花 25 万走奥大？",
+      "title_html": "决定大马还是新西兰的 <span class=\"hl-yellow\">3 个交叉变量</span>",
+      "lead_html": "1. <b>是否卡在 180-pt 门槛</b>：普通陆本或跨专业直申奥大通常须读 1.5 年 180-pt，总预算瞬间比大马公立翻倍。<br>2. <b>毕业去向（回国 vs 留海外）</b>：回国只认 QS 前百与留服学历，UM（#58）性价比突出；要 3 年 PSWV 与配偶工签才上新西兰。<br>3. <b>清单内外均分与语言</b>：双非非清单在奥大 GPE 5.0 约需 81.7% 且雅思 6.5(6.0)；75–79 分或有工作经验更适配大马。",
+      "blocks": [
+        {
+          "type": "cta_box",
+          "prompt_html": "💬 大家对比大马和新西兰硕士时，最纠结哪一点？欢迎评论区聊聊：",
+          "pill_text": "【本科类型 + 专业 + 均分/CGPA + 雅思 + 预算上限与去向】",
+          "examples": [
+            "📌 <b>处境 1</b>：「双非一本经管 + 均分81 雅思6.0 + 预算18万想冲UM还是诺丁汉大马」",
+            "📌 <b>处境 2</b>：「公办二本工科 + 均分82 雅思6.5 + 可凑38万想搏奥大180-pt拿3年PSWV」",
+            "📌 <b>处境 3</b>：「考研双保险均分77 + 预算15万内想问UKM/UPM稳不稳」"
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "green",
+          "title_html": "💡 买方备忘录（建议点 ⭐ 收藏防刷走）：",
+          "body_html": "• 定方案前务必对照官网确认大马分校 <b>6% SST 税后价</b> 与奥大 <b>120/180 学分制</b>，欢迎同分段同学交流思路"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    }
+  ]
+}

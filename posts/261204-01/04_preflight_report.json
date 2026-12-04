@@ -1,0 +1,31 @@
+{
+  "post_id": "261204-01",
+  "mode": "content-only (deck.json)",
+  "gate": "preflight_gate.py (machine gate #1)",
+  "timestamp": "2026-12-03T14:33:51.187067+00:00",
+  "slide_count": 9,
+  "status": "PASS",
+  "content_hash": "e6d3b223789f23c8",
+  "checks": {
+    "upstream_deliverables": "PASS",
+    "title_length": "PASS (19 chars): 本申硕算账｜12-22万大马新西兰申硕",
+    "banned_words": "PASS",
+    "body_plus_hashtags_length": "PASS (949/1000 chars incl. hashtags)",
+    "zero_decorative_english": "PASS",
+    "slide_count": "PASS (9 slides)",
+    "pagination_consistency": "PASS",
+    "render_freshness_and_dimensions": "PASS (content-only deck.json; JPG export on-demand via tools/dashboard.html)",
+    "chromium_dom_geometry": "PASS",
+    "typography_and_inner_overflow": "PASS",
+    "regions_limit": "PASS (2/2: 马来西亚, 新西兰)",
+    "pair_slide_delta": "PASS (no peer on disk)",
+    "cover_image_uniqueness": "PASS",
+    "graphical_cover_real_asset": "PASS",
+    "text_md_sections": "PASS",
+    "qs_rank_traceability": "PASS",
+    "fact_freshness_90d": "PASS",
+    "cross_region_leak": "PASS",
+    "chrome_brevity": "PASS"
+  },
+  "errors": []
+}

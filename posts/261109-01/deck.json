@@ -1,0 +1,333 @@
+{
+  "post_id": "261109-01",
+  "track": "masters",
+  "template": {
+    "master_style": "apple_notes",
+    "cover_mode": "text",
+    "cover_variant": "B1_swiss_duel",
+    "bg_texture": "ruled_paper",
+    "palette": "navy_emerald",
+    "card_style": "soft_white",
+    "typo_style": "sans_marker",
+    "chrome_style": "ios_memo",
+    "theme": "navy_emerald",
+    "body_style": "apple_notes"
+  },
+  "cover": {
+    "has_cover": false,
+    "bg_mode": "bg_color",
+    "font_key": "sans_heavy",
+    "color_layout": "quote_left",
+    "bg_color_key": "sage_jennie",
+    "underline_key": "pink_jennie",
+    "image_layout": "bottom_mag_left",
+    "topic_lines": [
+      "双非均分 <span class=\"hl-1\">75–80</span>",
+      "申澳洲八大硕士",
+      "怎么选算分阵营？"
+    ],
+    "sub_verdict": "算术均分 vs 加权均分，选错直接差 2–3 分",
+    "has_image": false,
+    "masthead": {
+      "badge": "26Fall 澳硕内参",
+      "column": "大熙教育 · 本申硕专栏",
+      "right_meta": ""
+    },
+    "kicker": "双非一本 / 二本 / 独立学院 · 考研双保险 · 11月无雅思可先拿预录取",
+    "title_lines": [
+      "双非均分 <span class=\"hl-1\">75–80</span>",
+      "申澳洲八大硕士",
+      "<span class=\"hl-2\">算分阵营与捡漏清单</span>"
+    ],
+    "verdict": {
+      "one_liner_html": "同一张成绩单<b>算术分与加权分能差 2–3 分</b>！选对算分阵营，75–80 分稳进世界前 40：",
+      "pills": [
+        {
+          "label": "🟢 算术均分阵营（新南 #20 / 悉尼 =#25 / 莫纳什 =#36）",
+          "verdict": "按门数平均选修课拉分 · 双非 73–80 捡漏主力",
+          "tone": "green"
+        },
+        {
+          "label": "🔴 加权均分阵营（墨大 #19 / 昆大 =#42 / 西澳 #77 / 新阿德 =#82）",
+          "verdict": "严卡核心专业课 · 70–78 分重点攻昆大、西澳与新阿德",
+          "tone": "red"
+        },
+        {
+          "label": "⏱️ 澳洲 485 工签红线（重修 3.1–3.6万/门）",
+          "verdict": "必须读满 2年(92周) · 珀斯/阿德莱德 2+1=3年工签",
+          "tone": "amber"
+        }
+      ]
+    },
+    "media": {
+      "frame_style": "gallery_white",
+      "show_badges": true,
+      "slots": [
+        {
+          "id": "hero",
+          "src": "../posts/261101-02/cover_bg_uk_aus.jpg",
+          "label": "🇦🇺 澳洲八大硕士选校内参",
+          "badge": "双非 75–80 算分红黑榜",
+          "zoom": 1.2,
+          "pan_x": 50,
+          "pan_y": 75,
+          "brightness": 100,
+          "contrast": 100,
+          "warmth": 0,
+          "saturation": 100
+        }
+      ]
+    },
+    "footer": {
+      "left": "大熙教育 · 本申硕专栏",
+      "right": "右滑看完整拆解 →"
+    }
+  },
+  "slides": [
+    {
+      "id": "xhs-02",
+      "top_left": "01 · 算分阵营",
+      "top_mid": "",
+      "title_html": "为什么同是双非 77 分，有人录悉尼有人被拒？<br>先分清八大 <span class=\"hl-yellow\">「算术均分 vs 加权均分」</span> 阵营！",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "📐 阵营一：看「算术平均分」（所有科目分数直接相加 ÷ 门数）",
+          "body_html": "• <b>代表院校</b>：<span class=\"hl-green\">悉尼大学（QS =#25）、莫纳什大学（QS =#36）、新南威尔士大学（QS #20，主流商科/传媒看全科算术分）</span>。<br>• <b>买方红利</b>：不论是 1 学分通识选修课还是 5 学分专业核心课，权重完全相等！若你专业大课偏低、但公选思政体育课刷到了 88–92 分，<b>算术均分往往比加权高出 2–3 分</b>，直接跨过录取线！"
+        },
+        {
+          "type": "card",
+          "accent": "blue",
+          "badge": "⚖️ 阵营二：看「加权平均分」（分数 × 学分 ÷ 总学分）",
+          "body_html": "• <b>代表院校</b>：<b>墨尔本大学（QS #19，商学院重点算后三年/最后 24 门课加权）、昆士兰大学（QS =#42）、西澳大学（QS #77）、新阿德莱德大学（QS =#82）、澳国立（QS =#32）</b>。<br>• <b>适合人群</b>：高学分专业必修课考得好、但低学分选修课随手混过去的同学。"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "🚨 无雅思有条件录取（Con-Offer）配额满位撤回预警：",
+          "body_html": "澳洲八大虽允许大三满 5–6 学期<b>无雅思先递交拿 Con-Offer</b>，但受澳洲国际生配额（Caps）收紧影响，悉尼与新南热门专业一旦满员会<b>提前关闸或撤回逾期未补雅思换无条件录取（Uncon）的席位</b>！"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-03",
+      "top_left": "02 · 前25名校",
+      "top_mid": "",
+      "title_html": "双非 78–80+ 冲世界前 25 头部八大：<br>绕开墨大商科铁壁，主攻 <span class=\"hl-yellow\">新南与悉尼交叉仓</span>！",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "red",
+          "title_html": "❌ 墨尔本大学（QS #19）：双非 75–80 分的主院商科禁区",
+          "body_html": "墨大商学院（MBS）严卡内地高校 Tier 名单且重点核算<b>后三年（最后 24 门课）加权均分</b>，普通双非商科要求高达 <b>85–90+</b>（部分非名单双非直接拒收），仅极少工科/教育分支双非 80–85+ 可试，75–79 分切勿盲投当分母！"
+        },
+        {
+          "type": "card",
+          "accent": "green",
+          "title_html": "✅ 新南威尔士（QS #20）&amp; 悉尼大学（QS =#25）：78–80+ 交叉粮仓",
+          "body_html": "两校核心商科（Master of Commerce）对双非普遍卡 85–87+；但双非算术均分 <b>75–80（稳妥 78–80+）</b> 可重点切入 <span class=\"hl-green\">项目管理（Project Management）、数字传播与文化/传媒、部分工程与 IT 交叉、教育与公共政策</span>！2026 学费约 4.4–6.2 万澳元/年（按 1 AUD=4.65 CNY 折算，悉墨年总花费 <b>36–45 万人民币</b>）。"
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "⚠️ 隐藏暗坑与买方劝退画像（挂一门重修费超 3 万人民币）：",
+          "body_html": "• <b>暗坑</b>：新南（UNSW）实行 <b>Trimester 三学期制（每学期仅 10 周）</b>，且商科/IT/工程大量课程执行 <b>Double Pass（平时与期末卷面须双及格）</b>，挂一门 6 学分课程重修费高达 <b>6,600–7,750 澳元（约 3.1–3.6 万人民币）</b>！<br>• <b>🛑 劝退谁</b>：高学分专业课低且不拆算法硬磕墨大商科的人；抗压弱怕快节奏闭卷考的人。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-04",
+      "top_left": "03 · 前50主力",
+      "top_mid": "",
+      "title_html": "双非 75–78 分稳进世界前 50 主力粮仓：<br><span class=\"hl-yellow\">莫纳什与昆士兰</span> 最友好，切记核对学制代码！",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "🔥 莫纳什大学（QS =#36 · 看算术均分）：双非 75–80 最友好前 40",
+          "body_html": "双非算术均分 <b>73–75</b> 即可申传媒、教育、部分 IT 与文科；算术均分 <b>75–80</b> 可广泛覆盖 <span class=\"hl-green\">银行与金融（Banking and Finance）、商业管理（Business）、IT、工程与传播学</span>！2026 学费 4.1–5.8 万澳元/年（约 19.1–27.0 万人民币，墨尔本年总花费 <b>36–44 万</b>）。"
+        },
+        {
+          "type": "card",
+          "accent": "blue",
+          "badge": "🏛️ 昆士兰大学（QS =#42）&amp; 澳国立（QS =#32）：高性价比前 50",
+          "body_html": "• <b>昆士兰（QS =#42，看加权）</b>：双非 <b>75–80</b> 可申工程、数据科学/IT、国际商务/旅游管理与传媒（核心商科 Master of Commerce 双非需 80–85）；布里斯班年总花费 <b>31–39 万</b>，比悉尼省 5 万+。<br>• <b>澳国立（QS =#32，看加权）</b>：多数专业双非需 80+，但特定财经双非名单院校或计算机/工程交叉在 75–80 有择优空间。"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "⚠️ 隐藏暗坑与买方劝退画像（1.5 年制 vs 2 年制代码死局）：",
+          "body_html": "• <b>暗坑</b>：同一专业的 <b>1.5 年制严卡本科同名专业背景且毕业无 485 工签</b>，而 <b>2 年制才接受跨专业申请并满足 92 周工签要求</b>，网申填错课程代码直接被拒！<br>• <b>🛑 劝退谁</b>：为省半年学费盲选 1.5 年制、临毕业又后悔想留澳拿工签找工作的人。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-05",
+      "top_left": "04 · 前百偏远",
+      "top_mid": "",
+      "title_html": "均分 73–76 稳守 <span class=\"hl-yellow\">QS 前百 + 多拿 1 年工签</span>：<br>认准西澳大学与 2026 新阿德莱德大学！",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 西澳大学（QS #77）&amp; 新阿德莱德大学（QS =#82）：双非一视同仁",
+          "body_html": "• <b>合并新政</b>：原阿德莱德大学与南澳大学于 2026 年正式合并启用为 <b>新阿德莱德大学（Adelaide University，QS =#82）</b>，稳居世界前百。<br>• <b>低分友好</b>：两校对公办一本、二本及独立学院极其友好，加权均分 <b>70–75（稳妥 73–76）</b> 即可覆盖主流<b>会计金融、商业分析、IT、工程、传媒与教育硕士</b>！"
+        },
+        {
+          "type": "card",
+          "accent": "blue",
+          "badge": "💰 预算立省 + Category 2 偏远地区「2+1=3 年」工签双重红利",
+          "body_html": "• <b>自动奖学金与低生活费</b>：2026 学费 4.0–5.4 万澳元/年（约 18.6–25.1 万人民币），且西澳大学对达标国际生提供自动审理奖学金减免（每年减 <b>5,000–12,000 澳元，约 2.3–5.6 万人民币</b>）；珀斯与阿德莱德年总花费仅 <span class=\"hl-green\">28–35 万人民币/年（比悉尼每年省 6–10 万！）</span>。<br>• <b>3 年工签</b>：两城属移民局 <b>Category 2 偏远地区</b>，读满 2 年硕士毕业获 <b>2 年工签 + 可续二签 1 年 = 共 3 年工签</b>！"
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "⚠️ 隐藏暗坑与买方劝退画像：",
+          "body_html": "续签第 3 年工签要求首签期间必须在偏远地区居住工作；且珀斯（偏能源矿业/工程）与阿德莱德的跨国金融投行总部岗位少于悉墨。<b>🛑 劝退谁</b>：一心只想在澳洲当地找投行总部实习、嫌安静城市节奏慢的人。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-06",
+      "top_left": "05 · 485工签",
+      "top_mid": "",
+      "title_html": "选 <span class=\"hl-yellow\">1–1.5 年制</span> 回国，还是选 <span class=\"hl-green\">2 年制</span> 留澳？<br>一表算清 15–30 万差价与 2026 工签死线！",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["对比维度", "1 年制 / 1.5 年制硕士", "2 年制硕士 (CRICOS ≥92周)"],
+          "rows": [
+            {
+              "tone": "normal",
+              "cells": [
+                "读完总花费 (RMB)",
+                "<span style=\"color:#065F46;font-weight:800;\">1年30–45万 / 1.5年45–65万 (省15–30万)</span>",
+                "2年总账 56–88 万 (视城市而定)"
+              ]
+            },
+            {
+              "tone": "alt",
+              "cells": [
+                "本科背景要求",
+                "严卡本科同专业/相关背景或工作经验",
+                "<span style=\"color:#065F46;font-weight:800;\">✔ 广泛接受跨专业零基础转码/转商</span>"
+              ]
+            },
+            {
+              "tone": "normal",
+              "cells": [
+                "澳洲 485 工签资格",
+                "<span style=\"color:#DC2626;font-weight:800;\">✖ 不满 92 周，毕业直接无 485 工签！</span>",
+                "<span style=\"color:#065F46;font-weight:800;\">✔ 悉墨布获 2 年 / 珀斯阿德堪培拉 3 年</span>"
+              ]
+            },
+            {
+              "tone": "alt",
+              "cells": [
+                "国内留服与考公选调",
+                "<span style=\"color:#065F46;font-weight:800;\">✔ 中留服硕士认证同权 · 早半年至1年秋招</span>",
+                "<span style=\"color:#065F46;font-weight:800;\">✔ 中留服认证同权 · 多1个暑期实习窗</span>"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "🚨 2026 澳洲 485 工签（Subclass 485）三条硬性新规必记！",
+          "body_html": "1. <b>学习时长红线</b>：必须完成 CRICOS 注册不少于 <b>2 学年（92 周）</b> 且在澳境内实际就读不少于 <b>16 个自然月</b>（用国内本科课程抵免学分导致不足 92 周也会失去工签！）。<br>2. <b>语言门槛上调</b>：雅思总分 <b>≥6.5（单项 ≥5.5）</b>，且成绩单有效期由 3 年缩短为递签前 <b>1 年（12 个月）内考出</b>。<br>3. <b>年龄上限收紧</b>：授课型硕士申请人递交时必须 <b>≤35 周岁</b>（原为 50 岁）。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-07",
+      "top_left": "06 · 同分推演",
+      "top_mid": "",
+      "title_html": "同为双非一本财经 77.5 分 · 11 月无雅思：<br>为什么甲 <span style=\"color:#DC2626;\">拒信+失工签</span>，乙 <span class=\"hl-green\">稳拿前 25+工签</span>？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "✖ 学生甲（不拆算分盲投墨大 + 误选 1.5 年制代码 → 连环踩坑）",
+          "body_html": "• <b>背景</b>：成绩单全科约 77.5 分（高学分专业课低导致<b>加权仅 76.4 分</b>，但选修高使<b>算术均分达 79.2 分</b>），总预算 60 万。<br>• <b>致命失误</b>：① 拿着 76.4 的加权分硬投<b>墨尔本大学（QS #19）商科</b>，直接因不达双非 85+ 线秒拒；② 申悉尼与莫纳什时为省钱填了 <b>1.5 年制代码</b>，不仅因跨专业方向不符被悉尼拒录，入读 1.5 年制后临近毕业想留澳才发现<b>不满 92 周彻底无缘 485 工签</b>！"
+        },
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 学生乙（利用算术 79.2 分优势 + 锁 2 年制 → 悉尼/新南/莫纳什三丰收！）",
+          "body_html": "• <b>第 1 步（11 月精准走算术均分阵营抢 Con-Offer）</b>：彻底放弃墨大，用 <b>79.2 算术均分</b> 无雅思递交 <b>① 悉尼大学（QS =#25）项目管理 2 年制 + ② 新南威尔士（QS #20）传媒与数字传播 + ③ 莫纳什（QS =#36）银行与金融 2 年制 + ④ 新阿德莱德（QS =#82）保底</b>，12 月全数拿到有条件录取！<br>• <b>第 2 步（次年 3 月前补交雅思 6.5 锁死 COE）</b>：避开满位撤回潮顺利入读，毕业既拿 <b>QS 前 30 留服硕士</b>，又手握 <b>2 年澳洲 485 工签</b> 进退自如！"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-08",
+      "top_left": "07 · 速查总表",
+      "top_mid": "",
+      "title_html": "2026 澳洲八大 <span class=\"hl-yellow\">算分 · 门槛 · 预算 · 工签</span> 速查表",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["八大院校 (2026 QS)", "均分算法", "双非 75–80 可申策略", "年总花费", "2年硕工签"],
+          "rows": [
+            { "tone": "normal", "cells": ["墨尔本大学 (#19)", "<span style=\"color:#DC2626;font-weight:800;\">后3年加权</span>", "<span style=\"color:#DC2626;\">✖ 商科卡Tier与85-90+，75-80劝退</span>", "36–45万", "2 年"] },
+            { "tone": "alt", "cells": ["新南威尔士 (#20)", "<span style=\"color:#059669;font-weight:800;\">主流算术分</span>", "✔ 78–80+冲项目管理/传媒/工程交叉", "<b>36–45万</b>", "2 年"] },
+            { "tone": "normal", "cells": ["悉尼大学 (=#25)", "<span style=\"color:#059669;font-weight:800;\">全科算术分</span>", "✔ 78–80+冲项目管理/数字传播/教育", "<b>36–45万</b>", "2 年"] },
+            { "tone": "alt", "cells": ["澳国立大学 (=#32)", "<span style=\"color:#2563EB;font-weight:800;\">加权均分</span>", "▲ 多数需80+，特定财经双非/IT可试", "<b>31–39万</b>", "<span style=\"color:#059669;font-weight:800;\">2+1=3年</span>"] },
+            { "tone": "normal", "cells": ["莫纳什大学 (=#36)", "<span style=\"color:#059669;font-weight:800;\">全科算术分</span>", "<span style=\"color:#059669;font-weight:800;\">✔ 75–80广申商科/银行金融/IT/传媒</span>", "<b>36–44万</b>", "2 年"] },
+            { "tone": "alt", "cells": ["昆士兰大学 (=#42)", "<span style=\"color:#2563EB;font-weight:800;\">加权均分</span>", "✔ 75–80申工程/数据IT/国商/旅游", "<b>31–39万</b>", "2 年"] },
+            { "tone": "green", "cells": ["西澳(#77)/新阿德(=#82)", "<span style=\"color:#2563EB;font-weight:800;\">加权均分</span>", "<span style=\"color:#059669;font-weight:800;\">✔ 73–76全覆盖商科/IT/工程/传媒</span>", "<b>28–35万</b>", "<span style=\"color:#059669;font-weight:800;\">2+1=3年</span>"] }
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💡 为什么「英澳联申」或「港澳联申」是考研与双非党的防踏空标配？",
+          "body_html": "澳洲八大 <b>无申请费或低申请费、允许无雅思先锁世界前 50 有条件录取</b>，且 2 月与 7 月双季入学完美无缝衔接国内 12 月考研出分与次年春招/秋招！"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-09",
+      "top_left": "08 · 决策边界",
+      "top_mid": "",
+      "kicker_html": "⚠️ 为什么同样均分 77，照搬网上的选校模板还是会踩空？",
+      "title_html": "决定能否录八大前 50 的 <span class=\"hl-yellow\">3 个隐藏交叉变量</span>：<br>差一个条件，主攻院校与学制就完全不同！",
+      "lead_html": "1. <b>成绩单结构分差</b>：选修课高、专业课低的人走悉尼/莫纳什算术分能涨 2–3 分；反之走昆士兰/西澳加权分更占优。<br>2. <b>本科院校内部档次</b>：双非一本财经名校 vs 普通公办二本 vs 独立学院，在各院内部名单存在 2–5 分隐形分差。<br>3. <b>课程代码与免课陷阱</b>：同专业 1.5 年制严卡对口背景且无 485 工签；2 年制若盲目申请学分减免（RPL）导致境内就读不足 92 周，同样会丧失工签资格！",
+      "blocks": [
+        {
+          "type": "cta_box",
+          "prompt_html": "💬 大家目前在规划 26Fall 澳硕时，最卡在哪个环节？欢迎评论区聊聊：",
+          "pill_text": "【本科院校性质 + 专业 + 算术/加权均分 + 纠结 1.5 年还是 2 年制】",
+          "examples": [
+            "📌 <b>处境 1</b>：「双非一本会计 + 加权76.5/算术79 + 冲悉尼项目管理还是莫纳什」",
+            "📌 <b>处境 2</b>：「公办二本新传 + 均分77无雅思 + 跨申传媒纠结1.5年还是2年」",
+            "📌 <b>处境 3</b>：「独立学院计算机 + 均分75 + 预算60万看昆士兰/西澳/新阿德梯度」"
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "green",
+          "title_html": "💡 买方备忘录（建议先点 ⭐ 收藏本帖防刷走）：",
+          "body_html": "递交前务必拉出完整成绩单同时算一遍<b>算术平均分与加权平均分</b>，并核对目标课程的 <b>CRICOS 注册周数是否 ≥92 周</b>。同分段同学欢迎在评论区一起交流各自的选校定校思路！"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    }
+  ]
+}

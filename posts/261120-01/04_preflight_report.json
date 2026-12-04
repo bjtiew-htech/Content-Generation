@@ -1,0 +1,31 @@
+{
+  "post_id": "261120-01",
+  "mode": "content-only (deck.json)",
+  "gate": "preflight_gate.py (machine gate #1)",
+  "timestamp": "2026-11-19T13:56:32.864855+00:00",
+  "slide_count": 9,
+  "status": "PASS",
+  "content_hash": "85e07607d69ca091",
+  "checks": {
+    "upstream_deliverables": "PASS",
+    "title_length": "PASS (20 chars): 本申硕捡漏｜双非80-83申新加坡硕士单",
+    "banned_words": "PASS",
+    "body_plus_hashtags_length": "PASS (901/1000 chars incl. hashtags)",
+    "zero_decorative_english": "PASS",
+    "slide_count": "PASS (9 slides)",
+    "pagination_consistency": "PASS",
+    "render_freshness_and_dimensions": "PASS (content-only deck.json; JPG export on-demand via tools/dashboard.html)",
+    "chromium_dom_geometry": "PASS",
+    "typography_and_inner_overflow": "PASS",
+    "regions_limit": "PASS (1/2: 新加坡)",
+    "pair_slide_delta": "PASS (delta=0 vs 261109-01)",
+    "cover_image_uniqueness": "PASS",
+    "graphical_cover_real_asset": "PASS",
+    "text_md_sections": "PASS",
+    "qs_rank_traceability": "PASS",
+    "fact_freshness_90d": "PASS",
+    "cross_region_leak": "PASS",
+    "chrome_brevity": "PASS"
+  },
+  "errors": []
+}

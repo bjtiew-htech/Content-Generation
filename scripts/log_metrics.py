@@ -20,6 +20,7 @@ from common import REPO_ROOT
 
 SNAP = os.path.join(REPO_ROOT, "tracker", "metrics_snapshots.csv")
 MASTER = os.path.join(REPO_ROOT, "tracker", "posts_master.csv")
+PERF = os.path.join(REPO_ROOT, "tracker", "performance_log.csv")
 MIN_IMPRESSIONS = 200       # 预注册：低于此值视为疑似限流，整对剔除
 MIN_PAIRS_SAME_DIR = 4      # 预注册：6 对中至少 4 对方向一致
 ALPHA = 0.05
@@ -28,6 +29,27 @@ ALPHA = 0.05
 def read_csv(path):
     with open(path, encoding="utf-8") as f:
         return list(csv.DictReader(f))
+
+
+def _sync_rollup_csv(csv_path: str, post_id: str, updates: dict) -> None:
+    if not os.path.exists(csv_path):
+        return
+    with open(csv_path, encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        header = list(reader.fieldnames or [])
+        rows = list(reader)
+    changed = False
+    for r in rows:
+        if r.get("post_id") == post_id:
+            for k, v in updates.items():
+                if k in header:
+                    r[k] = v
+            changed = True
+    if changed:
+        with open(csv_path, "w", encoding="utf-8", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=header)
+            writer.writeheader()
+            writer.writerows(rows)
 
 
 def add(a):
@@ -39,22 +61,43 @@ def add(a):
     age = max((today - pub).days, 1)
     ctr = round(100 * a.views / a.impressions, 2) if a.impressions else 0.0
     inter = a.likes + a.comments + a.saves + a.shares
+    inter_rate = round(100 * inter / a.views, 2) if a.views else 0.0
+    vel = round(a.impressions / age, 1)
     rows = read_csv(SNAP)
     prev = [r for r in rows if r["post_id"] == a.post_id]
     delta = a.impressions - (int(prev[-1]["impressions"]) if prev else 0)
     row = {
         "snapshot_date": today.isoformat(), "post_id": a.post_id, "publish_date": pub.isoformat(),
         "age_days": age, "checkpoint_type": a.checkpoint, "impressions": a.impressions, "views": a.views,
-        "cover_ctr_pct": ctr, "interaction_rate_pct": round(100 * inter / a.views, 2) if a.views else 0.0,
+        "cover_ctr_pct": ctr, "interaction_rate_pct": inter_rate,
         "likes": a.likes, "comments": a.comments, "saves": a.saves, "shares": a.shares,
         "avg_view_sec": a.avg_view_sec, "new_followers": a.followers,
-        "delta_impressions": delta, "velocity_imp_per_day": round(a.impressions / age, 1),
+        "delta_impressions": delta, "velocity_imp_per_day": vel,
     }
     with open(SNAP, encoding="utf-8") as f:
         header = next(csv.reader(f))
     with open(SNAP, "a", encoding="utf-8", newline="") as f:
         csv.DictWriter(f, fieldnames=header).writerow({k: row.get(k, "") for k in header})
-    print(f"[metrics] {a.post_id} {a.checkpoint}: 曝光 {a.impressions} 观看 {a.views} 封面CTR {ctr}%")
+
+    rollup_updates = {
+        "latest_snapshot_date": today.isoformat(),
+        "snapshot_date": today.isoformat(),
+        "age_days": age,
+        "impressions": a.impressions,
+        "views": a.views,
+        "cover_ctr_pct": ctr,
+        "interaction_rate_pct": inter_rate,
+        "likes": a.likes,
+        "comments": a.comments,
+        "saves": a.saves,
+        "shares": a.shares,
+        "avg_view_sec": a.avg_view_sec,
+        "new_followers": a.followers,
+        "velocity_imp_per_day": vel,
+    }
+    _sync_rollup_csv(MASTER, a.post_id, rollup_updates)
+    _sync_rollup_csv(PERF, a.post_id, rollup_updates)
+    print(f"[metrics] {a.post_id} {a.checkpoint}: 曝光 {a.impressions} 观看 {a.views} 封面CTR {ctr}% (已同步至 posts_master.csv)")
 
 
 def evaluate(a):

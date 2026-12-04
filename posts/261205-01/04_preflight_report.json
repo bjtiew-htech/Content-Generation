@@ -1,0 +1,31 @@
+{
+  "post_id": "261205-01",
+  "mode": "content-only (deck.json)",
+  "gate": "preflight_gate.py (machine gate #1)",
+  "timestamp": "2026-12-04T00:58:11.833396+00:00",
+  "slide_count": 9,
+  "status": "PASS",
+  "content_hash": "f76c93d62fd4c28f",
+  "checks": {
+    "upstream_deliverables": "PASS",
+    "title_length": "PASS (18 chars): 本申硕双保险｜考研后美研春季入学清单",
+    "banned_words": "PASS",
+    "body_plus_hashtags_length": "PASS (575/1000 chars incl. hashtags)",
+    "zero_decorative_english": "PASS",
+    "slide_count": "PASS (9 slides)",
+    "pagination_consistency": "PASS",
+    "render_freshness_and_dimensions": "PASS (content-only deck.json; JPG export on-demand via tools/dashboard.html)",
+    "chromium_dom_geometry": "PASS",
+    "typography_and_inner_overflow": "PASS",
+    "regions_limit": "PASS (1/2: 美国)",
+    "pair_slide_delta": "PASS (no peer on disk)",
+    "cover_image_uniqueness": "PASS",
+    "graphical_cover_real_asset": "PASS",
+    "text_md_sections": "PASS",
+    "qs_rank_traceability": "PASS",
+    "fact_freshness_90d": "PASS",
+    "cross_region_leak": "PASS",
+    "chrome_brevity": "PASS"
+  },
+  "errors": []
+}

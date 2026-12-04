@@ -1,0 +1,280 @@
+{
+  "post_id": "261120-02",
+  "track": "undergrad",
+  "template": {
+    "master_style": "custom",
+    "cover_mode": "text",
+    "cover_variant": "B2_bento_grid",
+    "bg_texture": "blueprint_grid",
+    "palette": "burgundy_gold",
+    "card_style": "left_accent_note",
+    "typo_style": "sans_marker",
+    "chrome_style": "academic_bar",
+    "theme": "burgundy_gold",
+    "body_style": "cornell_grid"
+  },
+  "cover": {
+    "has_cover": false,
+    "bg_mode": "bg_color",
+    "font_key": "sans_heavy",
+    "color_layout": "quote_left",
+    "bg_color_key": "sage_jennie",
+    "underline_key": "pink_jennie",
+    "image_layout": "bottom_mag_left",
+    "topic_lines": [
+      "预算 <span class=\"hl-1\">130–240万</span>",
+      "美本前 50 直录 vs",
+      "加州 2+2 怎么选？"
+    ],
+    "sub_verdict": "UC 224–253万 vs 社大 152–182万",
+    "has_image": false,
+    "masthead": {
+      "badge": "2026 美本真账",
+      "column": "大熙教育 · 高申本专栏",
+      "right_meta": ""
+    },
+    "kicker": "高一至高三家长必存 · 按 1 USD=6.67 CNY 实算四年总账",
+    "title_lines": [
+      "预算 <span class=\"hl-1\">130–240 万</span>",
+      "读美国前 50 本科",
+      "直录还是 <span class=\"hl-2\">加州 2+2 转学</span>？"
+    ],
+    "verdict": {
+      "one_liner_html": "戳破“社大直转伯克利”假话！<b>UCB / UCLA / UCSD 不签 TAG</b>，且签约校大面积排除 CS",
+      "pills": [
+        {
+          "label": "🔴 四年直录（UC 系 vs 普渡 / UIUC）",
+          "verdict": "UC 224–253万(不看SAT) · 普渡 120–147万(强制SAT)",
+          "tone": "red"
+        },
+        {
+          "label": "🟢 加州社大 2+2 转学（立省 60–80万）",
+          "verdict": "四年总账 152–182万 · TAG 仅限 UCD/UCI 等 6 校",
+          "tone": "green"
+        },
+        {
+          "label": "🟡 留美 OPT 工签生死线",
+          "verdict": "常规 12 个月 · 选对 STEM 专业延至 36 个月",
+          "tone": "amber"
+        }
+      ]
+    },
+    "footer": {
+      "left": "大熙教育 · 高申本专栏",
+      "right": "右滑看完整拆解 →"
+    }
+  },
+  "slides": [
+    {
+      "id": "xhs-02",
+      "top_left": "01 · 认知纠偏",
+      "top_mid": "",
+      "title_html": "同样读美本前 50，为什么总账能差 <span class=\"hl-yellow\">100 万+</span>？<br>先避开让家长多花冤枉钱的两个误判！",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "red",
+          "title_html": "🚨 误判一：以为“美国公立大学都便宜”，忽略 UC 系涨破 56–63 万/年！",
+          "body_html": "• <b>UC 学费稳定计划真相</b>：虽然入学当年锁定 6 年学费不涨，但 2026–27 队列非居民基础学费+NRST 已升至 <b>$56,244–$60,651/年（约 37.5–40.5 万 CNY）</b>；加上加州食宿医保，<b>6 所主力 UC 年总预算（COA）已达 $84,770–$94,674/年（约 56–63 万 CNY）</b>，国际生基本无助学金，四年直录需 <b>224–253 万</b>！"
+        },
+        {
+          "type": "card",
+          "accent": "navy",
+          "title_html": "📊 误判二：轻信“随便读个加州社区大学，就能稳进伯克利或 UCLA”！",
+          "body_html": "• <b>协议红线铁律</b>：加州大学确实有 TAG（转学达标直转协议），但 <b>UCB（QS =#17）、UCLA（QS =#46）、UCSD（QS =#66）三校完全不签 TAG</b>！进这三校必须靠 <b>3.7–4.0+ GPA</b> 竞争录取（近年整体转学率仅约 20%–47%）；签约 TAG 的仅限 UCD/UCI/UCSB 等 6 校且大面积排除 CS！"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-03",
+      "top_left": "02 · 公立直录",
+      "top_mid": "",
+      "title_html": "2026 公立旗舰四年直录真实账单：<br><span class=\"hl-yellow\">UC 锁学费但贵</span> vs <span class=\"hl-green\">普渡/UIUC</span> 门槛大不同！",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "title_html": "🌴 加州系直录（UCB =#17 / UCLA =#46 / UCSD =#66 / UCD =#114 / UCI =#293）",
+          "body_html": "• <b>2026–27 年度总预算</b>：UCLA 校内 <b>$84,770（56.5万）</b>、UCD 校外 <b>$83,931（56.0万）</b>、UCSD <b>$86,500–$88,000（58万左右）</b>、UCI <b>~$88,871（59.3万）</b>、UCSB <b>~$90,216（60.2万）</b>、UCB <b>$93,944–$94,674（约 63万）</b>。<br>• <b>录取规则</b>：全系统 <b>Test-Blind 彻底不看 SAT/ACT</b>；语言门槛 TOEFL 4.5（旧 80）/ IELTS 6.5（冲前三多需旧 100+/7.0+）。"
+        },
+        {
+          "type": "card",
+          "accent": "green",
+          "title_html": "🌽 中西部公立三强（UIUC =#70 / 普渡 =#88 / UW-Madison =#110）",
+          "body_html": "• <b>UIUC</b>（U.S. News #34）：锁 4 年学费，2026–27 COA <b>$62,146–$72,976/年（4 年 166–195 万）</b>；SAT 可选。<br>• <b>UW-Madison</b>（U.S. News #34）：2026–27 标准 COA <b>$65,120–$68,000/年（4 年 174–190 万）</b>；SAT 可选。<br>• <b>Purdue</b>（U.S. News #55）：基础学费冻涨 <b>$28,794/年</b>（26–27 理工商新生加 <b>$2,000/年</b> 差额），4 年总账 <b>120–147 万</b>，但 <b>强制要求 SAT/ACT</b>！"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "⚠️ 隐藏暗坑与劝退画像：",
+          "body_html": "• <b>暗坑</b>：UIUC/Purdue 工学院大一分流/转 CS 竞争极激烈；Purdue 强制交 SAT。<br>• <b>🛑 劝退谁</b>：四年预算卡死在 180 万以内却盲申 UC 的家庭，或抗拒中西部严寒、没考 SAT 却想申普渡的孩子。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-04",
+      "top_left": "03 · 加州 2+2",
+      "top_mid": "",
+      "title_html": "加州社区大学 <span class=\"hl-yellow\">2+2 TAG 协议</span> 真账：<br>省钱换名校的 <span class=\"hl-green\">6 所签约校与排除铁律</span>！",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "title_html": "💰 2026–27 社大两年 + UC 两年真实总账（省 43–80 万，主流省 60–80 万）：",
+          "body_html": "• <b>前 2 年 CCC 费用</b>：SMC（$486/unit）全预算 <b>$33,000–$38,000/年（22–25.3万/年）</b>；硅谷 De Anza/Foothill 含高房租约 <b>$41,000–$45,000/年（27.3–30万/年）</b> → 两年合计 <b>40–56 万</b>。<br>• <b>后 2 年转入 UC</b>：约 <b>112–126.3 万</b> → <b>四年总账 152–182 万 CNY</b>（比 UC 直录净省 <b>60–80 万</b>）！"
+        },
+        {
+          "type": "card",
+          "accent": "navy",
+          "title_html": "📜 2026 TAG 官方签约校与「高竞争专业排除」红黑榜（每年 9 月签约 1 所）：",
+          "body_html": "• <b>❌ 不参与 TAG（只能竞争）</b>：<b>UCB、UCLA、UCSD</b>（需强 GPA 竞争转学）。<br>• <b>✅ 参与 TAG 6 校与专业红线</b>：<b>UCD</b>（GPA 3.20/工程 3.50，排除 CS/数据科学/商科）；<b>UCI</b>（GPA 3.40，排除全院 ICS 含 CS/商科，<b>Fall 2028 起再排除航天/计算机/电子/机械 4 大工程</b>）；<b>UCSB</b>（GPA 3.40，排除全工程学院与 CS）；<b>UCSC</b>（GPA 3.00，Fall 开放 CS 但属筛选专业严卡先修课 GPA）；<b>UCR</b>（多数 2.8–3.3，CS 需 3.60）；<b>UCM</b>（全专业开放）。"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "⚠️ 隐藏暗坑与劝退画像（无校内宿舍 + 学分上限）：",
+          "body_html": "• <b>暗坑</b>：须按 <b>Cal-GETC</b>（34 学分新通识）修满 60 semester 学分且不超 80 上限；禁止用冷门 TAG 进校后再转 CS！社大无宿管，租房通勤全靠自律。<br>• <b>🛑 劝退谁</b>：自律差易挂科掉 GPA 的孩子，或非 CS 不可却不接受 UCR/外州兜底的家庭。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-05",
+      "top_left": "04 · 私立与AP",
+      "top_mid": "",
+      "title_html": "前 50 私立名校已破 <span class=\"hl-yellow\">270 万+</span>！<br>普渡 + <span class=\"hl-green\">AP 抵学分 3 年毕业</span> 省钱真相！",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "red",
+          "title_html": "🏛️ 参照组：高价私立名校 2026–27 真实总账（无学费锁定，每年微涨）：",
+          "body_html": "• <b>纽约大学 NYU（QS =#55，U.S. News #31）</b>：2026–27 学费约 $68,576 + 食宿杂费，<b>Total COA ~$100,998/年（约 67.4 万 CNY/年）</b>，四年总账 <b>269–287 万 CNY</b>！<br>• <b>南加州大学 USC（QS =#146，U.S. News #27）</b>：2026–27 学费 $75,384 + 食宿医保，<b>Total COA $103,162/年（约 68.8 万 CNY/年）</b>，四年总账 <b>275–293 万 CNY</b>！"
+        },
+        {
+          "type": "card",
+          "accent": "green",
+          "title_html": "⚡ 降本杠杆：普渡冻涨底座 + AP 有效学分冲「3 年本科毕业」：",
+          "body_html": "普渡（Purdue =#88）普遍认可 3–5 分 AP 换学分；若入学带足 <b>30–45 个匹配先修链的有效学分</b>（如微积分、物理、通识）并做好排课，实现 <b>3 年毕业可将总账压至 $13.5万–$16.5万 USD（约 90–110 万 CNY）</b>，直接比高价私立省出近 180 万人民币！"
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "⚠️ 隐藏暗坑与买方劝退画像：",
+          "body_html": "• <b>暗坑</b>：工程/CS 先修课环环相扣（Calc 1/2/3 与专业实验课），水 AP 无法直接跳过高阶核心课，切忌把 3 年毕业当成必然假设。<br>• <b>🛑 劝退谁</b>：预算卡在 220 万以内却咬牙读非 STEM 私立、幻想“花 280 万就能轻松留美回本”的家庭。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-06",
+      "top_left": "05 · OPT工签",
+      "top_mid": "",
+      "title_html": "同样花 150–280 万读美本，毕业能留美多久？<br>看懂 <span class=\"hl-yellow\">1 年 OPT vs 3 年 STEM OPT</span> 生死线！",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "title_html": "✅ STEM 专业红利：12 个月常规 OPT + 24 个月延期 = 最长 36 个月（3 年）",
+          "body_html": "根据美国移民局（USCIS）与国土安全部 2026 现行规定：F-1 本科毕业先获批 <b>12 个月常规 OPT</b>；若所学专业（如 CS、工程、数据科学、商业分析/计量经济等）属于官方 <b>STEM 指定学科名单</b>，可在到期前 90 天内申请额外 <b>24 个月延期</b>，累计 <b>3 年工作窗口（多出 2–3 次 H-1B 工签抽签机会）</b>！"
+        },
+        {
+          "type": "card",
+          "accent": "navy",
+          "title_html": "📏 2026 OPT 三条硬性合规红线（千万别把工签当“包分配”）：",
+          "body_html": "1. <b>失业期红线</b>：常规 12 个月 OPT 累计失业不得超过 <b>90 天</b>；获批 STEM 延期后 3 年全周期总计累计失业不得超过 <b>150 天</b>，超时身份直接失效。<br>2. <b>E-Verify 与 I-983 门槛</b>：24 个月 STEM 延期期间，雇主必须注册 <b>E-Verify</b>、发放合规薪酬并共同签署 <b>Form I-983 培训计划</b>（重大变更须 10 天内向学校 DSO 申报）。<br>3. <b>非 STEM 专业窗口极窄</b>：纯传媒/传统商科管理等非 STEM 专业只有 <b>12 个月 OPT</b>，几乎只有 1 次抽签机会。"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "🛑 买方劝退画像：",
+          "body_html": "只看学校综排不查专业 CIP Code 是否属于 STEM 名单，或误以为拿到 3 年 OPT 就等于稳拿美国工签绿卡的家庭。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-07",
+      "top_left": "06 · 家庭推演",
+      "top_mid": "",
+      "title_html": "同样高三托福 92 分、无高分 SAT、预算 160 万：<br>为什么甲 <span style=\"color:#DC2626;\">超支滑档</span>，乙 <span class=\"hl-green\">155 万拿 UC 前 40+STEM</span>？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "✖ 家庭甲（盲目硬冲前 40 四年直录 → 滑档去高价保底校超支）",
+          "body_html": "• <b>痛点</b>：普高国际部 GPA 3.55、托福 92（新制约 4.5）、未考出 SAT；家长听信“多申几所碰运气”，把预算硬拉到冲刺直录。<br>• <b>结果</b>：UCB/UCLA/UCSD 竞争太卷全拒，Purdue 因强制 SAT 无法稳进，最后被迫去了高价保底私立/外州校，<b>四年总账花超 210 万且非 STEM 毕业仅有 12 个月 OPT</b>！"
+        },
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 家庭乙（转战加州社大 2+2 + TAG 保底锁定前 40 + 冲刺 UCLA）",
+          "body_html": "• <b>第 1 步（前 2 年社大稳扎稳打）</b>：入读圣莫尼卡学院 SMC（前 2 年总花约 <b>46 万</b>），避开 TAG 排除的专业代码，严按 <b>Cal-GETC</b> 修满 60 学分并将 GPA 刷到 <b>3.82</b>。<br>• <b>第 2 步（第 2 年 9 月签 TAG + 11 月网申冲刺）</b>：9 月先用 TAG 签约稳锁 <b>UC Davis / UC Irvine 经济计量/应用数学等 STEM 专业</b>保底，同时网申冲刺 UCLA/UCSD；最终后 2 年 UC 花费约 <b>110 万</b> → <b>四年总花约 156 万拿下 UC 前 40 学位 + 3 年 STEM OPT</b>！"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-08",
+      "top_left": "07 · 速查总表",
+      "top_mid": "",
+      "title_html": "2026 美本前 50 <span class=\"hl-yellow\">预算 · 标化 · TAG · OPT</span> 速查总表",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["升学路径 (2026 QS)", "4年总账 (RMB)", "SAT / 语言门槛", "核心优势与工签", "主要避坑点"],
+          "rows": [
+            { "tone": "normal", "cells": ["UC 系直录 (=#17–#293)", "<b>224–253 万</b>", "<b>Test-Blind</b> / 托福80+", "全美公立梯队头部 · 6年锁学费", "无助学金 · 沿海生活费高"] },
+            { "tone": "green", "cells": ["加州 CCC 2+2 转 UC", "<b>152–182 万</b>", "社大免SAT / 托福61+", "<span style=\"color:#065F46;font-weight:800;\">立省 60–80万</span> · 同拿UC学位", "UCB/UCLA/CS不签TAG · 无宿舍"] },
+            { "tone": "alt", "cells": ["普渡大学直录 (=#88)", "<b>120–147 万</b>", "<span style=\"color:#DC2626;font-weight:800;\">强制SAT</span> / 托福88+", "基础学费冻涨 · AP可3年省到90万+", "26起理工商+$2000/年 · 冬天冷"] },
+            { "tone": "normal", "cells": ["UIUC/UW-Mad (=#70/#110)", "<b>166–195 万</b>", "SAT可选 / 托福80–102+", "工科/商科强 · UIUC锁4年学费", "校内跨院转CS难度极大"] },
+            { "tone": "red", "cells": ["高价私立 NYU/USC (=#55/#146)", "<b>269–293 万</b>", "SAT可选 / 托福100+", "大城市人脉与校友网密集", "年破10万刀 · 非STEM仅1年OPT"] }
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💡 汇率与学分实操提醒（1 USD ≈ 6.67 CNY）：",
+          "body_html": "2026 年初汇率曾见 7.01，建议做四年家庭现金流预留 <b>5% 汇率安全垫</b>；走加州转学务必要避免带入过多原校/AP学分突破 <b>80 semester 上限</b>导致丧失 TAG 资格！"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-09",
+      "top_left": "08 · 决策边界",
+      "top_mid": "",
+      "kicker_html": "⚠️ 为什么同样预算 160–200 万，不同孩子适合的路径完全不同？",
+      "title_html": "决定美本选「直录」还是「2+2」的 <span class=\"hl-yellow\">3 个交叉变量</span>：<br>少核对一个条件，就可能滑档或超支！",
+      "lead_html": "1. <b>标化与课程体系</b>：高三有无合格 SAT 直接决定能否够得上普渡（强制 SAT）等性价比理工校；AP/IB 有效学分能否抵掉大一基础课。<br>2. <b>专业是否踩中 TAG 排除红线</b>：纯 CS 在 UCD/UCI/UCSB 全被 TAG 排除（UCSC 仅开放 Fall 筛选 TAG，且 UCI Fall 2028 起再移除 4 大工程）。<br>3. <b>海外自律与生活自理力</b>：加州社大无校内宿管，GPA 刷不上 3.4+ 连保底都拿不到，反而浪费两年时间。",
+      "blocks": [
+        {
+          "type": "cta_box",
+          "prompt_html": "💬 各位家长目前在规划美本时，最纠结哪条路线？欢迎评论区聊聊：",
+          "pill_text": "【高几 + 课程体系 + 托福/SAT与GPA + 4年总预算 + 目标专业】",
+          "examples": [
+            "📌 <b>家庭 1</b>：「高二国际部AP + 托福95无SAT + 预算160万看中西部直录还是加州2+2」",
+            "📌 <b>家庭 2</b>：「高三普高转轨 + 托福82 + 想读加州社大走TAG转UCI经济学或UCD统计」",
+            "📌 <b>家庭 3</b>：「高二美高 + SAT1480 + 预算220万内纠结普渡工科还是UC直录」"
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "green",
+          "title_html": "💡 家长买方备忘录（建议先点 ⭐ 收藏防刷走）：",
+          "body_html": "定校前务必对照 <b>2026–27 官网 COA</b> 算清四年全包总账，并查清目标专业是否属 <b>STEM 36 个月 OPT 名单</b>。欢迎同预算段家长在评论区交流规划经验！"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    }
+  ]
+}

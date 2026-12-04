@@ -2,21 +2,21 @@
 """
 机器闸门 #2（publish）：放行条件全部满足才允许发布。
 
-1. 交付物齐全（config/rules.json → required_files.publish）
+1. 交付物齐全（config/rules.json → required_files.publish + deck.json 或 index.html/.render_manifest.json）
 2. 04_preflight_report.json 为 PASS，且其 content_hash == 当前内容哈希
 3. critic_audit.md 里的 conversation://<uuid> 指向一个真实存在的独立 critic 对话；
    publish_gate 直接读取该对话的原始 transcript（而不是相信 critic_audit.md 的转写），
    要求 critic 对“当前内容哈希”的最后一次结论是 VERDICT: APPROVED。
-   → 审核之后改动 text.md / index.html / 任一 jpg，哈希改变，批准自动作废。
+   → 审核之后改动 text.md / deck.json / index.html / 封面素材，哈希改变，批准自动作废。
 
-用法：python3 scripts/publish_gate.py posts/261031-01 [posts/... ...]
+用法：python3 scripts/publish_gate.py posts/261109-01 [posts/... ...]
 """
 import json
 import os
 import re
 import sys
 
-from common import content_hash, load_rules
+from common import content_hash, is_content_only_post, load_rules
 
 UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
 
@@ -48,6 +48,14 @@ def verify_release(post_dir: str) -> bool:
     post_dir = os.path.abspath(post_dir)
     post_id = os.path.basename(post_dir)
     errs = [f"missing {f}" for f in R["required_files"]["publish"] if not os.path.exists(os.path.join(post_dir, f))]
+
+    has_deck = os.path.exists(os.path.join(post_dir, "deck.json"))
+    has_html = os.path.exists(os.path.join(post_dir, "index.html"))
+    if not (has_deck or has_html):
+        errs.append("missing deck.json or index.html")
+    if not is_content_only_post(post_dir) and not os.path.exists(os.path.join(post_dir, ".render_manifest.json")):
+        errs.append("missing .render_manifest.json")
+
     if errs:
         print(f"[Publish] {post_id}: ❌ BLOCKED {errs}")
         return False
@@ -57,7 +65,7 @@ def verify_release(post_dir: str) -> bool:
     if pf.get("status") != "PASS":
         errs.append(f"preflight status = {pf.get('status')}")
     if pf.get("content_hash") != now_hash:
-        errs.append(f"content changed after preflight ({pf.get('content_hash')} → {now_hash}); re-run render + preflight")
+        errs.append(f"content changed after preflight ({pf.get('content_hash')} → {now_hash}); re-run preflight")
 
     audit = open(os.path.join(post_dir, "critic_audit.md"), encoding="utf-8").read()
     ids = re.findall(rf"conversation://({UUID})", audit)
@@ -79,7 +87,8 @@ def verify_release(post_dir: str) -> bool:
         for e in errs:
             print(f"   - {e}")
         return False
-    print(f"[Publish] {post_id}: ✅ CLEARED ({pf.get('slide_count')} slides, hash {now_hash} approved by independent critic)")
+    mode_tag = "content-only" if is_content_only_post(post_dir) else "rendered"
+    print(f"[Publish] {post_id} [{mode_tag}]: ✅ CLEARED ({pf.get('slide_count')} slides, hash {now_hash} approved by independent critic)")
     return True
 
 

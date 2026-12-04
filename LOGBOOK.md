@@ -197,6 +197,88 @@
 
 ---
 
+### `[2026-11-19 17:15] Entry #17 — Upgraded to Content-Only JS Template Engine + Interactive Dashboard + Lifecycle Hooks; Delivered Pair_M2 / Pair_U2 Day B (261120-01 & 261120-02)`
+- **Architecture & Governance Upgrades**:
+  1. **Content-Only `deck.json` + JS Template Engine (`tools/deck_engine.js`, `tools/dashboard.html`)**: Drafting now outputs structured `deck.json` + `text.md` without writing 650-line HTML or batch-rendering `.jpg`s during drafting. Users switch Case 1 (4 text cover styles) & Case 2 (4 graphical/photo cover styles with drag-and-drop upload, zoom/pan, and filters) in `tools/dashboard.html` and export `1080×1440` JPGs on demand.
+  2. **Upgraded Machine Gates (`tools/render.mjs`, `scripts/preflight_gate.py`, `scripts/publish_gate.py`, `scripts/log_metrics.py`)**: Enforced inner-box overflow, font minimums (`≥21px` body / `≥19px` table / `≥44px` headline), CJK single-char orphan detection (`单字孤行`), region limit (`<=2`), A/B pair slide delta (`<=1`), cover duplicate hash check, 90-day fact freshness, and automatic `posts_master.csv` metric roll-up sync.
+  3. **Lifecycle Hooks & Manual Workflow (`.agents/hooks.json`, `scripts/workflows/daily_pair.py`)**: Added `SessionStart`, `PreToolUse` (`_archive/` hard-deny), and `Stop` guardrails, plus manual-trigger parallel workflow and concise `readme.md` cheat sheet.
+- **Delivered & Cleared `posts/261120-01` & `posts/261120-02` (9 Slides Each, Content-Only Mode)**:
+  1. **`posts/261120-01/` (`Pair_M2` Day B Noon `12:30` · `【本申硕专栏】` · `Cover_A_Illustration` / `A1_split_diptych`)**:
+     - Title (`20` chars): `本申硕捡漏｜双非80-83申新加坡硕士单` (`content_hash = 9cad99e26ae591fd`).
+     - Fact-Check: [`1ac58530`](conversation://1ac58530-307f-4561-9f37-3bc90af2ffcb) (`posts/261120-01/02_fact_sheet.md`).
+     - Highlights: Bespoke Singapore-only editorial diptych (`cover_sg_public.jpg` & `cover_sg_branch.jpg`), strict no-IELTS-no-review rules for NUS `#8` / NTU `#12`, SMU `=#511` / SUTD `#519` / SUSS practical tracks, Curtin SG `#183` / JCU SG `#440` (`20.3–52万` & CSCSE campus note), 1-yr IHL LTVP vs PEI STVP, and 2027-01-01 EP salary hike (`6,000` / `6,600 SGD` + COMPASS `40 pts`).
+  2. **`posts/261120-02/` (`Pair_U2` Day B Evening `20:00` · `【高申本 & 家长专栏】` · `Cover_B_Typography` / `B2_bento_grid`)**:
+     - Title (`20` chars): `高申本算账｜美本前50直录与加州转学账单` (`content_hash = 6c5956485bbf191d`).
+     - Fact-Check: [`4f857471`](conversation://4f857471-4bd0-4943-b10a-8b6b0631f01e) (`posts/261120-02/02_fact_sheet.md`).
+     - Highlights: `1 USD ≈ 6.67 CNY` 2026–27 COA (`UC 224–253万`, `Purdue 120–147万` w/ SAT required & `$2,000/yr` differential, `UIUC 166–195万`, `NYU/USC 269–293万`), California CCC `2+2` (`152–182万`, saving `60–80万`), exact UC TAG matrix (`UCB/UCLA/UCSD` excluded; `UCD/UCI/UCSB` exclude CS & UCI Fall 2028 excludes 4 engineering majors; `UCSC` Fall CS screening TAG), and `12+24 = 36 mo` STEM OPT (`90/150` unemployment cap, E-Verify + I-983).
+  3. **Independent Critic R1 VETO → R2 Approval**: [`32b63773`](conversation://32b63773-4111-46d0-8a95-b38abc21475b) caught HK/AUS leak + SVG placeholder on `261120-01`, UCSC CS TAG error + dark-hero highlight contrast on `261120-02`; all fixed and `VERDICT: APPROVED` on both hashes, cleared by `scripts/publish_gate.py`.
+
+---
+
+### `[2026-12-03 20:55] Entry #18 — Delivered & Cleared Sprint 1 Day 5 Pair (261204-01 & 261204-02, Content-Only Mode)`
+- **Deliverables Cleared (`scripts/publish_gate.py` ✅ CLEARED for both)**:
+  1. **`posts/261204-01/` (`Pair_M3` Day A Noon `12:30` · `【本申硕专栏】` · `Cover_A_Illustration` / `A2_single_hero`)**:
+     - Title (`19` chars): `本申硕算账｜12-22万大马新西兰申硕` (`content_hash = 38ff8ae33dd1cd0e`, `9` slides).
+     - Cover Illustration: Custom Malaysia (KL Petronas skyline + tropical courtyard) & New Zealand (Auckland harbour + sandstone clock tower) editorial illustration ([`cover_my_nz_masters.jpg`](file:///Users/bjtiew/GitHub/XHS%20Posts/posts/261204-01/cover_my_nz_masters.jpg)).
+     - Fact-Check: [`3ed3d88a`](conversation://3ed3d88a-fecb-4430-a90f-6096ad51f7fe) (`posts/261204-01/02_fact_sheet.md`).
+     - Highlights: `1 MYR = 1.60 CNY` / `1 NZD = 3.61 CNY`; UM (`#58`) non-MBA taught Master's `7.50–16.96万` (public exempt from `6% SST`, EMGS `4–8 wk` delay pitfall), Monash Malaysia (`=#36`) `17–24万` & Nottingham Malaysia (`#97`) `13–19.5万` (including `6% SST` since 2025-07-01 & CSCSE campus note), debunking "20万读奥大" (`UoA #65` `120-pt` `24.16–28.66万+` vs `180-pt` `36.24–42.99万+`, `GPE 5.0` `78.4%` vs `81.7%`), and NZ Level 9 `3-yr PSWV` (`≥30 wks`), partner open work visa, `25 h/wk` in-study work limit, & 6-Point SMC.
+  2. **`posts/261204-02/` (`Pair_U3` Day A Evening `20:00` · `【高申本 & 家长专栏】` · `Cover_B_Typography` / `B1_swiss_duel`)**:
+     - Title (`18` chars): `高申本联申｜A-Level英港选校清单` (`content_hash = dcabc65ec99d9bb3`, `9` slides).
+     - Fact-Check: [`fc05530e`](conversation://fc05530e-c971-4cf4-b9be-0b3cf06009c0) (`posts/261204-02/02_fact_sheet.md`).
+     - Highlights: `1 GBP ≈ 8.67 CNY` / `1 HKD ≈ 0.85 CNY`; `2027-01-13` UCAS Equal Consideration deadline, 3-question PS, A-Level Chinese exclusion, Further Maths & `TMUA/ESAT/LNAT` & resit bans, London (`119.6–184.7万+` w/ UKVI `£1,570/mo` from `2026-11-30`) vs non-London (`97.5–134.0万`) vs Edinburgh 4-yr (`144.3–190.4万`) & `18-mo` PSW (`2027-01-01`); HK 2027/28 tuition hike (`HKU HK$250k–280k`, `HKUST HK$260k`, `CityU HK$240k`), `4A*–5A*` scholarships (excluding Chinese/languages), `HK$20,000` non-refundable deposit stacking (`5.1万` sunk cost), & `24-mo` unconditional IANG + 7-yr PR.
+  3. **Independent Critic R1 → R2 Approval**: [`38ea97bd`](conversation://38ea97bd-c612-4f78-85de-8ab79c2a689c) approved `261204-01` in R1 (`38ff8ae33dd1cd0e`) and approved `261204-02` in R2 (`dcabc65ec99d9bb3`) after aligning the `xhs-07` 4-subject starting profile & `5.1万` 3-deposit math and moving KCL (`#31`) into the London row in `xhs-08`. Cleared by `scripts/publish_gate.py`.
+
+---
+
+### `[2026-12-03 22:56] Entry #19 — Phase 1 Zero-Touch Mac Mini → iPhone Automation (Locked Presets, Playwright Auto-Fit & iCloud `XHS_Ready` Sync)`
+- **Problem Solved**: Enabling 24/7 Mac Mini remote triggers from iPhone via Antigravity web UI meant eliminating manual desktop slider/style adjustments in `tools/dashboard.html` and manual JPG export steps while keeping existing machine gates intact.
+- **Implemented Infrastructure**:
+  1. **Locked Rotating Visual Presets (`config/design_presets.json`)**: Defined 12 rotating presets (3 per `(track, cover_style)` bucket) locking Sprint 1 inner visual systems while rotating cover layouts/palettes, plus global `autofit` fill targets (`0.78–0.94`, ideal `0.85`) and `export` settings (`~/Library/Mobile Documents/com~apple~CloudDocs/XHS_Ready`).
+  2. **Deterministic Playwright Auto-Fit (`tools/deck_engine.js`, `tools/autofit.mjs`, `scripts/autofit_deck.py`)**: Added `contentFillRatio` to `inspectGeometry()`; `autofit_deck.py` supports `--apply-preset auto` (least-recently-used preset rotation) and searches `body_candidates` + `cover_scale_candidates` inside `rules.json` typography floors (`≥44px` headline, `≥21px` body) for zero overflow, zero orphans, and balanced vertical fill before `preflight_gate.py`.
+  3. **Automatic Headless Export & Phone Publish Pack (`scripts/export_ready.py`)**: Enforces `publish_gate.verify_release()` first, runs `render_deck.render_post(..., from_deck=True)` (`1080×1440` JPGs), strips markdown into clean `caption.txt` + `pinned_comment.txt`, and syncs `01.jpg..NN.jpg`, `text.md`, `caption.txt`, and `pinned_comment.txt` into iCloud `XHS_Ready/<post_id>/`.
+  4. **Dashboard & Pipeline Integration**: Added "复制当前样式为 Preset JSON" button in `tools/dashboard.html`, and updated `.agents/skills/daxi-daily-post/SKILL.md`, `config/pipeline.md`, and `scripts/workflows/daily_pair.py`.
+- **Verification**:
+  - `autofit_deck.py --dry-run` on `261204-01` & `261204-02` passed (`pass=True`), and `--apply-preset auto` passed on a temp copy of `261204-01`.
+  - `export_ready.py posts/261204-02` exported 9 JPGs + `caption.txt` + `pinned_comment.txt` to iCloud `XHS_Ready/261204-02/` and remained `✅ CLEARED` under `publish_gate.py`. (`261204-01` was skipped by `publish_gate.py` because its `text.md`/`01_brief.md`/`critic_audit.md` were modified externally at `20:55`/`21:53` after its R1 approval.)
+
+---
+
+### `[2026-12-04] Entry #20 — Typography Design Upgrade + Human Voice & Metric Restraint Governance`
+- **Typography Design System & Re-Export**:
+  - Upgraded `tools/deck_engine.js`, `tools/autofit.mjs`, `scripts/autofit_deck.py`, `templates/deck_schema.json`, `config/design_presets.json`, and `tools/dashboard.html`: fixed top-down title Y-position with expanded title margins (`bodyTitleMt`/`bodyBlocksMt`), hanging-indent 1- and 2-level bullets (`•` / `◦`), decoupled `table_px` (`19–23px`), and 3–4 column summary tables.
+  - Refactored `posts/261204-01` and `posts/261204-02` to the upgraded typography rules; both passed `preflight_gate.py`, earned Critic R3 `VERDICT: APPROVED` ([`38ea97bd`](conversation://38ea97bd-c612-4f78-85de-8ab79c2a689c), hashes `e6d3b223789f23c8` & `ad90d7b42d1a0ebb`), passed `publish_gate.py`, and synced `01.jpg..09.jpg`, `text.md`, `caption.txt`, and `pinned_comment.txt` to iCloud `XHS_Ready/`.
+- **Human Voice & Metric Restraint Governance**:
+  - Updated [`config/brand.md`](file:///Users/bjtiew/GitHub/XHS%20Posts/config/brand.md), [`config/editorial.md`](file:///Users/bjtiew/GitHub/XHS%20Posts/config/editorial.md), [`.agents/skills/daxi-daily-post/SKILL.md`](file:///Users/bjtiew/GitHub/XHS%20Posts/.agents/skills/daxi-daily-post/SKILL.md), [`.agents/agents/daxi-supervisory-critic/agent.md`](file:///Users/bjtiew/GitHub/XHS%20Posts/.agents/agents/daxi-supervisory-critic/agent.md), and [`experiments/sprint_01.md`](file:///Users/bjtiew/GitHub/XHS%20Posts/experiments/sprint_01.md): codified first-person buyer-side voice (`我/咱们/你`, empathy before math, `💬 大熙实话` callouts), 2–3 anchor metrics per body slide, prose/bullet rhythm alternation (narrative Slide 02 & Slide 07), decoupled conversational `text.md` captions, Critic C3/C5/C8 alignment, and the Sprint 2 `40% / 35% / 25%` weekly archetype mix.
+
+---
+
+### `[2026-12-04] Entry #21 — Evergreen + Timely Dual-Track Topic Strategy & Daily Policy Radar`
+- **Dual-Track Topic Architecture (`config/editorial.md` Rule 11 & `AGENTS.md`)**:
+  - Formalized **Evergreen + Timely S-Grade Preempt** dual-track rules: daily output remains strictly capped at 2 posts (`12:30` `-01`, `20:00` `-02`) to avoid intra-account traffic cannibalization; verified S-grade policy shocks preempt the corresponding slot after explicit user confirmation rather than adding a 3rd post.
+- **Daily Policy Radar (`daxi-policy-radar`) & iCloud Sync**:
+  - Created [`.agents/skills/daxi-policy-radar/SKILL.md`](file:///Users/bjtiew/GitHub/XHS%20Posts/.agents/skills/daxi-policy-radar/SKILL.md), [`radar/radar_log.md`](file:///Users/bjtiew/GitHub/XHS%20Posts/radar/radar_log.md), and [`scripts/sync_radar.py`](file:///Users/bjtiew/GitHub/XHS%20Posts/scripts/sync_radar.py) with strict deduplication against `knowledge/facts_2026.md`, 1-round 7-region `daxi-intel-researcher` scan budget, S/A/B triage gate, and plain-text mobile briefing sync to iCloud `XHS_Ready/_Radar/latest.txt`.
+- **Live Trial Scan (`2026-12-04`)**:
+  - `daxi-intel-researcher` ([`139afe93`](conversation://139afe93-857d-4049-8d85-691265080564)) flagged 1 S-grade candidate (Australia `2026-11-28` `A$1,500` Onshore Application Charge raising onshore Subclass 500 to `A$4,000` & Subclass 485 to `A$7,250`) and 3 A-grade updates (CUHK `HK$230,000` & PolyU `HK$240,000` 2027/28 tuition finalized; NZ `2026-11-23` Level 7 GD 1-yr PSWV & 6-mo Short-Term GWV; US `2026-11-16` court vacatur preserving F-1 D/S), synced to iCloud `XHS_Ready/_Radar/latest.txt`.
+
+---
+
+### `[2026-12-04] Entry #22 — Completed Sprint 1 Day 6 (261205-01 & 261205-02): First Full Application of Typography Design + Human Voice Rules; Sprint 1 100% Cleared`
+- **Deliverables Cleared (`scripts/publish_gate.py` ✅ CLEARED for both) & Exported to iCloud `XHS_Ready/`**:
+  1. **`posts/261205-01/` (`Pair_M3` Day B Noon `12:30` · `【本申硕专栏】` · `Cover_B_Typography` / `B3_tier_ladder`)**:
+     - Title (`18` chars): `本申硕双保险｜考研后美研春季入学清单` (`content_hash = f76c93d62fd4c28f`, `9` slides).
+     - Fact-Check: [`700c9482`](conversation://700c9482-b4f2-412d-ba10-fc3df23e75ec) (`posts/261205-01/02_fact_sheet.md`).
+     - Upgrades Applied: First-person narrative prose on Slide 02 & Slide 07 (`💬 我先泼一盆冷水`, advisor case study), 2-level bullets + `💬 大熙实话` callouts on Slides 03–06, slimmed 4-column table on Slide 08, conversational decoupled `text.md` caption (`575/1000` chars), Auto-Fit (`title=50px, body=25px, table=21px, space=1.08x`).
+  2. **`posts/261205-02/` (`Pair_U3` Day B Evening `20:00` · `【高申本 & 家长专栏】` · `Cover_A_Illustration` / `A3_full_bleed_scrim`)**:
+     - Title (`20` chars): `高申本联申｜IB/AP/OSSD澳美选校` (`content_hash = 1bba9e410fd4c6fb`, `9` slides).
+     - Cover Illustration: Custom Sydney Opera House + SF Golden Gate / UC Berkeley Campanile editorial poster ([`cover_aus_us_intl.jpg`](file:///Users/bjtiew/GitHub/XHS%20Posts/posts/261205-02/cover_aus_us_intl.jpg)).
+     - Fact-Check: [`dde157fa`](conversation://dde157fa-e15f-4eca-b683-0faedd2a0c26) (`posts/261205-02/02_fact_sheet.md`).
+     - Upgrades Applied: Narrative prose Slide 02 & Slide 07, strict US-only (`xhs-03`–`04`) vs AUS-only (`xhs-05`–`06`) path isolation with 2-level bullets + `💬 大熙实话` callouts, 4-column summary table, conversational decoupled `text.md` caption (`493/1000` chars), Auto-Fit (`title=47px, body=23px, table=21px, space=1x`).
+- **Independent Critic R1 Approval & Close-out**:
+  - [`d15b934d`](conversation://d15b934d-cdc3-4752-ae35-2ed4e2c475e7) approved both in R1 with zero vetoes; `export_ready.py` rendered `01.jpg..09.jpg` (`1080×1440`) and synced `caption.txt` + `pinned_comment.txt` to iCloud `XHS_Ready/261205-01/` and `XHS_Ready/261205-02/`.
+  - All 6 matched pairs (`12` posts) in `Sprint1_Cover_Test` are now built, audited, and cleared; ready for XHS publishing and T+48h metric logging via `scripts/log_metrics.py add`.
+
+---
+
 ## Weekly Retrospective Template (Copy at End of Each Week)
 
 ```markdown

@@ -1,0 +1,325 @@
+{
+  "_doc": "Phase 1 零触控自动化视觉预设与导出配置。由 scripts/autofit_deck.py 与 scripts/export_ready.py 读取。",
+  "export": {
+    "icloud_ready_dir": "~/Library/Mobile Documents/com~apple~CloudDocs/XHS_Ready",
+    "copy_text_md": true,
+    "write_caption_txt": true,
+    "write_pinned_comment_txt": true,
+    "auto_render_after_publish_gate": true
+  },
+  "autofit": {
+    "target_body_fill_min": 0.78,
+    "target_body_fill_max": 0.94,
+    "target_body_fill_ideal": 0.86,
+    "body_candidates": [
+      { "title_px": 52, "body_px": 26.0, "spacing_scale": 1.12 },
+      { "title_px": 50, "body_px": 25.0, "spacing_scale": 1.08 },
+      { "title_px": 48, "body_px": 24.0, "spacing_scale": 1.04 },
+      { "title_px": 47, "body_px": 23.0, "spacing_scale": 1.00 },
+      { "title_px": 46, "body_px": 22.5, "spacing_scale": 0.96 },
+      { "title_px": 44, "body_px": 21.5, "spacing_scale": 0.92 },
+      { "title_px": 44, "body_px": 21.0, "spacing_scale": 0.86 },
+      { "title_px": 44, "body_px": 21.0, "spacing_scale": 0.82 }
+    ],
+    "table_px_candidates": [21.0, 20.5, 20.0, 19.5, 19.0],
+    "cover_scale_candidates": [1.06, 1.02, 1.00, 0.96, 0.92, 0.88]
+  },
+  "presets": {
+    "masters": {
+      "Cover_A_Illustration": [
+        {
+          "id": "masters_A_top_editorial_navy",
+          "label": "本申硕 A1 · 顶部大刊深海绿",
+          "template": {
+            "master_style": "custom",
+            "cover_mode": "graphical",
+            "cover_variant": "A2_single_hero",
+            "bg_texture": "ruled_paper",
+            "palette": "navy_emerald",
+            "card_style": "soft_white",
+            "typo_style": "sans_marker",
+            "chrome_style": "ios_memo",
+            "chrome_density": "minimal",
+            "body_style": "apple_notes"
+          },
+          "cover": {
+            "has_cover": true,
+            "has_image": true,
+            "bg_mode": "bg_image",
+            "image_layout": "top_editorial",
+            "font_key": "sans_heavy"
+          }
+        },
+        {
+          "id": "masters_A_bottom_mag_forest",
+          "label": "本申硕 A2 · 底部杂志墨松绿",
+          "template": {
+            "master_style": "custom",
+            "cover_mode": "graphical",
+            "cover_variant": "A1_split_diptych",
+            "bg_texture": "ruled_paper",
+            "palette": "forest_slate",
+            "card_style": "soft_white",
+            "typo_style": "sans_marker",
+            "chrome_style": "ios_memo",
+            "chrome_density": "minimal",
+            "body_style": "apple_notes"
+          },
+          "cover": {
+            "has_cover": true,
+            "has_image": true,
+            "bg_mode": "bg_image",
+            "image_layout": "bottom_mag_left",
+            "font_key": "sans_heavy"
+          }
+        },
+        {
+          "id": "masters_A_swiss_frame_gold",
+          "label": "本申硕 A3 · 画报细框备忘金",
+          "template": {
+            "master_style": "custom",
+            "cover_mode": "graphical",
+            "cover_variant": "A3_full_bleed_scrim",
+            "bg_texture": "ruled_paper",
+            "palette": "notes_gold",
+            "card_style": "soft_white",
+            "typo_style": "sans_marker",
+            "chrome_style": "ios_memo",
+            "chrome_density": "minimal",
+            "body_style": "apple_notes"
+          },
+          "cover": {
+            "has_cover": true,
+            "has_image": true,
+            "bg_mode": "bg_image",
+            "image_layout": "swiss_frame_inset",
+            "font_key": "sans_heavy"
+          }
+        }
+      ],
+      "Cover_B_Typography": [
+        {
+          "id": "masters_B_editorial_obsidian",
+          "label": "本申硕 B1 · 杂志框线曜石金",
+          "template": {
+            "master_style": "custom",
+            "cover_mode": "text",
+            "cover_variant": "B1_swiss_duel",
+            "bg_texture": "ruled_paper",
+            "palette": "notes_gold",
+            "card_style": "soft_white",
+            "typo_style": "sans_marker",
+            "chrome_style": "ios_memo",
+            "chrome_density": "minimal",
+            "body_style": "apple_notes"
+          },
+          "cover": {
+            "has_cover": true,
+            "has_image": false,
+            "bg_mode": "bg_color",
+            "color_layout": "editorial_frame",
+            "bg_color_key": "obsidian_gold",
+            "underline_key": "marker_yellow",
+            "font_key": "serif_editorial"
+          }
+        },
+        {
+          "id": "masters_B_quote_sage",
+          "label": "本申硕 B2 · 左上引号豆绿粉",
+          "template": {
+            "master_style": "custom",
+            "cover_mode": "text",
+            "cover_variant": "B3_tier_ladder",
+            "bg_texture": "ruled_paper",
+            "palette": "forest_slate",
+            "card_style": "soft_white",
+            "typo_style": "sans_marker",
+            "chrome_style": "ios_memo",
+            "chrome_density": "minimal",
+            "body_style": "apple_notes"
+          },
+          "cover": {
+            "has_cover": true,
+            "has_image": false,
+            "bg_mode": "bg_color",
+            "color_layout": "quote_left",
+            "bg_color_key": "sage_jennie",
+            "underline_key": "pink_jennie",
+            "font_key": "sans_heavy"
+          }
+        },
+        {
+          "id": "masters_B_poster_midnight",
+          "label": "本申硕 B3 · 沉降大字午夜蓝",
+          "template": {
+            "master_style": "custom",
+            "cover_mode": "text",
+            "cover_variant": "B4_editorial_dossier",
+            "bg_texture": "ruled_paper",
+            "palette": "navy_emerald",
+            "card_style": "soft_white",
+            "typo_style": "sans_marker",
+            "chrome_style": "ios_memo",
+            "chrome_density": "minimal",
+            "body_style": "apple_notes"
+          },
+          "cover": {
+            "has_cover": true,
+            "has_image": false,
+            "bg_mode": "bg_color",
+            "color_layout": "bottom_left_poster",
+            "bg_color_key": "midnight_navy",
+            "underline_key": "mint_green",
+            "font_key": "sans_heavy"
+          }
+        }
+      ]
+    },
+    "undergrad": {
+      "Cover_B_Typography": [
+        {
+          "id": "undergrad_B_frame_racing",
+          "label": "高申本 B1 · 康奈尔框线墨绿",
+          "template": {
+            "master_style": "custom",
+            "cover_mode": "text",
+            "cover_variant": "B1_swiss_duel",
+            "bg_texture": "blueprint_grid",
+            "palette": "cornell_oxford",
+            "card_style": "left_accent_note",
+            "typo_style": "sans_marker",
+            "chrome_style": "academic_bar",
+            "chrome_density": "minimal",
+            "body_style": "cornell_grid"
+          },
+          "cover": {
+            "has_cover": true,
+            "has_image": false,
+            "bg_mode": "bg_color",
+            "color_layout": "editorial_frame",
+            "bg_color_key": "british_racing",
+            "underline_key": "marker_yellow",
+            "font_key": "serif_editorial"
+          }
+        },
+        {
+          "id": "undergrad_B_bento_burgundy",
+          "label": "高申本 B2 · 首页干货便当酒红金",
+          "template": {
+            "master_style": "custom",
+            "cover_mode": "text",
+            "cover_variant": "B2_bento_grid",
+            "bg_texture": "blueprint_grid",
+            "palette": "burgundy_gold",
+            "card_style": "left_accent_note",
+            "typo_style": "sans_marker",
+            "chrome_style": "academic_bar",
+            "chrome_density": "minimal",
+            "body_style": "cornell_grid"
+          },
+          "cover": {
+            "has_cover": false,
+            "has_image": false,
+            "bg_mode": "bg_color"
+          }
+        },
+        {
+          "id": "undergrad_B_split_oat",
+          "label": "高申本 B3 · 双层画框燕麦暖棕",
+          "template": {
+            "master_style": "custom",
+            "cover_mode": "text",
+            "cover_variant": "B4_editorial_dossier",
+            "bg_texture": "blueprint_grid",
+            "palette": "dossier_espresso",
+            "card_style": "left_accent_note",
+            "typo_style": "sans_marker",
+            "chrome_style": "academic_bar",
+            "chrome_density": "minimal",
+            "body_style": "cornell_grid"
+          },
+          "cover": {
+            "has_cover": true,
+            "has_image": false,
+            "bg_mode": "bg_color",
+            "color_layout": "split_card_inset",
+            "bg_color_key": "warm_oat",
+            "underline_key": "coral_orange",
+            "font_key": "serif_editorial"
+          }
+        }
+      ],
+      "Cover_A_Illustration": [
+        {
+          "id": "undergrad_A_frosted_oxford",
+          "label": "高申本 A1 · 毛玻璃牛津蓝",
+          "template": {
+            "master_style": "custom",
+            "cover_mode": "graphical",
+            "cover_variant": "A2_single_hero",
+            "bg_texture": "blueprint_grid",
+            "palette": "cornell_oxford",
+            "card_style": "left_accent_note",
+            "typo_style": "sans_marker",
+            "chrome_style": "academic_bar",
+            "chrome_density": "minimal",
+            "body_style": "cornell_grid"
+          },
+          "cover": {
+            "has_cover": true,
+            "has_image": true,
+            "bg_mode": "bg_image",
+            "image_layout": "frosted_glass_box",
+            "font_key": "sans_heavy"
+          }
+        },
+        {
+          "id": "undergrad_A_bottom_center_burgundy",
+          "label": "高申本 A2 · 电影居中酒红金",
+          "template": {
+            "master_style": "custom",
+            "cover_mode": "graphical",
+            "cover_variant": "A3_full_bleed_scrim",
+            "bg_texture": "blueprint_grid",
+            "palette": "burgundy_gold",
+            "card_style": "left_accent_note",
+            "typo_style": "sans_marker",
+            "chrome_style": "academic_bar",
+            "chrome_density": "minimal",
+            "body_style": "cornell_grid"
+          },
+          "cover": {
+            "has_cover": true,
+            "has_image": true,
+            "bg_mode": "bg_image",
+            "image_layout": "bottom_mag_center",
+            "font_key": "serif_editorial"
+          }
+        },
+        {
+          "id": "undergrad_A_swiss_inset_navy",
+          "label": "高申本 A3 · 画报细框深海绿",
+          "template": {
+            "master_style": "custom",
+            "cover_mode": "graphical",
+            "cover_variant": "A2_single_hero",
+            "bg_texture": "blueprint_grid",
+            "palette": "navy_emerald",
+            "card_style": "left_accent_note",
+            "typo_style": "sans_marker",
+            "chrome_style": "academic_bar",
+            "chrome_density": "minimal",
+            "body_style": "cornell_grid"
+          },
+          "cover": {
+            "has_cover": true,
+            "has_image": true,
+            "bg_mode": "bg_image",
+            "image_layout": "swiss_frame_inset",
+            "font_key": "sans_heavy"
+          }
+        }
+      ]
+    }
+  }
+}

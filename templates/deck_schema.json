@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Daxi XHS Content-Only Deck Schema v2",
+  "description": "Content-only JSON representation of a Xiaohongshu carousel post. Cover contains ONLY Title + Verdict (no body paragraphs). Rendered dynamically by tools/deck_engine.js across 6 master styles and 5 orthogonal visual dimensions.",
+  "type": "object",
+  "required": ["post_id", "track", "template", "cover", "slides"],
+  "properties": {
+    "post_id": { "type": "string", "pattern": "^\\d{6}-\\d{2}$" },
+    "track": { "type": "string", "enum": ["masters", "undergrad"] },
+    "template": {
+      "type": "object",
+      "required": ["cover_mode", "cover_variant"],
+      "properties": {
+        "cover_mode": {
+          "type": "string",
+          "enum": ["text", "graphical"],
+          "description": "Synced with cover.has_image: text (false) vs graphical (true)"
+        },
+        "cover_variant": {
+          "type": "string",
+          "enum": [
+            "B1_swiss_duel",
+            "B2_bento_grid",
+            "B3_tier_ladder",
+            "B4_editorial_dossier",
+            "A1_split_diptych",
+            "A2_single_hero",
+            "A3_full_bleed_scrim",
+            "A4_pinboard_collage"
+          ]
+        },
+        "master_style": {
+          "type": "string",
+          "enum": ["apple_notes", "neo_brutalism", "cornell_note", "editorial_dossier", "dark_glass", "pastel_sticker", "custom"]
+        },
+        "bg_texture": {
+          "type": "string",
+          "enum": ["ruled_paper", "blueprint_grid", "dot_matrix", "kraft_frame", "dark_aurora", "pastel_mesh", "clean_solid"]
+        },
+        "palette": {
+          "type": "string",
+          "enum": ["notes_gold", "brutal_pop", "cornell_oxford", "dossier_espresso", "cyber_aurora", "pastel_candy", "navy_emerald", "burgundy_gold", "forest_slate"]
+        },
+        "card_style": {
+          "type": "string",
+          "enum": ["soft_white", "brutal_hard", "left_accent_note", "frosted_glass", "dashed_sticker"]
+        },
+        "typo_style": {
+          "type": "string",
+          "enum": ["sans_marker", "serif_editorial", "extruded_pop", "clean_pill"]
+        },
+        "chrome_style": {
+          "type": "string",
+          "enum": ["hairline_minimal", "ios_memo", "classified_stamp", "sticker_dots", "academic_bar"]
+        },
+        "chrome_density": {
+          "type": "string",
+          "enum": ["minimal", "number_only", "none", "classic"],
+          "description": "Controls header/footer information density; defaults to minimal (quiet chapter tag + brand + page number)"
+        },
+        "typo": {
+          "type": "object",
+          "description": "Content-page typography & spacing controls (decoupled from cover; table_px decoupled from body_px; machine min font floors enforced)",
+          "properties": {
+            "title_px": { "type": "number", "minimum": 44, "maximum": 56 },
+            "body_px": { "type": "number", "minimum": 21, "maximum": 28 },
+            "table_px": { "type": "number", "minimum": 19, "maximum": 23 },
+            "spacing_scale": { "type": "number", "minimum": 0.82, "maximum": 1.20 }
+          }
+        },
+        "theme": {
+          "type": "string",
+          "description": "Legacy palette alias retained for backward compatibility"
+        },
+        "body_style": {
+          "type": "string",
+          "description": "Legacy body style alias retained for backward compatibility"
+        }
+      }
+    },
+    "cover": {
+      "type": "object",
+      "required": ["has_cover", "masthead", "title_lines", "verdict", "footer"],
+      "properties": {
+        "has_cover": {
+          "type": "boolean",
+          "description": "true = standalone minimalist cover page replacing slide 1 (bg_color quote card or bg_image sticker cover); false = direct text-only dry-goods first slide"
+        },
+        "bg_mode": {
+          "type": "string",
+          "enum": ["bg_color", "bg_image"]
+        },
+        "font_key": {
+          "type": "string",
+          "enum": ["sans_heavy", "serif_editorial", "zcool_huangyou", "zcool_xiaowei", "zcool_kuaile", "mashan_brush"]
+        },
+        "color_layout": {
+          "type": "string",
+          "enum": ["quote_left", "center_minimal", "editorial_frame", "bottom_left_poster", "split_card_inset", "big_watermark"]
+        },
+        "bg_color_key": {
+          "type": "string",
+          "enum": [
+            "sage_jennie", "warm_oat", "dusty_rose", "butter_cream", "mist_blue",
+            "taro_lavender", "matcha_cream", "terracotta_sand",
+            "midnight_navy", "obsidian_gold", "bordeaux_wine", "british_racing",
+            "sunset_glow", "aurora_mist"
+          ]
+        },
+        "underline_key": {
+          "type": "string",
+          "enum": ["pink_jennie", "marker_yellow", "mint_green", "coral_orange", "sky_blue", "solid_text_only"]
+        },
+        "image_layout": {
+          "type": "string",
+          "enum": [
+            "bottom_mag_left", "bottom_mag_center", "top_editorial", "center_scrim_hero",
+            "frosted_glass_box", "swiss_frame_inset", "sticker_top_tilt", "sticker_center_pop"
+          ]
+        },
+        "topic_lines": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "sub_verdict": { "type": "string" },
+        "typo": {
+          "type": "object",
+          "description": "Cover typography & spacing controls (decoupled from content pages; damped internal correlation)",
+          "properties": {
+            "scale": { "type": "number", "minimum": 0.75, "maximum": 1.35 },
+            "line_height": { "type": ["number", "null"], "minimum": 1.12, "maximum": 1.75 },
+            "letter_spacing": { "type": "number", "minimum": -0.04, "maximum": 0.16 }
+          }
+        },
+        "has_image": {
+          "type": "boolean",
+          "description": "Legacy alias synced with has_cover"
+        },
+        "masthead": {
+          "type": "object",
+          "required": ["column"],
+          "properties": {
+            "badge": { "type": "string", "maxLength": 16 },
+            "column": { "type": "string", "maxLength": 16 },
+            "right_meta": { "type": "string", "maxLength": 16 }
+          }
+        },
+        "kicker": {
+          "type": "string",
+          "description": "Single concise audience targeting line above title"
+        },
+        "title_lines": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": { "type": "string" }
+        },
+        "verdict": {
+          "type": "object",
+          "required": ["one_liner_html"],
+          "description": "Concise hook & verdict only; never long body paragraphs",
+          "properties": {
+            "one_liner_html": { "type": "string" },
+            "pills": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "required": ["label", "verdict"],
+                "properties": {
+                  "label": { "type": "string" },
+                  "verdict": { "type": "string" },
+                  "tone": { "type": "string", "enum": ["green", "amber", "red", "teal", "blue", "navy"] }
+                }
+              }
+            }
+          }
+        },
+        "media": {
+          "type": "object",
+          "properties": {
+            "frame_style": { "type": "string", "enum": ["gallery_white", "brutalist_black", "rounded_card", "frameless"] },
+            "show_badges": { "type": "boolean" },
+            "slots": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "src"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "src": { "type": "string" },
+                  "label": { "type": "string" },
+                  "badge": { "type": "string" },
+                  "zoom": { "type": "number", "minimum": 1, "maximum": 3 },
+                  "pan_x": { "type": "number", "minimum": 0, "maximum": 100 },
+                  "pan_y": { "type": "number", "minimum": 0, "maximum": 100 },
+                  "brightness": { "type": "number" },
+                  "contrast": { "type": "number" },
+                  "warmth": { "type": "number" },
+                  "saturation": { "type": "number" }
+                }
+              }
+            }
+          }
+        },
+        "footer": {
+          "type": "object",
+          "properties": {
+            "left": { "type": "string", "maxLength": 18 },
+            "right": { "type": "string", "maxLength": 18 }
+          }
+        }
+      }
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 17,
+      "items": {
+        "type": "object",
+        "required": ["id", "title_html", "blocks"],
+        "properties": {
+          "id": { "type": "string" },
+          "top_left": {
+            "type": "string",
+            "maxLength": 16,
+            "description": "Short chapter label only (e.g. '01 · 底层规则')"
+          },
+          "top_mid": {
+            "type": "string",
+            "maxLength": 16,
+            "description": "Optional quiet header label; leave empty '' by default"
+          },
+          "kicker_html": { "type": "string" },
+          "title_html": { "type": "string" },
+          "lead_html": { "type": "string" },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["type"],
+              "properties": {
+                "type": { "type": "string", "enum": ["card", "table", "callout", "cta_box"] }
+              }
+            }
+          },
+          "bottom_left": {
+            "type": "string",
+            "maxLength": 16,
+            "description": "Optional short brand/column signature"
+          },
+          "bottom_right": {
+            "type": "string",
+            "maxLength": 16,
+            "description": "Optional; leave empty '' so engine auto-renders page number 02 / 09 (never put facts or takeaway sentences here)"
+          }
+        }
+      }
+    }
+  }
+}

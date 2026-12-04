@@ -34,18 +34,23 @@
     "overflow_tolerance_px": 2
   },
   "typography": {
-    "body_min_px": 22,
+    "body_min_px": 21,
+    "table_min_px": 19,
     "inner_headline_min_px": 44
+  },
+  "chrome": {
+    "slot_max_chars": 16
   },
   "regions_per_post_max": 2,
   "text_md_required_sections": ["### Hashtag", "Pinned First Comment", "Blue-V Comment Follow-Up Script"],
   "required_files": {
-    "preflight": ["01_brief.md", "02_fact_sheet.md", "text.md", "index.html"],
-    "publish": ["01_brief.md", "02_fact_sheet.md", "text.md", "index.html", ".render_manifest.json", "04_preflight_report.json", "critic_audit.md"]
+    "preflight": ["01_brief.md", "02_fact_sheet.md", "text.md"],
+    "publish": ["01_brief.md", "02_fact_sheet.md", "text.md", "04_preflight_report.json", "critic_audit.md"]
   },
   "fact_traceability": {
-    "_doc": "正文中每个 QS 排名数字必须能在本帖 02_fact_sheet.md 中找到（写作 #N / =#N / QS N）。",
-    "enforce_qs_ranks": true
+    "_doc": "正文中每个 QS 排名数字必须能在本帖 02_fact_sheet.md 中找到（写作 #N / =#N / QS N），且核验日期不得超过 90 天。",
+    "enforce_qs_ranks": true,
+    "fact_freshness_max_days": 90
   },
   "critic": {
     "transcript_root": "~/.gemini/antigravity/brain",

@@ -1,0 +1,34 @@
+{
+  "daxi-session-context": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 ../scripts/hooks/session_status.py",
+        "timeout": 10
+      }
+    ]
+  },
+  "daxi-archive-and-gate-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "read_file|view_file|write_file|edit_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ../scripts/hooks/pre_tool_guard.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "daxi-publish-completion-gate": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ../scripts/hooks/stop_gate.py",
+        "timeout": 15
+      }
+    ]
+  }
+}
