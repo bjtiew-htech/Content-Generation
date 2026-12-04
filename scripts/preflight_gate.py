@@ -34,7 +34,9 @@ from common import (
     sync_decks_catalog,
 )
 
-QS_IN_POST = re.compile(r"QS\s*[`（(]?\s*(?:世界第\s*)?[#=]{0,2}\s*(\d{1,4})(?:\s*[–-]\s*(\d{1,4}))?")
+QS_IN_POST = re.compile(
+    r"QS\s*[`（(]?\s*(?:(?:世界|并列)?第\s*|[#=]{1,2}\s*|(?!(?:20[23]\d)\b))(\d{1,4})(?:\s*[–-]\s*(?:(?:世界|并列)?第\s*|[#=]{0,2}\s*)?(\d{1,4}))?"
+)
 RANK_IN_FACTS = re.compile(r"(?:#|QS\s*[`（(]?\s*(?:世界第\s*)?=?#?)\s*=?(\d{1,4})")
 REGION_KEYWORDS = {
     "英国": ["英国", "英硕", "英本", "罗素"],
@@ -234,6 +236,46 @@ def audit_post(post_dir: str) -> bool:
             [f"Body + Hashtags len={total_len} exceeds max {max_body_chars}"] if total_len > max_body_chars else [],
             f"PASS ({total_len}/{max_body_chars} chars incl. hashtags)",
         )
+
+    # 3c. Caption '#' 与 Hashtag 上限校验（防排名符号 #N 抢占小红书 10 个话题配额）
+    hcfg = R.get("hashtags", {})
+    min_tags = hcfg.get("min_count", 1)
+    max_tags = hcfg.get("max_count", 10)
+    forbid_hash = hcfg.get("forbid_hash_in_caption_body", True)
+    hash_errs = []
+    real_tags = []
+    if m and forbid_hash:
+        title_str_chk = m.group(1).strip()
+        if re.search(r"[#＃]", title_str_chk):
+            hash_errs.append(f"Selected title contains '#'/'＃': '{title_str_chk}'")
+    if not m_body:
+        hash_errs.append("cannot parse ### Body: and ### Hashtag: sections in text.md")
+    else:
+        body_part = m_body.group(1).strip()
+        hashtag_part = m_body.group(2).strip()
+        if forbid_hash and re.search(r"[#＃]", body_part):
+            bad_tokens = re.findall(r"[#＃][^\s\n）)，,、。/；;：:]*", body_part)
+            hash_errs.append(
+                f"Body contains '#' symbol(s) {bad_tokens} — XHS parses '#' as hashtags and breaks the {max_tags}-tag limit; write 'QS第N'/'第N'/'QS并列第N' instead"
+            )
+        m_pin = re.search(r"###[^\n]*Pinned First Comment[^\n]*\n([\s\S]*?)(?:\n---|\Z)", text_md)
+        if forbid_hash and m_pin and re.search(r"[#＃]", m_pin.group(1)):
+            bad_pin = re.findall(r"[#＃][^\s\n）)，,、。/；;：:]*", m_pin.group(1))
+            hash_errs.append(f"Pinned First Comment contains '#' symbol(s) {bad_pin}")
+        if "＃" in hashtag_part:
+            hash_errs.append("Hashtag section uses full-width '＃'; use half-width '#' instead")
+        real_tags = re.findall(r"#[^\s#]+", hashtag_part)
+        if len(real_tags) < min_tags or len(real_tags) > max_tags:
+            hash_errs.append(f"Hashtag count {len(real_tags)} outside [{min_tags}..{max_tags}]")
+        if len(real_tags) != len(set(real_tags)):
+            hash_errs.append("Hashtag section contains duplicate tags")
+    record(
+        "caption_hashtags_clean",
+        hash_errs,
+        f"PASS (0 '#' in title/body/pinned; {len(real_tags)}/{max_tags} real hashtags)"
+        if m_body
+        else "FAIL",
+    )
 
     # 4. 装饰英文
     record(

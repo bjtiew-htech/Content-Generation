@@ -5,6 +5,12 @@
     "required_separator": "｜"
   },
   "body_plus_hashtags_max_chars": 1000,
+  "hashtags": {
+    "_doc": "小红书单篇最多生效 10 个 #话题；text.md 的标题、正文与置顶评论严禁出现 # 或 ＃（排名改写为 QS第N / QS并列第N / 第N），仅 ### Hashtag: 使用半角 #。",
+    "min_count": 1,
+    "max_count": 10,
+    "forbid_hash_in_caption_body": true
+  },
   "banned_words": {
     "absolute": ["第一", "唯一", "最牛", "最强", "顶级", "顶尖", "国家级", "世界级", "金牌", "独家", "首选", "100%", "保录", "包过", "稳录", "内部渠道", "内部名额"],
     "throttle": ["私信", "私聊", "后台滴滴", "加微信", "加V", "VX", "免费领", "留言后你将", "留言后家长将", "直接获得", "免费核查"]
@@ -48,7 +54,7 @@
     "publish": ["01_brief.md", "02_fact_sheet.md", "text.md", "04_preflight_report.json", "critic_audit.md"]
   },
   "fact_traceability": {
-    "_doc": "正文中每个 QS 排名数字必须能在本帖 02_fact_sheet.md 中找到（写作 #N / =#N / QS N），且核验日期不得超过 90 天。",
+    "_doc": "02_fact_sheet.md 与 deck.json 卡片内的 QS 排名可写作 #N / =#N / QS N；text.md 正文严禁使用 #，应写作 QS第N / QS并列第N / QS N。所有 cited QS 排名必须能在本帖 02_fact_sheet.md 中找到，且核验日期不得超过 90 天。",
     "enforce_qs_ranks": true,
     "fact_freshness_max_days": 90
   },

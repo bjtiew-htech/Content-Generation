@@ -18,7 +18,7 @@ import re
 import shutil
 import sys
 
-from common import REPO_ROOT, slide_images
+from common import REPO_ROOT, load_rules, slide_images
 from publish_gate import verify_release
 from render_deck import render_post
 
@@ -46,13 +46,26 @@ def extract_mobile_texts(text_md: str) -> tuple[str, str]:
     if m_hash:
         hashtags = m_hash.group(1).strip()
 
-    parts = [p for p in (title, body, hashtags) if p]
-    caption_txt = "\n\n".join(parts) + ("\n" if parts else "")
-
     pinned_txt = ""
     m_pin = re.search(r"###[^\n]*Pinned First Comment[^\n]*\n([\s\S]*?)(?:\n---|\Z)", text_md)
     if m_pin:
         pinned_txt = _strip_md_emphasis(m_pin.group(1)) + "\n"
+
+    max_tags = load_rules().get("hashtags", {}).get("max_count", 10)
+    for label, field in (("title", title), ("body", body), ("pinned_comment", pinned_txt)):
+        if re.search(r"[#＃]", field):
+            bad = re.findall(r"[#＃][^\s\n）)，,、。/；;：:]*", field)
+            raise ValueError(
+                f"Refusing to export caption: {label} contains '#' symbol(s) {bad} which hijack Xiaohongshu's {max_tags}-hashtag limit"
+            )
+    if "＃" in hashtags:
+        raise ValueError("Refusing to export caption: ### Hashtag: uses full-width '＃'")
+    real_tags = re.findall(r"#[^\s#]+", hashtags)
+    if len(real_tags) > max_tags:
+        raise ValueError(f"Refusing to export caption: {len(real_tags)} hashtags exceed limit {max_tags}")
+
+    parts = [p for p in (title, body, hashtags) if p]
+    caption_txt = "\n\n".join(parts) + ("\n" if parts else "")
 
     return caption_txt, pinned_txt
 
@@ -87,6 +100,13 @@ def export_post_ready(post_dir: str, skip_publish_gate: bool = False, sync_iclou
     caption_txt, pinned_txt = extract_mobile_texts(text_md)
 
     cfg = _load_export_cfg()
+    if cfg.get("write_caption_txt", True) and caption_txt.strip():
+        with open(os.path.join(post_dir, "caption.txt"), "w", encoding="utf-8") as f:
+            f.write(caption_txt)
+    if cfg.get("write_pinned_comment_txt", True) and pinned_txt.strip():
+        with open(os.path.join(post_dir, "pinned_comment.txt"), "w", encoding="utf-8") as f:
+            f.write(pinned_txt)
+
     icloud_dest = None
     if sync_icloud and cfg.get("icloud_ready_dir"):
         icloud_root = os.path.expanduser(cfg["icloud_ready_dir"])
@@ -113,7 +133,7 @@ def export_post_ready(post_dir: str, skip_publish_gate: bool = False, sync_iclou
     if icloud_dest:
         print(f"[ExportReady] {post_id}: {len(jpgs)} JPGs + caption.txt + pinned_comment.txt → {icloud_dest}")
     else:
-        print(f"[ExportReady] {post_id}: {len(jpgs)} JPGs rendered locally in {post_dir}")
+        print(f"[ExportReady] {post_id}: {len(jpgs)} JPGs + caption.txt + pinned_comment.txt rendered locally in {post_dir}")
     return True
 
 

@@ -89,13 +89,13 @@
           "type": "card",
           "accent": "navy",
           "badge": "🏛️ 明确开春的四大私立理工（1 USD = 6.66 CNY）",
-          "body_html": "• <b>NYU Tandon（=#55）与 USC（=#146）</b>：<br>◦ <b>NYU MS CS</b>：11/1 截、GRE 可选，含生活费总账 <b>75.8万–87.8万</b><br>◦ <b>USC Viterbi MS CS</b>：优先 9/1 截、免 GRE，总账 <b>82.4万–93.1万</b><br>• <b>NEU（#384）与 BU MET（=#88）</b>：<br>◦ <b>NEU Khoury MS CS</b>：国际生 11/1 截，总账 <b>64.3万–74.3万</b><br>◦ <b>BU MET MS CS</b>：滚动开春免 GRE，全职定额 <b>24.32万/学期</b>"
+          "body_html": "• <b>NYU Tandon（=#55）与 USC（=#146）</b>：<br>◦ <b>NYU CE/EE/Cyber</b>：11/1 截（CS 仅秋），总账 <b>77.8万–89.8万</b><br>◦ <b>USC Viterbi MS CS</b>：9/1优先·10/15终截，<b>82.4万–93.1万</b><br>• <b>NEU（#384）与 BU MET（=#88）</b>：<br>◦ <b>NEU Khoury MS CS</b>：国际生 11/1 截，总账 <b>64.3万–74.3万</b><br>◦ <b>BU MET MS CS</b>：滚动开春免 GRE，全职定额 <b>24.32万/学期</b>"
         },
         {
           "type": "callout",
           "accent": "red",
           "title_html": "💬 大熙实话（暗坑与劝退画像）：",
-          "body_html": "<b>Columbia SEAS（=#38）</b> 核心工程基本只开秋季，网传 BU 每学分 $1,030 也仅限非全职身份可用，F-1 按 2–3 学期算纯学费就要 48.6万–73.0万。<br>预算死卡 <b>65 万内</b>又不打算借钱的同学，或指望哥大春季捡漏工程的，这条线我直接劝退。"
+          "body_html": "<b>Columbia SEAS（=#38）</b> 核心工程与 <b>NYU Tandon MS CS</b> 均不开春；网传 BU 每学分 $1,030 也仅限非全职身份可用，F-1 按 2–3 学期算纯学费就要 48.6万–73.0万。<br>预算死卡 <b>65 万内</b>又不打算借钱，或指望哥大/NYU CS 春季捡漏的，这条线我直接劝退。"
         }
       ],
       "bottom_left": "大熙教育 · 本申硕专栏",
@@ -133,7 +133,7 @@
           "type": "card",
           "accent": "navy",
           "badge": "📊 真正开放春季且具 STEM 认证的 MSBA",
-          "body_html": "• <b>低成本拿 STEM：UTD 与 GWU</b>：<br>◦ <b>UTD（#597）MSBA &amp; AI</b>：12/1 截，总账 <b>51.3万–56.6万</b><br>◦ <b>GWU（#358）MSBA</b>：学费约 43.86 万，春季名额受限需先核实<br>• <b>大纽约圈双选：Stevens 与 Fordham</b>：<br>◦ <b>Stevens（#675）BA &amp; AI</b>：优先 11/1 截，总账 <b>67.3万–73.9万</b><br>◦ <b>Fordham（#1001–1200）</b>：11 月中旬截，总账 <b>62.7万–72.7万</b>"
+          "body_html": "• <b>低成本拿 STEM：UTD 与 GWU</b>：<br>◦ <b>UTD（#597）MSBA &amp; AI</b>：10/1 常规截，总账 <b>51.3万–56.6万</b><br>◦ <b>GWU（#358）MSBA</b>：学费约 43.86 万，春季名额受限需先核实<br>• <b>大纽约圈双选：Stevens 与 Fordham</b>：<br>◦ <b>Stevens（#675）BA &amp; AI</b>：优先 11/1 截，总账 <b>67.3万–73.9万</b><br>◦ <b>Fordham（#1001–1200）</b>：11 月中旬截，总账 <b>62.7万–72.7万</b>"
         },
         {
           "type": "callout",
@@ -225,17 +225,17 @@
             {
               "tone": "alt",
               "cells": [
-                "私立：NYU(=#55)/USC(=#146)/NEU",
+                "私立：NYU CE/EE(=#55)/USC/NEU",
                 "9/1–11/1",
                 "<b>64.3–93.1 万</b>",
-                "1.5–2年 · 哥大核心多不开春"
+                "1.5–2年 · 哥大/NYU CS 仅秋"
               ]
             },
             {
               "tone": "red",
               "cells": [
                 "STEM BA：UTD/Stevens/Fordham",
-                "11/1–12/1",
+                "10/1–11月中旬",
                 "<b>51.3–73.9 万</b>",
                 "QS #597–1001+ · 慎走回国落户"
               ]
@@ -267,7 +267,7 @@
           "examples": [
             "📌 <b>处境 1</b>：「211 电子信息 + 均分83 无托福 + 预算60万想冲 Purdue ECE 或 UIUC MCS」",
             "📌 <b>处境 2</b>：「双非一本经管 + GPA 3.4 + 想走春季 STEM BA 但纠结回国 QS 排名」",
-            "📌 <b>处境 3</b>：「985 计算机考研 + 预算80万 + 纠结 NYU Tandon 春季还是等 2028 秋」"
+            "📌 <b>处境 3</b>：「985 计算机/电子考研 + 预算85万 + 纠结 USC CS / NYU CE 春季还是等 2028 秋」"
           ]
         },
         {

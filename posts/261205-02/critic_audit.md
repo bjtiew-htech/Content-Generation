@@ -2,32 +2,34 @@
 
 > 本文件只是**转录**。`publish_gate.py` 不信任本文件的结论，它会直接读取下方 critic 对话的原始记录核对。
 
-- **独立审核对话**：[critic](conversation://d15b934d-cdc3-4752-ae35-2ed4e2c475e7)
+- **独立审核对话**：[critic](conversation://962de2c2-1279-4da4-85dd-1758b2d1e49f)
 - **最终结论**：VERDICT: APPROVED
-- **批准的内容哈希**：AUDITED_HASH: 1bba9e410fd4c6fb
+- **批准的内容哈希**：AUDITED_HASH: d3463ed12a7c3772
 
 ## 审核轮次
 | 轮次 | 哈希 | 结论 | 主要问题 / 修改 |
 | :--- | :--- | :--- | :--- |
 | R1 | `1bba9e410fd4c6fb` | APPROVED | 无返工，一次性通过全部 C1–C9（含 `cover_aus_us_intl.jpg` 实图核验与 4 列表格） |
+| R2 | `d3463ed12a7c3772` | APPROVED | 清理 `text.md` 排名 `#` 符号避免小红书 10 个话题配额碰撞，独立复审通过 C1–C9 |
 
 ## 检查清单（转录 critic 原文）
 
 ```text
 POST: 261205-02
 VERDICT: APPROVED
-AUDITED_HASH: 1bba9e410fd4c6fb
-C1 PASS — 独立联网核查核心声明并与 `02_fact_sheet.md` 及 `deck.json` 交叉比对全部一致：
-1. 墨大（`#19`）商科 IB 要求（`xhs-05`「墨大（#19）商科 35：需 Math AA 或 AI HL ≥ 4，拒 Math AI SL」）→ 搜索确认墨尔本大学 Bachelor of Commerce 2026/2027 官方数学先修为 Math AA (SL/HL) ≥ 4 或 Math AI (HL only) ≥ 4，明确不接受 Math AI SL（https://study.unimelb.edu.au/find/courses/undergraduate/bachelor-of-commerce/entry-requirements/）。
-2. 澳洲 Subclass 500 法定生活费与 485 工签 → 搜索确认澳洲内政部 Subclass 500 主申请人年生活费标准为 AUD $29,710，485 本科标准 2 年且雅思要求 6.5（https://immi.homeaffairs.gov.au/）。
-3. 美本 2027 RD 死线与 Purdue/UIUC 政策 → 搜索确认 Purdue RD 截止 1 月 15 日且 Test-required，非居民基础学费 $28,794+ 含差额与食宿符合 $45k–$55k/yr 区间；UIUC RD 截止 1 月 5 日（https://admissions.purdue.edu/ ; https://admissions.illinois.edu/）。
-4. 汇率（`1 AUD=4.41`、`1 USD=6.66`）、OSSD 12 年级最佳 6 门 4U/4M 含 ENG4U 与 BSID 实体审查、美本 9–12 年级全查与 32 学分封顶、F-1 OPT 12+24 月 → 均与 `02_fact_sheet.md`（F01–F15）一致，全部 QS 排名可在 F02/F03 溯源，且 `04_preflight_report.json` 全项 PASS、`content_hash` 为 `1bba9e410fd4c6fb`。
-C2 PASS — 本帖仅覆盖 2 个对比地区（澳大利亚、美国）。4 张路径深挖页严格单地区单页：`xhs-03` 与 `xhs-04` 仅讲美国，`xhs-05` 与 `xhs-06` 仅讲澳大利亚，`preflight_gate` `regions_limit`（2/2）与 `cross_region_leak` 均 PASS。
-C3 PASS — 四条路径各占整页，均有精确数字、隐藏暗坑与 `💬 大熙实话` 明确劝退画像。
-C4 PASS — `xhs-07` 为整页「同分不同命」推演：同为高三、预算 140 万、雅思 7.0 的家庭甲 vs 家庭乙，推演完整可复现。
-C5 PASS — 全篇面向国际部高二/高三家长与学生，采用买方顾问第一人称，无 B 端黑话。
-C6 PASS — 澳美两地三课程换算、截止日、总账、学分上限、485/OPT 规则全盘给出无保留；`xhs-09` 拆解 3 个交叉变量，评论模板 3 秒可回，无诱导留言换奖励表述。
-C7 PASS — `04_preflight_report.json` 全项 PASS（`title_html` 均 2 行 ≤ 29 字，`xhs-08` 表格 4 列）。已用 `read_file` 实图核查 `posts/261205-02/cover_aus_us_intl.jpg`：左侧澳大利亚悉尼歌剧院、右侧美国旧金山金门大桥与 UC Berkeley 钟楼，无任何文字水印或第三国地标，原创度高，配合 `Cover_A_Illustration`（`A3_full_bleed_scrim`）符合 `Pair_U3` Day B 与 `brand.md` 第 6 节要求。
-C8 PASS — `text.md` 标题 `高申本联申｜IB/AP/OSSD澳美选校`（20 字）与核心数据与 `deck.json` 严格一致，正文为 3 段口语化点评（493/1000 字）未复读卡片列表，含合规置顶评论与蓝 V 追粉话术。
-C9 PASS — 对照 `Pair_U3` Day A（`261204-02`），除实验自变量封面外，冻结变量高度一致（9 页、20:00 高申本 `cornell_grid` 内页体系、标题公式与末页结构一致）。
+AUDITED_HASH: d3463ed12a7c3772
+C1 PASS — 独立 `search_web` 抽查 5 条核心声明，全部与 2026 当期官方信息一致：
+1. **墨大 Bachelor of Commerce IB 35 及 Math AI SL 拒收（Slide 5 `xhs-05` & `text.md`）** → 与 `unimelb.edu.au` 一致，Commerce 强制要求 Math AA (SL/HL ≥ 4) 或 Math AI (HL ≥ 4)，明确不接受 Math AI SL（即便总分达标亦不豁免）。URL：https://study.unimelb.edu.au/find/courses/undergraduate/bachelor-of-commerce/entry-requirements/
+2. **澳洲 Subclass 500 法定年生活费 AUD 29,710（Slide 5 `xhs-05`）** → 与 `homeaffairs.gov.au` 一致，主申请人 12 个月法定生活费基准为 `AUD $29,710`（不含学费、机票与 OSHC）。URL：https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500
+3. **OSSD 申澳八大 12 年级最佳 6 门 4U/4M 与 ENG4U 必修（Slide 6 `xhs-06`）** → 与 `unsw.edu.au` 一致，按 Grade 12 最佳 6 门 U/M 课程换算 ATAR，且 ENG4U 为核心必修/语言门槛依据。URL：https://www.unsw.edu.au/study/how-to-apply/undergraduate/entry-requirements
+4. **美高 + AP / SAT 申澳八大规则（Slide 2 `xhs-02` & Slide 5 `xhs-05`）** → 与 `unsw.edu.au` 一致，需高中毕业证/GPA 配合 SAT（商科等通常 1230–1300+ 及以上）或 AP（4–5 分辅助门槛与先修），不收无毕业证的纯裸考 AP。URL：https://www.unsw.edu.au/study/how-to-apply/undergraduate/admissions-pathways
+5. **2027 美本 RD 截止日与 Purdue 强制 SAT/ACT（Slide 3 `xhs-03` & Slide 8 `xhs-08`）** → 与 `purdue.edu`、`illinois.edu`、`nyu.edu`、`usc.edu` 一致：Purdue RD 1/15 且强制 SAT/ACT/CLT；UIUC RD 1/5（Test-Optional）；NYU RD 1/5（Test-Optional）；USC 常规 RD 1/10（Test-Optional，表演类 12/1）。URL：https://www.admissions.purdue.edu/apply/deadlines.php
+C2 PASS — 仅含澳大利亚、美国 2 个地区（`04_preflight_report.json`：`regions_limit: PASS (2/2)`）；内页路径深挖严格单地区独占（Slide 3–4 纯美国，Slide 5–6 纯澳洲），无双地区混挤同一路径页。
+C3 PASS — 四条路径各占整页（Slide 3 美本 IB/AP、Slide 4 美本 OSSD+OPT、Slide 5 澳八大 IB/AP、Slide 6 澳八大 OSSD+485），每页均含精确学费总账/分数线/截止日、隐藏暗坑（32 学分上限、高三转 OSSD 查前三年、墨大 3+2 与三学期、水 OSSD BSID 与居家网考拒收）及 `💬 大熙实话` 具体劝退画像。
+C4 PASS — Slide 7（`xhs-07`）整页推演两位同为高三、预算 140 万、雅思 7.0 的 OSSD 家庭：家庭甲盲冲美本前 30 遭遇 9–11 年级均分拖累滑档或现金流透支 30–150 万 vs 家庭乙核实 BSID 实体资质后转攻 UNSW/USYD/ANU 3 年制商科，稳控 105–135 万落袋前 30 并兼顾 ANU 3 年 485 工签，推演完整可复现。
+C5 PASS — 面向国际课程学生与家长（`各位家长`、`孩子`），买方顾问口吻（`我经常要在最后关头帮家庭踩刹车`、`💬 大熙实话`），无 B 端黑话。
+C6 PASS — 核心门槛、总账、截止时间差与工签规则全部给出无留白诱饵；Slide 9（`xhs-09`）聚焦 3 个千人千面交叉变量（9–11 年级历史成绩完整度、现金流天花板、先修与资质核验）及 3 秒评论模板 `【年级 + 课程(IB/AP/OSSD) + 预估分/均分 + SAT与语言 + 预算与专业】`，无诱导换奖励违规话术。
+C7 PASS — `04_preflight_report.json` 全部 20 项检查 PASS（`chromium_dom_geometry`、`typography_and_inner_overflow`、`zero_decorative_english`、`chrome_brevity`、`cover_image_uniqueness`、`graphical_cover_real_asset`）；封面采用 `A3_full_bleed_scrim`（`Cover_A_Illustration`），符合 `01_brief.md` 与 `sprint_01.md`（`Pair_U3` Day B）；已通过 `read_file` 查验封面底图 `cover_aus_us_intl.jpg`，左为悉尼歌剧院（澳大利亚）、右为金门大桥与 UC Berkeley 钟楼（美国），构图干净无杂乱文字或跨区地标。
+C8 PASS — `text.md`（已将排名改为 `QS并列第88`、`QS第19`，消除 `#` 碰撞）与 `deck.json` 核心结论、数字及末页方向完全一致，口语化点评自然，0 `#` 碰撞且 8/10 话题标签合规。
+C9 PASS — 与 `Pair_U3` Day A（`261204-02`）相比：页数均为 9 页（delta=0 ≤ 1）；标题同套公式 `高申本联申｜...`（18 字 vs 20 字）；Slide 9 钩子同为 `3 个交叉变量` + `cta_box` + 3 条 `📌` 处境示例。
 ```

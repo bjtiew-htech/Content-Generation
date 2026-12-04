@@ -279,6 +279,18 @@
 
 ---
 
+### `[2026-12-04] Entry #23 — Prevented Xiaohongshu `#N` Ranking Collision with 10-Hashtag Cap; Re-Audited Dec Posts & Corrected `261205-01` Spring Deadlines/Tuition`
+- **Root Cause**: Xiaohongshu parses any `#` inside `Title + Body` (e.g., `Imperial #2`, `CUHK（#32）`) as a `#话题` hashtag against the platform's 10-hashtag limit. `261204-02` had 13 `#` ranking tokens in `### Body:`, exhausting the 10-tag quota before reaching the 8 real hashtags in `### Hashtag:`.
+- **Systemic Fix & Machine Guards**:
+  1. Added `hashtags` config (`min_count: 1`, `max_count: 10`, `forbid_hash_in_caption_body: true`) in [`config/rules.json`](file:///Users/bjtiew/GitHub/XHS%20Posts/config/rules.json), and updated `QS_IN_POST` + added `caption_hashtags_clean` in [`scripts/preflight_gate.py`](file:///Users/bjtiew/GitHub/XHS%20Posts/scripts/preflight_gate.py) to block `#`/`＃` in `text.md` title, body, and pinned comment while still tracing `QS第N` / `QS并列第N`.
+  2. Added a fail-fast `ValueError` guard and always-on local `caption.txt` + `pinned_comment.txt` output in [`scripts/export_ready.py`](file:///Users/bjtiew/GitHub/XHS%20Posts/scripts/export_ready.py).
+  3. Updated [`config/editorial.md`](file:///Users/bjtiew/GitHub/XHS%20Posts/config/editorial.md), [`.agents/skills/daxi-daily-post/SKILL.md`](file:///Users/bjtiew/GitHub/XHS%20Posts/.agents/skills/daxi-daily-post/SKILL.md), and [`.agents/agents/daxi-supervisory-critic/agent.md`](file:///Users/bjtiew/GitHub/XHS%20Posts/.agents/agents/daxi-supervisory-critic/agent.md).
+- **December Posts Remediated, Re-Audited & Locally Exported (`--no-icloud` due to macOS CloudDocs hang in agent shell)**:
+  - `261204-01` (`df47f6c834bcfe5d`), `261204-02` (`f042e604ae982370`), and `261205-02` (`d3463ed12a7c3772`) cleaned (`#N` → `QS第N`/`第N`), approved by independent critics ([`2d46d8da`](conversation://2d46d8da-77e7-4f8d-95e5-38877768ce2b), [`962de2c2`](conversation://962de2c2-1279-4da4-85dd-1758b2d1e49f)), cleared by `publish_gate.py`, and locally exported.
+  - `261205-01` (`72f75d6fa872b852`): during re-audit, Critic [`962de2c2`](conversation://962de2c2-1279-4da4-85dd-1758b2d1e49f) caught factual errors (NYU Tandon `MS CS` is Fall-only while `MS CE/EE/Cyber` open Spring at `11/1`; UTD JSOM MSBA Spring regular deadline is `10/1`, not `12/1`), and `daxi-intel-researcher` ([`3fc6647e`](conversation://3fc6647e-7ccb-43c7-bce6-7536a8db67f7)) also updated NYU Tandon 2026–27 tuition to `$2,626/credit` (`77.8万–89.8万` total) and USC Viterbi Spring Final to `10/15`. All fixed across `02_fact_sheet.md`, `facts_2026.md`, `deck.json`, and `text.md`, then approved by Critic [`962de2c2`](conversation://962de2c2-1279-4da4-85dd-1758b2d1e49f), cleared by `publish_gate.py`, and locally exported.
+
+---
+
 ## Weekly Retrospective Template (Copy at End of Each Week)
 
 ```markdown
