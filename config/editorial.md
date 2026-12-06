@@ -56,7 +56,7 @@
 
 ## 规则 11：Evergreen（常青排期）+ Timely（S 级热点插队）双轨选题机制
 - **默认轨道（Evergreen 常青排期）**：按 [`admissions_calendar.json`](./admissions_calendar.json) 与规则 10 跑常规日更 2 篇（`12:30` `-01`、`20:00` `-02`）。
-- **热点轨道（Timely S 级插队）**：由 [`.agents/skills/daxi-policy-radar/SKILL.md`](../.agents/skills/daxi-policy-radar/SKILL.md) 每日早间扫描 7 国（英/美/港/新/澳/马/纽）官方一级信源，对照 [`facts_2026.md`](../knowledge/facts_2026.md) 与 [`radar_log.md`](../radar/radar_log.md) 增量去重，按 **S / A / B** 三级评估。
+- **热点轨道（Timely S 级插队）**：由 [`.agents/skills/daxi-policy-radar/SKILL.md`](../.agents/skills/daxi-policy-radar/SKILL.md) 优先直读 Gmail `Digest - Elite`（Gemini Spark 每日早报）并对照 [`facts_2026.md`](../knowledge/facts_2026.md) 与 [`radar_log.md`](../radar/radar_log.md) 增量去重，按 **S / A / B** 三级评估；若早报断更超 48 小时则自动预警并由 `daxi-intel-researcher` 兜底轻扫 7 国官方源。
 - **插队原则（绝不硬加第 3 篇）**：仅当命中 **S 级官宣实锤**（影响 ≥ 20% 目标读者，且直接改写费用 / 录取门槛 / 工签 / 申请时间线）并经用户明确确认后，**顶替当天对应赛道（`-01` 或 `-02`）坑位**，以「买方大实话速评」体裁出稿，原常规排期顺延一天（始终保持 1 天 2 篇，避免同号抢流量池）。
 - **流程不可跳过**：确认插队后，仍须完整走完 `daxi-daily-post` 流程（独立 `daxi-intel-researcher` 产出本帖 `02_fact_sheet.md` → `preflight_gate.py` → 独立审核 → `publish_gate.py` → `export_ready.py`）。Sprint 1（Day 6）未收尾前，除非特大 S 级变动且用户明确批准暂停，否则优先保完 Day 6 实验控制一致。
 

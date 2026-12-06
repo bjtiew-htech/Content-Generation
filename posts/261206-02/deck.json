@@ -1,0 +1,285 @@
+{
+  "post_id": "261206-02",
+  "track": "undergrad",
+  "template": {
+    "master_style": "custom",
+    "cover_mode": "text",
+    "cover_variant": "B4_editorial_dossier",
+    "bg_texture": "blueprint_grid",
+    "palette": "dossier_espresso",
+    "card_style": "left_accent_note",
+    "typo_style": "sans_marker",
+    "chrome_style": "academic_bar",
+    "chrome_density": "minimal",
+    "body_style": "cornell_grid",
+    "typo": {
+      "title_px": 50,
+      "body_px": 25,
+      "spacing_scale": 1.08,
+      "table_px": 21
+    },
+    "preset_id": "undergrad_B_split_oat"
+  },
+  "cover": {
+    "has_cover": true,
+    "has_image": false,
+    "bg_mode": "bg_color",
+    "font_key": "serif_editorial",
+    "color_layout": "split_card_inset",
+    "bg_color_key": "warm_oat",
+    "underline_key": "coral_orange",
+    "topic_lines": [
+      "新加坡本科真实账单：",
+      "公立 <span class=\"hl-1\">65–190万</span> vs 私立 <span class=\"hl-2\">47–69万</span>",
+      "签 MOE 3年邦约，值吗？"
+    ],
+    "sub_verdict": "NUS/NTU/SMU 2027 截止窗口 + TG 10%复利违约金 + 2027 EP涨薪 · 1 SGD=5.15",
+    "masthead": {
+      "badge": "27Fall 新加坡本科内参",
+      "column": "大熙教育 · 高申本专栏",
+      "right_meta": ""
+    },
+    "title_lines": [
+      "新加坡本科真实账单：",
+      "公立门槛·TG3年邦约",
+      "与私立分校实操复盘"
+    ],
+    "verdict": {
+      "one_liner_html": "高考生 2–3 月就截网申且必交雅思；签 TG 省 25–63 万但毕业锁 3 年工作，升学还要银行保函！"
+    },
+    "footer": {
+      "left": "大熙教育 · 高申本专栏",
+      "right": "右滑看完整拆解 →"
+    },
+    "typo": {
+      "scale": 1,
+      "line_height": null,
+      "letter_spacing": 0.01
+    }
+  },
+  "slides": [
+    {
+      "id": "xhs-02",
+      "top_left": "01 · 认知纠偏",
+      "top_mid": "",
+      "title_html": "申新加坡本科的 <span class=\"hl-yellow\">两个大错觉</span>：<br>一本线冲新二？<span class=\"hl-green\">TG 白省 40 万</span>？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "💬 我先说句大实话：每年 6 月高考出分才来问，已经晚了",
+          "body_html": "很多普高家长以为新加坡国立（<b>#8</b>）和南洋理工（<b>#12</b>）是“高考后顺手报一个的保底”。其实 NUS <b>2 月 17 日</b>就关网申，NTU 和 SMU 也卡在 <b>3 月 19 日</b>。<br>6 月底只让你在系统里补交高考实分，而且官网明写须<b>远超生源省一本/特控线</b>，并必须提前交合格雅思或托福。"
+        },
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "🚨 第二个错觉：以为 MOE Tuition Grant 是无条件奖学金",
+          "body_html": "不少中介只给家长算“签了 TG 每年学费直接腰斩，四年省 <b>25 万–63 万</b>”。<br>但他们很少把协议后半页讲透：签 TG 等于签署<b>在新加坡注册企业全职工作 3 年</b>的法律绑定，要拉 <b>2 名担保人</b>背书；想违约或先去美英读研，代价远比想象重。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-03",
+      "top_left": "02 · 新二全额通道",
+      "top_mid": "",
+      "title_html": "NUS / NTU 全额自费（无邦约）：<br><span class=\"hl-yellow\">89–156 万</span>，谁能过 <span class=\"hl-green\">2–3 月门槛</span>？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🎓 2027 入学截止、门槛与全额学费（1 SGD = 5.15 CNY）",
+          "body_html": "• <b>时间与硬门槛（远超特控线 + 标化英语）</b>：<br>◦ <b>NUS（#8）</b>：<b>2/17</b> 截；雅思 <b>6.5(读写6.5)</b>/托福单次 92–93；A-Level 常需 4 门<br>◦ <b>NTU（#12）</b>：IB/A-Level/高考 <b>3/19</b> 截；美高 AP 多须 SAT+3 AP 或 5 AP<br>• <b>Non-Subsidised 全额自费（无邦约 · 含 9% GST）</b>：<br>◦ <b>NUS 年学费</b>：商/理/计算机 <b>17.20万–20.45万/年</b>（4 年总账 89万–156万）<br>◦ <b>NTU 年学费</b>：常规/商科 <b>18.72万–23.48万/年</b>（REP 与医学不开放无邦约）"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "美高申 NUS 除法学外几乎全专业强制 <b>AP Calculus BC</b>，且托福不收拼分（MyBest）；校内宿费虽低（5.15万–8.39万/学年），高年级外租全年开销会冲到 <b>8.76万–15.45万/年</b>。<br>高考出分后才想起来申请、高三雅思还在 5.5–6.0 或美高没考微积分 BC 的，直接劝退。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-04",
+      "top_left": "03 · MOE TG 邦约",
+      "top_mid": "",
+      "title_html": "签不签 <span class=\"hl-yellow\">MOE TG 助学金</span>？<br>省 <span class=\"hl-green\">25–63 万</span> 背后是 3 年工作+保函",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "amber",
+          "badge": "⚖️ AY2026/27 资助后账单与 MOE 绑定条款",
+          "body_html": "• <b>资助后学费与 4 年差额</b>：<br>◦ <b>NUS/NTU 资助后</b>：年学费 <b>9.30万–16.48万</b>，4 年省 <b>25.24万–44.60万</b><br>◦ <b>SMU/SUTD 资助后</b>：年学费 <b>13.49万–16.27万</b>，4 年省 <b>44.29万–62.78万</b><br>• <b>协议三大刚性约束</b>：<br>◦ <b>3 年全职工作 + 2 名担保人</b>：须找 2 位 <b>21–65 岁</b>过审担保人连带担责<br>◦ <b>违约金与深造保函</b>：违约赔 <b>资助差额 + 年息 10% 复利</b>；读硕延后须开<b>银行保函</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "最容易出事的是“先读完本科立刻去美英读硕”的计划——拿不出覆盖违约总额的<b>银行保函（Banker's Guarantee）</b>就批不了延后，找两位非直系成年人签连带赔付也很难开口。<br>毕业明确直接赴海外读硕博、或要立刻回国考公的家庭，强烈建议别贪这笔 TG。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-05",
+      "top_left": "04 · SMU 与 SUTD",
+      "top_mid": "",
+      "title_html": "SMU / SUTD 公立特色校：<br><span class=\"hl-yellow\">留新就业强</span>，但 <span class=\"hl-green\">回国 QS</span> 要看清",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🏛️ 公立工签平权 vs QS 排名落差（3/19 截止）",
+          "body_html": "• <b>同样享受“新加坡公立 6 校”就业身份</b>：<br>◦ <b>毕业工签平权</b>：同 NUS/NTU 享 <b>1 年不可续签求职 LTVP</b> 及 COMPASS <b>20 分</b><br>◦ <b>SMU（=#511）账单</b>：TG 总账 <b>89万–116万</b>；全额自费 <b>133万–160万</b>（3/19 截）<br>• <b>SUTD（#519）极高自费落差</b>：<br>◦ <b>SUTD 账单</b>：TG 总账 <b>100万–127万</b>；不签 TG 全额学费 <b>31.97万/年</b>（总账 163万+）"
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "在新加坡本地金融圈和科技圈，SMU 与 SUTD 雇主认可度很硬；但按 QS WUR 2026 口径它们都在 <b>500 名开外</b>（SUSS 未上榜），国内选调生、央国企和一线落户名单极易被卡。<br>执念“回国吃 QS 前 100 排名红利”，或预算卡 100 万却不愿签 TG 申 SUTD 的家庭，这条路我劝退。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-06",
+      "top_left": "05 · 私立分校真相",
+      "top_mid": "",
+      "title_html": "科廷 / JCU 新加坡 <span class=\"hl-yellow\">47–69 万</span>：<br>2 年能认证，但 <span class=\"hl-green\">留坡双杀</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "🏫 PEI 加速本科账单 vs 留坡硬伤（1 SGD = 5.15 CNY）",
+          "body_html": "• <b>2 年 6 学期加速制与认证（含 9% GST）</b>：<br>◦ <b>科廷新加坡（#183）</b>：总学费 <b>31.66万–35.03万</b>，2 年总账约 <b>47万–66万</b><br>◦ <b>JCU 新加坡（#440）</b>：总学费 <b>35.43万–38.40万</b>，2 年总账约 <b>50万–69万</b>（均获中留服认证）<br>• <b>毕业留新就业的三重卡点</b>：<br>◦ <b>无 1 年 LTVP</b>：仅给 <b>30–89 天短期 STVP</b>，COMPASS 学历只加 <b>10 分</b>（公立 20 分）<br>◦ <b>2027 EP 涨薪</b>：2027-01-01 起 EP 最低月薪升至 <b>6,000 / 6,600 SGD</b>（3.09万–3.40万/月）"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "中留服能认证不等于好留坡！30–89 天短期探访证根本不够在本地慢慢找开到 <b>6,000+ SGD</b> 的雇主；而且 2 年三学期连轴转，没有完整暑假实习，申海外头部硕士背调也吃亏。<br>指望读科廷/JCU 本科直接留新加坡拿身份，或自律性差不适应无假期高压赶课的孩子，直接劝退。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-07",
+      "top_left": "06 · 同分推演",
+      "top_mid": "",
+      "title_html": "同样 IB 39 分、预算 100 万：<br>签不签 <span class=\"hl-yellow\">3 年 TG 邦约</span>，走出 <span class=\"hl-green\">两条人生路</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 我帮家庭甲选的路线（IB 39 · 预算95万 · 想留新加坡工作）",
+          "body_html": "甲家庭打算让孩子毕业后留在新加坡科技或金融行业积累经验、未来再图 PR，也能找齐家里两位符合条件的亲属做担保人。<br>我们冲 NTU 工程/商科直接<b>勾选 MOE TG 资助</b>，四年总账压在 <b>90万–105万</b> 不透支；毕业拿着公立 <b>1 年 LTVP + COMPASS 20 分</b>留新履约 3 年，省下的学费刚好留作本地过渡资金。"
+        },
+        {
+          "type": "card",
+          "accent": "amber",
+          "badge": "🧭 我帮家庭乙选的路线（同IB 39 · 预算100万 · 要冲海外头部硕）",
+          "body_html": "乙家庭非常明确：孩子本科毕业要直接申请美英头部硕士，不打算在新加坡先工作 3 年，也不想因为办深造延后去向银行压巨额保函、更不想麻烦亲友做连带担保。<br>我直接帮他们<b>放弃 TG 选全额自费或转申海外直录</b>：虽然 NUS/NTU 全额要到 <b>105万–145万</b>（需微调预算或选校），但换来的是毕业去向完全自由，不被 <b>10% 复利违约条款</b>卡脖子。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-08",
+      "top_left": "07 · 速查总表",
+      "top_mid": "",
+      "title_html": "2027 新加坡本科四类路径<br><span class=\"hl-yellow\">门槛 · 总账 · 工签邦约</span> 速查总表",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "路径与代表校 (QS)",
+            "截止与门槛",
+            "总账参考 (CNY)",
+            "工签与邦约要点"
+          ],
+          "rows": [
+            {
+              "tone": "green",
+              "cells": [
+                "NUS(#8)/NTU(#12) 全额",
+                "2/17–3/19 · 高分+雅思6.5",
+                "<b>89–156 万</b> (4年)",
+                "1年 LTVP + 20分 · 无邦约自由"
+              ]
+            },
+            {
+              "tone": "normal",
+              "cells": [
+                "NUS/NTU 走 MOE TG",
+                "同上 (医学/REP必选)",
+                "<b>65–128 万</b> (4年)",
+                "锁3年工作 · 2担保人+10%复利"
+              ]
+            },
+            {
+              "tone": "alt",
+              "cells": [
+                "SMU(=#511)/SUTD(#519)",
+                "3/19截 · 面试+英语",
+                "TG <b>89–127 万</b> / 全额133万+",
+                "1年 LTVP + 20分 · 回国QS受限"
+              ]
+            },
+            {
+              "tone": "red",
+              "cells": [
+                "科廷(#183)/JCU(#440)分校",
+                "滚动入学 · 中留服认证",
+                "<b>47–69 万</b> (2年)",
+                "仅30–89天 STVP · 10分 · 难留坡"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 大熙提醒（按 1 SGD = 5.15 CNY 含 9% GST 实算）：",
+          "body_html": "公立低区间按校内宿舍学年估算（约 5.15万–8.39万/学年），若高年级校外租房全年需按 <b>8.76万–15.45万/年</b> 预留；2027 起 EP 起薪涨到 <b>6,000/6,600 SGD</b>，千万别高估私立留坡率。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-09",
+      "top_left": "08 · 决策边界",
+      "top_mid": "",
+      "kicker_html": "⚠️ 同样关注新加坡本科，为什么有人花 75 万留坡拿身份，有人宁可全额自费或绕道？",
+      "title_html": "新加坡本科选路必看的 <span class=\"hl-yellow\">3 个交叉变量</span><br>差一项前提，结论彻底反转",
+      "lead_html": "1. <b>毕业去向（留坡 3 年 vs 直申美英硕 vs 回国）</b>：留新工作可吃 <b>TG 省 25–63 万</b>；直申海外名校或回国考公，慎签 <b>10% 复利邦约</b>。<br>2. <b>语言与先修是否赶得上 2–3 月死线</b>：高考生必须提前考出合格雅思/托福；美高申 NUS 别漏 <b>AP Calculus BC</b>。<br>3. <b>对 QS 排名的敏感度</b>：SMU/SUTD 留坡极香但 QS 在 500 外；科廷/JCU 省钱省时但无 1 年 LTVP，只能作回国跳板。",
+      "blocks": [
+        {
+          "type": "cta_box",
+          "prompt_html": "💬 家长/同学目前在规划新加坡本科，最拿不准哪一环？欢迎评论区聊聊：",
+          "pill_text": "【课程体系(高考/IB/AL/AP) + 预估分 + 预算 + 毕业打算(留新/读研/回国)】",
+          "examples": [
+            "📌 <b>处境 1</b>：「普高高三预估超特控线130分 + 雅思6.5 + 预算90万纠结签不签TG」",
+            "📌 <b>处境 2</b>：「IB预估38 + 预算140万 + 想申NUS/NTU全额自费未来去美国读硕」",
+            "📌 <b>处境 3</b>：「高三总分一本线上下 + 预算60万 + 纠结科廷新加坡还是转看其他海外本科」"
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "green",
+          "title_html": "💬 大熙备忘（建议 ⭐ 收藏对照）：",
+          "body_html": "NUS 12 月 16 日就要开放 2027 申请、2 月 17 日就截，一定先核语言有效期和担保人条件，别等到 6 月出分再看！欢迎同届家长在评论区交流进度。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    }
+  ]
+}

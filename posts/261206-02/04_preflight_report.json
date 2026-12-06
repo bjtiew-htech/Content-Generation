@@ -1,0 +1,32 @@
+{
+  "post_id": "261206-02",
+  "mode": "content-only (deck.json)",
+  "gate": "preflight_gate.py (machine gate #1)",
+  "timestamp": "2026-12-06T00:16:24.408848+00:00",
+  "slide_count": 9,
+  "status": "PASS",
+  "content_hash": "eb7addcdeebc3316",
+  "checks": {
+    "upstream_deliverables": "PASS",
+    "title_length": "PASS (18 chars): 高申本复盘｜新加坡本科门槛与真实账单",
+    "banned_words": "PASS",
+    "body_plus_hashtags_length": "PASS (674/1000 chars incl. hashtags)",
+    "caption_hashtags_clean": "PASS (0 '#' in title/body/pinned; 8/10 real hashtags)",
+    "zero_decorative_english": "PASS",
+    "slide_count": "PASS (9 slides)",
+    "pagination_consistency": "PASS",
+    "render_freshness_and_dimensions": "PASS (content-only deck.json; JPG export on-demand via tools/dashboard.html)",
+    "chromium_dom_geometry": "PASS",
+    "typography_and_inner_overflow": "PASS",
+    "regions_limit": "PASS (1/2: 新加坡)",
+    "pair_slide_delta": "PASS (no peer on disk)",
+    "cover_image_uniqueness": "PASS",
+    "graphical_cover_real_asset": "PASS",
+    "text_md_sections": "PASS",
+    "qs_rank_traceability": "PASS",
+    "fact_freshness_90d": "PASS",
+    "cross_region_leak": "PASS",
+    "chrome_brevity": "PASS"
+  },
+  "errors": []
+}

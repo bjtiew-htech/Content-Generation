@@ -1,0 +1,32 @@
+{
+  "post_id": "261206-01",
+  "mode": "content-only (deck.json)",
+  "gate": "preflight_gate.py (machine gate #1)",
+  "timestamp": "2026-12-06T00:24:39.757806+00:00",
+  "slide_count": 9,
+  "status": "PASS",
+  "content_hash": "b4caa66fba92cf72",
+  "checks": {
+    "upstream_deliverables": "PASS",
+    "title_length": "PASS (19 chars): 本申硕实话｜去澳洲读硕还选2年拿工签吗",
+    "banned_words": "PASS",
+    "body_plus_hashtags_length": "PASS (666/1000 chars incl. hashtags)",
+    "caption_hashtags_clean": "PASS (0 '#' in title/body/pinned; 8/10 real hashtags)",
+    "zero_decorative_english": "PASS",
+    "slide_count": "PASS (9 slides)",
+    "pagination_consistency": "PASS",
+    "render_freshness_and_dimensions": "PASS (content-only deck.json; JPG export on-demand via tools/dashboard.html)",
+    "chromium_dom_geometry": "PASS",
+    "typography_and_inner_overflow": "PASS",
+    "regions_limit": "PASS (1/2: 澳大利亚)",
+    "pair_slide_delta": "PASS (no peer on disk)",
+    "cover_image_uniqueness": "PASS",
+    "graphical_cover_real_asset": "PASS",
+    "text_md_sections": "PASS",
+    "qs_rank_traceability": "PASS",
+    "fact_freshness_90d": "PASS",
+    "cross_region_leak": "PASS",
+    "chrome_brevity": "PASS"
+  },
+  "errors": []
+}

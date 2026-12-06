@@ -291,6 +291,25 @@
 
 ---
 
+### `[2026-12-05] Entry #24 — Daily Policy Radar (2026-12-05) + Cleared Status Verified & iCloud Synced for 261205-01 / 261205-02`
+- **Daily Policy Radar (`2026-12-05`)**: Read Gmail `Daily Study Abroad & Immigration Briefing - December 5, 2026` (`1a2436bfb69ed8b1`, fresh ≤48h). **0 new S-grade shocks** (yesterday's `2026-12-04` Australia `A$1,500` onshore surcharge S-grade candidate remains queued for Sprint 2). Logged 3 A-grade items (UK BNU Student sponsor licence revocation & 90% completion BCA warning; NZ AIP Dec 7 Build-to-Rent update; Dec 4 FX spot rates), deduplicated US S.J.Res. 213 & MY MDEC FTMS freeze, filtered 1 `[PROPOSED / RUMOR]` AU deposit item, updated [`radar/radar_log.md`](file:///Users/bjtiew/GitHub/XHS%20Posts/radar/radar_log.md), and synced iCloud `XHS_Ready/_Radar/latest.txt` via `scripts/sync_radar.py`.
+- **Today's Posts (`261205-01` & `261205-02`)**: Both already existed and passed `scripts/publish_gate.py` (`72f75d6fa872b852` and `d3463ed12a7c3772`), so no duplicates were regenerated. Ran `scripts/export_ready.py` to replace the stale Dec 4 10:00 iCloud copies with the Entry #23 remediated deliverables in `XHS_Ready/261205-01/` and `XHS_Ready/261205-02/`.
+
+---
+
+### `[2026-12-06] Entry #25 — Daily Policy Radar (2026-12-06) + Dual-Track Production (261206-01 & 261206-02) Cleared & Exported`
+- **Daily Policy Radar (`2026-12-06`)**: Read Gmail `Daily Study Abroad & Immigration Briefing - December 6, 2026` (`1a248a26c389403b`, fresh ≤48h). **0 new S-grade shocks**; logged 1 A-grade item (U.S. DOL OIG H-1B/PERM Fraud Audit `2026-12-04` `[CONFIRMED]`) + Dec 5 UTC FX rates, filtered 1 B-grade `[PROPOSED / RUMOR]` item (USCIS Premium Processing NPRM), activated `2026-12-04` queued Australia `A$1,500` onshore surcharge S-grade item for `261206-01`, updated [`radar/radar_log.md`](file:///Users/bjtiew/GitHub/XHS%20Posts/radar/radar_log.md), and synced iCloud `XHS_Ready/_Radar/latest.txt` via `scripts/sync_radar.py`.
+- **Deliverables Cleared (`scripts/publish_gate.py` ✅ CLEARED for both) & Exported to iCloud `XHS_Ready/`**:
+  1. **`posts/261206-01/` (`Sprint2_Evergreen_Timely` Noon `12:30` · Timely S-Grade Preempt · `25% 买方大实话` · `Cover_A_Illustration` / `masters_A_top_editorial_navy`)**:
+     - Title (`19` chars): `本申硕实话｜去澳洲读硕还选2年拿工签吗` (`content_hash = b4caa66fba92cf72` after R2 student-centric cover/title optimization & `top_editorial` layout alignment; R1 hash was `7bb91cf66f3aafa7`, `9` slides).
+     - Fact-Check: [`6c714576`](conversation://6c714576-325f-4d63-9819-3903e95f5d94) verified `2026-11-28` *Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026* (`F2026L01607`) & `2026-10-02` visa-hopping ban directly on `legislation.gov.au` / `immi.homeaffairs.gov.au`; bespoke Sydney cover art generated ([`cover_aus_visa.jpg`](file:///Users/bjtiew/GitHub/XHS%20Posts/posts/261206-01/cover_aus_visa.jpg)).
+  2. **`posts/261206-02/` (`Sprint2_Evergreen_Timely` Evening `20:00` · Evergreen · `35% 真实案例 / 劝退复盘` · `Cover_B_Typography` / `undergrad_B_split_oat`)**:
+     - Title (`18` chars): `高申本复盘｜新加坡本科门槛与真实账单` (`content_hash = eb7addcdeebc3316`, `9` slides).
+     - Fact-Check: [`82707430`](conversation://82707430-fa49-4c45-9291-c697deb05cd1) verified AY2026/27 NUS/NTU/SMU/SUTD non-subsidised vs MOE TG tuition, 3-year bond / 2 sureties / 10% compound liquidated damages / Banker's Guarantee rules, 2027 deadlines, and Curtin/JCU SG 2-year accelerated bills.
+- **Independent Critic R1 Approval & Sync**: Critic [`5640740f`](conversation://5640740f-a582-4f45-a033-b361fec4c059) approved both in R1 with zero vetoes; synced `knowledge/facts_2026.md`, appended `tracker/posts_master.csv`, and exported `01.jpg..09.jpg` (`1080×1440`) + `caption.txt` + `pinned_comment.txt` + `text.md` to iCloud `XHS_Ready/261206-01/` and `XHS_Ready/261206-02/`.
+
+---
+
 ## Weekly Retrospective Template (Copy at End of Each Week)
 
 ```markdown

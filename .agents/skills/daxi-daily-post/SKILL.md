@@ -15,7 +15,7 @@ description: 大熙教育小红书每日出稿编排器。生成当天中午（�
 - `config/design_presets.json`（锁定视觉预设与零触控自动导出配置）
 - `experiments/` 下当期 sprint 文件（今天做哪一对、哪个封面变体）
 - `tracker/posts_master.csv`（防撞题）、`config/admissions_calendar.json`（当月读者最急什么）
-- `radar/radar_log.md`（先看当日早间政策雷达：有无未确认的 S 级插队候选，以及与今日选题相关的 A 级微调）
+- `radar/radar_log.md`（先看当日早间政策雷达；若当日尚未入库，优先通过 Gmail 插件直读最新一封 `label:"Digest - Elite"` 早报并按 `daxi-policy-radar` 去重评级，断更超 48h 须预警）
 
 ## 模式说明：Content-Only 出稿（零触控自动排版与 iCloud 导出）
 - 正常出稿只需生成 `text.md` + `deck.json`（无需手写 600 行 `index.html`）。
@@ -23,7 +23,7 @@ description: 大熙教育小红书每日出稿编排器。生成当天中午（�
 - 写完 `deck.json` 后运行 `scripts/autofit_deck.py` 自动套用预设并测算最佳字号留白；通过 `publish_gate.py` 后，立即运行 `scripts/export_ready.py` 无头导出 `01.jpg..NN.jpg` 并同步至 iCloud `XHS_Ready/<id>/`（含 `caption.txt` 与 `pinned_comment.txt` 供手机直接复制发帖）。`tools/dashboard.html` 保留作为桌面端可选精修工坊。
 
 ## 步骤（不得跳步，不得调换顺序）
-1. **立项**：先核对 `radar/radar_log.md` 当日最新记录——若命中尚未处理的 **S 级插队候选**且用户未明确指示跳过或插队，先停下来向用户确认是否顶替对应赛道坑位；若有与今日选题相关的 **A 级微调**，记录并在第 2 步一并交给事实核查员。确认选题后，按 `templates/01_brief.md` 写 `posts/<YYMMDD-XX>/01_brief.md`。
+1. **立项**：先核对 `radar/radar_log.md` 当日最新记录（若当日尚未同步，先用 Gmail 插件快速读最新一封 `label:"Digest - Elite"` 早报并做 S/A/B 去重；若 Spark 断更超 48 小时先提醒用户）。若命中尚未处理的 **S 级插队候选**且用户未明确指示跳过或插队，先停下来向用户确认是否顶替对应赛道坑位；若有与今日选题相关的 **A 级微调**，记录并在第 2 步一并交给事实核查员。确认选题后，按 `templates/01_brief.md` 写 `posts/<YYMMDD-XX>/01_brief.md`。
 2. **事实核查**：调用子智能体 `daxi-intel-researcher`（定义在 `.agents/agents/`）。把它的回复**原样**保存为 `02_fact_sheet.md`；新发现的事实同步回 `knowledge/facts_2026.md`。
 3. **写稿（Content-Only + 自动套预设与排版）**：写 `text.md` + `deck.json`（严格符合 `templates/deck_schema.json`，只引用 `02_fact_sheet.md` 里的数字；若为 Case 2 图文封面，提供封面插画/图片配置；**严格遵守下方「排版与信息层级规范（Typography Design）」及「人味与表达节奏规范（Human Voice & Metric Restraint）」**），随后运行 `python3 scripts/autofit_deck.py posts/<id> --apply-preset auto`（若已显式指定封面/主题则省略 `--apply-preset auto` 只跑自动字号适配）。
 4. **预检**：`python3 scripts/preflight_gate.py posts/<id>`。FAIL → 回第 3 步。PASS → 记下 `content_hash`（同时会自动刷新 `tools/decks_catalog.js`）。
