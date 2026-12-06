@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SessionStart hook: inject concise Sprint, T+48h metrics backlog, and KB freshness summary."""
+"""SessionStart hook: inject Sprint, T+48h metrics backlog, KB freshness, and Pro Topic Pool summary."""
 import csv
 import datetime
 import json
@@ -8,6 +8,49 @@ import re
 import sys
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+SCRIPTS_DIR = os.path.join(REPO_ROOT, "scripts")
+if SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, SCRIPTS_DIR)
+
+
+def _topic_pool_summary(today: datetime.date) -> str:
+    try:
+        from topic_pool import load_history, load_pool, rank_track
+
+        pool = load_pool()
+        history = load_history()
+        low_thresh = int(pool.get("scoring_weights", {}).get("low_pool_threshold_per_track", 5))
+        r01 = rank_track("01", today, pool, history)
+        r02 = rank_track("02", today, pool, history)
+
+        pending_s = sum(
+            1 for t in pool.get("topics", [])
+            if t.get("source") == "radar_S" and t.get("status") in ("pending_confirm", "queued")
+        )
+        new_inbox = sum(1 for i in pool.get("inbox", []) if i.get("status") == "new")
+
+        def fmt_track(r: dict) -> str:
+            top = r["ranked"][0] if r["ranked"] else None
+            top_str = f"{top['id']}({top['total_score']}/100)" if top else "none"
+            ts = r["trailing_mix"]["commercial_tier"]["shares"]
+            as_ = r["trailing_mix"]["archetype"]["shares"]
+            tier_str = f"{round(ts['tier_a_cash_cow']*100)}/{round(ts['tier_b_prestige_halo']*100)}/{round(ts['tier_c_reach_trust']*100)}"
+            arch_str = f"{round(as_['tool_list']*100)}/{round(as_['case_teardown']*100)}/{round(as_['buyer_truth']*100)}"
+            return f"ready={r['ready_count']}(top={top_str}, TierABC={tier_str}%, Rule10={arch_str}%)"
+
+        low_flags = []
+        if r01["ready_count"] < low_thresh:
+            low_flags.append(f"-01<{low_thresh}")
+        if r02["ready_count"] < low_thresh:
+            low_flags.append(f"-02<{low_thresh}")
+        low_note = f" LOW_POOL({','.join(low_flags)})!" if low_flags else ""
+
+        return (
+            f" ProTopicPool: -01[{fmt_track(r01)}] -02[{fmt_track(r02)}]; "
+            f"pending_radar_S={pending_s}, inbox_new={new_inbox}.{low_note}"
+        )
+    except Exception:
+        return ""
 
 
 def main() -> None:
@@ -21,9 +64,12 @@ def main() -> None:
 
     sprint_posts = []
     awaiting_metrics = []
+    missed_posts = []
     if os.path.exists(master_path):
         with open(master_path, encoding="utf-8") as f:
             for row in csv.DictReader(f):
+                if (row.get("publish_status") or "").strip().lower() == "missed":
+                    missed_posts.append(row["post_id"])
                 if row.get("ab_sprint") == "Sprint1_Cover_Test":
                     sprint_posts.append(f"{row['post_id']}({row.get('ab_pair_id')}:{row.get('variant')})")
                     if int(row.get("impressions") or 0) == 0:
@@ -47,10 +93,13 @@ def main() -> None:
                         except ValueError:
                             pass
 
+    pool_note = _topic_pool_summary(today)
+    missed_note = f" Missed (generated but unposted): {len(missed_posts)} ({', '.join(missed_posts)})." if missed_posts else ""
     msg = (
         f"[Daxi Session Status] Sprint 1 authored: {len(sprint_posts)} posts ({', '.join(sprint_posts)}). "
         f"Awaiting T+48h metrics: {len(awaiting_metrics)} ({', '.join(awaiting_metrics) or 'none'}). "
         f"Facts >=75d old in knowledge/facts_2026.md: {', '.join(stale_facts) or 'none'}."
+        f"{missed_note}{pool_note}"
     )
     print(json.dumps({"injectSteps": [{"systemMessage": {"systemMessage": msg}}]}, ensure_ascii=False))
 

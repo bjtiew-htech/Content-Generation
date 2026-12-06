@@ -1,0 +1,2460 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>大熙教育 · 小红书选题与排期工作台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;700;800;900&display=swap">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0b1120;
+      --topbar-bg: rgba(11, 17, 32, 0.95);
+      --panel: #131c2e;
+      --panel-2: #1b273e;
+      --panel-3: #22314d;
+      --surface-soft: rgba(11, 17, 32, 0.6);
+      --surface-detail: rgba(19, 28, 46, 0.74);
+      --border: #2e3d59;
+      --border-strong: #475569;
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --heading-highlight: #fde68a;
+      --kw-text: #a7f3d0;
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.14);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.14);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --hero-bg: linear-gradient(160deg, rgba(245, 158, 11, 0.08), rgba(11, 17, 32, 0.8));
+      --hero-border: rgba(245, 158, 11, 0.45);
+      --track-bg: #0b1120;
+      --code-bg: #080d18;
+      --code-text: #a7f3d0;
+      --svg-box: #1b273e;
+      --svg-pill: rgba(11, 17, 32, 0.7);
+      --svg-title: #f8fafc;
+      --svg-sub: #cbd5e1;
+      --svg-arrow: #64748b;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    :root[data-theme="light"] {
+      --bg: #f1f5f9;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --panel: #ffffff;
+      --panel-2: #f8fafc;
+      --panel-3: #e2e8f0;
+      --surface-soft: #f8fafc;
+      --surface-detail: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #64748b;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --heading-highlight: #b45309;
+      --kw-text: #047857;
+      --green: #059669;
+      --green-soft: #d1fae5;
+      --sky: #0284c7;
+      --sky-soft: #e0f2fe;
+      --violet: #7c3aed;
+      --violet-soft: #ede9fe;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --hero-bg: linear-gradient(160deg, #fffbeb, #ffffff);
+      --hero-border: #f59e0b;
+      --track-bg: #e2e8f0;
+      --code-bg: #0f172a;
+      --code-text: #6ee7b7;
+      --svg-box: #ffffff;
+      --svg-pill: #f1f5f9;
+      --svg-title: #0f172a;
+      --svg-sub: #475569;
+      --svg-arrow: #94a3b8;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.48;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Single-row compact topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: nowrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-badge {
+      background: var(--green-soft);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: var(--kw-text);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .brand h1 { font-size: 15.5px; font-weight: 900; white-space: nowrap; }
+    .brand-meta { font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s;
+    }
+    .tab-btn:hover { color: var(--text); background: var(--panel-2); }
+    .tab-btn.active { background: var(--accent); color: #ffffff; font-weight: 900; }
+    :root:not([data-theme="light"]) .tab-btn.active { color: #0f172a; }
+
+    .btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--panel-3); border-color: var(--muted); }
+    .btn.primary { background: #d97706; border-color: #f59e0b; color: #ffffff; }
+    :root:not([data-theme="light"]) .btn.primary { color: #0f172a; }
+    .btn.primary:hover { background: #f59e0b; }
+    .btn.sm { padding: 4px 9px; font-size: 11px; }
+
+    .theme-switch {
+      position: relative;
+      width: 58px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--panel-2);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7px;
+      color: var(--muted);
+      transition: background 0.2s, border-color 0.2s;
+      flex-shrink: 0;
+    }
+    .theme-switch:hover { border-color: var(--accent); }
+    .theme-switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      transition: transform 0.2s ease;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      transform: translateX(28px);
+    }
+    :root[data-theme="light"] .theme-switch-thumb { transform: translateX(0); }
+    .theme-icon { position: relative; z-index: 1; transition: color 0.2s; }
+    :root:not([data-theme="light"]) .theme-icon-moon { color: #0f172a; }
+    :root[data-theme="light"] .theme-icon-sun { color: #ffffff; }
+
+    main {
+      max-width: 1500px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 22px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .tab-panel { display: none; flex-direction: column; gap: 16px; }
+    .tab-panel.active { display: flex; }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-title { font-size: 14.5px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 8px; }
+    .card-sub { font-size: 12px; color: var(--muted); }
+    .mono { font-family: var(--mono); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-tA { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+    .pill-tB { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .pill-tC { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .pill-phase { background: rgba(167, 139, 250, 0.16); color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.4); }
+    .pill-tool { background: var(--sky-soft); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .pill-case { background: var(--violet-soft); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.35); }
+    .pill-truth { background: var(--accent-soft); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .pill-reg { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    .pill-kw { background: rgba(16, 185, 129, 0.12); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .pill-radar-s { background: var(--rose-soft); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.45); }
+    .pill-radar-a { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .pill-evergreen { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.28); }
+    .pill-queued { background: rgba(245, 158, 11, 0.24); color: #fef08a; border: 1px solid #f59e0b; }
+    .pill-consumed { background: rgba(16, 185, 129, 0.2); color: #a7f3d0; border: 1px solid #10b981; }
+    .pill-expired { background: rgba(244, 63, 94, 0.2); color: #fecdd3; border: 1px solid #f43f5e; }
+
+    :root[data-theme="light"] .pill-tA { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+    :root[data-theme="light"] .pill-tB { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
+    :root[data-theme="light"] .pill-tC { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    :root[data-theme="light"] .pill-phase { background: #ede9fe; color: #5b21b6; border-color: #c4b5fd; }
+    :root[data-theme="light"] .pill-tool { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+    :root[data-theme="light"] .pill-case { background: #ede9fe; color: #6d28d9; border-color: #c4b5fd; }
+    :root[data-theme="light"] .pill-truth { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+    :root[data-theme="light"] .pill-reg { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    :root[data-theme="light"] .pill-kw { background: #d1fae5; color: #047857; border-color: #6ee7b7; }
+    :root[data-theme="light"] .pill-radar-s { background: #ffe4e6; color: #be123c; border-color: #fda4af; }
+    :root[data-theme="light"] .pill-radar-a { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+    :root[data-theme="light"] .pill-evergreen { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+    :root[data-theme="light"] .pill-queued { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+    :root[data-theme="light"] .pill-consumed { background: #d1fae5; color: #065f46; border-color: #10b981; }
+    :root[data-theme="light"] .pill-expired { background: #ffe4e6; color: #be123c; border-color: #f43f5e; }
+
+    /* Guide Cards */
+    .guide-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+    @media (max-width: 960px) { .guide-grid { grid-template-columns: 1fr 1fr; } }
+    .guide-step {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .guide-step-title { font-size: 12.5px; font-weight: 800; color: var(--accent); }
+    .guide-step-desc { font-size: 11.5px; color: var(--text-secondary); }
+
+    /* Today Hero */
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 980px) { .hero-grid { grid-template-columns: 1fr; } }
+    .hero-card {
+      background: var(--hero-bg);
+      border: 1.5px solid var(--hero-border);
+      border-radius: 14px;
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .score-big { font-family: var(--mono); font-size: 24px; font-weight: 900; color: var(--accent); text-align: right; line-height: 1.05; }
+    .score-big span { display: block; font-size: 10.5px; color: var(--muted); font-weight: 600; font-family: inherit; }
+    .mini-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mini-bar-item { background: var(--surface-detail); border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; }
+    .mini-bar-hdr { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-secondary); margin-bottom: 4px; }
+    .bar-track { height: 6px; border-radius: 999px; background: var(--track-bg); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    /* Portfolio Trajectory */
+    .mix-bar { height: 10px; border-radius: 999px; overflow: hidden; display: flex; background: var(--track-bg); border: 1px solid var(--border); }
+    .mix-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: var(--text-secondary); }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+    .trajectory-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 900px) { .trajectory-grid { grid-template-columns: 1fr; } }
+    .traj-card { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+
+    /* 10-Day Grid */
+    .plan-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(470px, 1fr)); gap: 12px; }
+    @media (max-width: 600px) { .plan-grid { grid-template-columns: 1fr; } }
+    .day-card { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
+    .day-hdr { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 7px; }
+    .day-slot { background: var(--panel-2); border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px; display: flex; flex-direction: column; gap: 5px; }
+
+    /* Collapsible X-Ray */
+    .pipeline-wrap { overflow-x: auto; margin-top: 8px; }
+    .pipeline-svg { width: 100%; min-width: 960px; height: 154px; display: block; }
+    .xray-grid { display: grid; grid-template-columns: 320px 1fr; gap: 14px; align-items: start; margin-top: 12px; }
+    @media (max-width: 1080px) { .xray-grid { grid-template-columns: 1fr; } }
+    .seg-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .seg-btn {
+      background: var(--panel-2); border: 1.5px solid var(--border-strong); color: var(--text-secondary);
+      border-radius: 8px; padding: 7px 9px; font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit;
+    }
+    .seg-btn.active { background: var(--accent); border-color: #fbbf24; color: #ffffff; }
+    :root:not([data-theme="light"]) .seg-btn.active { color: #0f172a; }
+    .slider-row { display: flex; flex-direction: column; gap: 4px; padding: 7px 10px; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 9px; }
+    .slider-hdr { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; }
+    .slider-val { color: var(--accent); font-family: var(--mono); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .rank-list { display: flex; flex-direction: column; gap: 10px; }
+    .topic-card { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .topic-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .rank-num { font-family: var(--mono); font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--border-strong); }
+    .comp-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 6px; font-size: 11.5px; color: var(--text-secondary); background: var(--surface-detail); border-radius: 8px; padding: 8px 10px; }
+
+    /* Tab 2 & Tab 3 */
+    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 11px; }
+    .kpi-box { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px; }
+    .kpi-box.warn { border-color: rgba(244, 63, 94, 0.55); background: var(--rose-soft); }
+    .kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 22px; font-weight: 900; font-family: var(--mono); margin-top: 2px; }
+
+    .cluster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 10px; }
+    .cluster-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 11px; padding: 11px 13px; display: flex; flex-direction: column; gap: 6px; }
+
+    label.field { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; font-weight: 700; color: var(--text-secondary); }
+    input[type="text"], input[type="date"], select, textarea {
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border-strong); border-radius: 8px; padding: 6px 9px; font-size: 12px; font-family: inherit; width: 100%;
+    }
+    .filter-bar { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 8px; }
+    @media (max-width: 1150px) { .filter-bar { grid-template-columns: 1fr 1fr; } }
+    .explorer-split { display: grid; grid-template-columns: 1fr 375px; gap: 16px; align-items: start; }
+    @media (max-width: 1140px) { .explorer-split { grid-template-columns: 1fr; } }
+
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.data-table th { text-align: left; padding: 9px 10px; color: var(--muted); font-size: 11px; border-bottom: 1px solid var(--border); background: var(--surface-soft); white-space: nowrap; }
+    table.data-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    table.data-table tbody tr { cursor: pointer; }
+    table.data-table tbody tr:hover { background: var(--panel-2); }
+    table.data-table tbody tr.selected { background: var(--accent-soft); }
+
+    table.heat-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.heat-table th, table.heat-table td { border: 1px solid var(--border); padding: 9px 10px; text-align: center; }
+    table.heat-table th { background: var(--surface-soft); color: var(--text-secondary); font-size: 11.5px; }
+    .heat-cell { border-radius: 6px; padding: 6px 7px; font-family: var(--mono); font-size: 11.5px; font-weight: 700; }
+    .heat-gap { background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }
+    .heat-low { background: rgba(245, 158, 11, 0.14); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .heat-ok { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .heat-neutral { background: var(--surface-soft); color: var(--muted); border: 1px solid var(--border); }
+    :root[data-theme="light"] .heat-gap { background: #ffe4e6; color: #be123c; border-color: #fda4af; }
+    :root[data-theme="light"] .heat-low { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    :root[data-theme="light"] .heat-ok { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+    :root[data-theme="light"] .heat-neutral { background: #f8fafc; color: #64748b; border-color: #e2e8f0; }
+
+    .insight-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; }
+    .filter-chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .filter-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--heading-highlight); cursor: pointer; font-family: inherit; }
+    .filter-chip:hover { opacity: 0.85; }
+    .scope-badge { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--sky-soft); color: var(--sky); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .scope-badge:empty { display: none; }
+
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.55); z-index: 55; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+    :root[data-theme="light"] .drawer-backdrop { background: rgba(15, 23, 42, 0.35); }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .side-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 370px; max-width: 92vw; background: var(--panel); border-left: 1px solid var(--border-strong); z-index: 60; transform: translateX(100%); transition: transform 0.22s ease; display: flex; flex-direction: column; box-shadow: -12px 0 32px rgba(0, 0, 0, 0.35); }
+    .side-drawer.open { transform: translateX(0); }
+    .drawer-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+    .drawer-body { overflow-y: auto; flex: 1; padding: 14px 16px; display: flex; flex-direction: column; gap: 18px; }
+    .drawer-ftr { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--surface-soft); }
+    .drawer-section-title { font-size: 12px; font-weight: 800; color: var(--heading-highlight); margin-bottom: 8px; }
+    .drawer-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .drawer-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .drawer-stack { display: flex; flex-direction: column; gap: 6px; }
+    .drawer-pill { background: var(--panel-2); color: var(--text-secondary); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 6px; font-family: inherit; transition: border-color 0.12s, background 0.12s; }
+    .drawer-pill:hover { border-color: var(--border-strong); }
+    .drawer-pill.indent { margin-left: 12px; font-size: 11.5px; }
+    .drawer-pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--heading-highlight); font-weight: 800; }
+    .drawer-pill-count { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+    .drawer-pill.active .drawer-pill-count { color: var(--heading-highlight); }
+
+    .sync-bridge-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent-soft); }
+    .pub-toggle { display: inline-flex; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface-soft); padding: 2px; gap: 2px; }
+    .pub-toggle-btn { border: none; background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-family: inherit; transition: background 0.15s, color 0.15s; white-space: nowrap; }
+    .pub-toggle-btn:hover { color: var(--text); }
+    .pub-toggle-btn.active-pub { background: var(--green); color: #052e16; font-weight: 800; }
+    :root[data-theme="light"] .pub-toggle-btn.active-pub { color: #ffffff; }
+    .pub-toggle-btn.active-missed { background: var(--rose); color: #ffffff; font-weight: 800; }
+    .unsynced-dot { display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 700; background: var(--accent-soft); color: var(--heading-highlight); border: 1px solid var(--accent); }
+
+    .season-bars { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; align-items: end; height: 148px; padding-top: 16px; }
+    .month-col { display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; }
+    .month-stack { width: 100%; max-width: 42px; display: flex; flex-direction: column-reverse; border-radius: 6px 6px 2px 2px; overflow: hidden; border: 1px solid var(--border); background: var(--surface-soft); }
+    .season-cal-box { margin-top: 6px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-soft); display: flex; flex-direction: column; gap: 8px; }
+    .season-cal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    @media (max-width: 1000px) { .season-cal-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .season-cal-grid { grid-template-columns: 1fr; } }
+    .season-cal-card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; line-height: 1.5; color: var(--text-secondary); }
+    .season-cal-card-hdr { font-weight: 800; font-size: 12px; color: var(--heading-highlight); }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 960px) { .two-col { grid-template-columns: 1fr; } }
+    .radar-grid { display: flex; flex-direction: column; gap: 10px; }
+    .code-box { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; font-family: var(--mono); font-size: 11px; color: var(--code-text); overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+    .toast { position: fixed; right: 20px; bottom: 20px; background: #065f46; color: #ecfdf5; border: 1px solid #10b981; padding: 9px 14px; border-radius: 10px; font-size: 12px; font-weight: 700; z-index: 99; opacity: 0; pointer-events: none; transition: opacity 0.18s; }
+    .toast.show { opacity: 1; }
+    details summary { cursor: pointer; font-size: 13px; font-weight: 800; color: var(--heading-highlight); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">大熙教育 · 选题系统</span>
+      <div>
+        <h1>小红书选题与排期工作台</h1>
+        <div class="brand-meta" id="metaHeader">正在加载数据...</div>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn" data-tab="history">历史帖子</button>
+      <button class="tab-btn" data-tab="insight">帖子覆盖数据</button>
+      <button class="tab-btn" data-tab="sourcing">找题与线索</button>
+      <button class="tab-btn" data-tab="bank">选题库与合集</button>
+      <button class="tab-btn active" data-tab="daily">每日排期</button>
+    </nav>
+
+    <div style="display:flex;gap:8px;align-items:center;flex-shrink:0;">
+      <button class="theme-switch" id="themeToggleBtn" type="button" role="switch" aria-checked="true" aria-label="切换白天/夜间模式" title="切换白天/夜间模式">
+        <span class="theme-switch-thumb" aria-hidden="true"></span>
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <a class="btn" href="./dashboard.html">返回模板工坊</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: 每日排期（每天打开看 1 分钟） -->
+    <section class="tab-panel active" id="tab-daily">
+      <div class="card">
+        <details>
+          <summary>30 秒看懂这套选题系统怎么运转（点开查看业务闭环）</summary>
+          <div class="guide-grid">
+            <div class="guide-step">
+              <div class="guide-step-title">① 收集真实需求（每周 10 分钟）</div>
+              <div class="guide-step-desc">把聚光免费词包、评论/私信问题、每日政策雷达放进「找题与线索」，再用「数据洞察」查漏。</div>
+            </div>
+            <div class="guide-step">
+              <div class="guide-step-title">② 自动拦掉不做的业务</div>
+              <div class="guide-step-desc">硬拦截「艺术生/作品集」「博士」「低龄中小学」以及 14 天内刚发过的同切口选题。</div>
+            </div>
+            <div class="guide-step">
+              <div class="guide-step-title">③ 按赚钱效率打 0–100 分</div>
+              <div class="guide-step-desc">高毛利主粮占约 58%，名校立人设占约 27%，破圈信任占约 15%；同时照顾规则 10 体裁配比。</div>
+            </div>
+            <div class="guide-step">
+              <div class="guide-step-title">④ 出稿后回收线索并裂变</div>
+              <div class="guide-step-desc">发布后录入点击率与私信/加微数；高表现帖子直接“1 拆 5”衍生续集，不再发完即弃。</div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 今日推荐双帖 -->
+      <div class="card">
+        <div class="card-hdr">
+          <div class="card-title">今日推荐双帖（已按商业利润、搜索阶段、季节与防连发自动排第一）</div>
+          <button class="btn sm primary" id="copyTodayPairBtn">复制今日双帖出稿指令</button>
+        </div>
+        <div class="hero-grid" id="heroGrid"></div>
+      </div>
+
+      <!-- 未来 10 天组合纠偏 -->
+      <div class="card">
+        <div class="card-hdr">
+          <div class="card-title">按未来 10 天推荐排期执行后，内容结构会怎样改善？</div>
+          <div class="card-sub" id="planMeta"></div>
+        </div>
+        <div class="trajectory-grid" id="trajectoryGrid"></div>
+      </div>
+
+      <!-- 未来 10 天排期日历 -->
+      <div class="card">
+        <div class="card-hdr">
+          <div class="card-title">未来 10 天双赛道排期预览（每天自动选最高分且 14 天不撞题）</div>
+          <button class="btn sm" id="copyPlanCliBtn">复制命令行排期指令</button>
+        </div>
+        <div class="plan-grid" id="planGrid"></div>
+      </div>
+
+      <!-- 折叠高级抽屉：算法黑盒透视与调权重 -->
+      <div class="card">
+        <details id="advancedDrawer">
+          <summary>透视算法黑盒 &amp; 模拟调权重（平时不用动，想看打分明细或调试规则时点开）</summary>
+          <div class="pipeline-wrap">
+            <svg class="pipeline-svg" viewBox="0 0 1100 154" id="pipelineSvg"></svg>
+          </div>
+          <div class="xray-grid">
+            <div class="card" style="gap:10px;">
+              <div class="card-title">权重模拟器</div>
+              <div class="seg-toggle">
+                <button class="seg-btn active" id="simTrack01">午间 · 本申硕</button>
+                <button class="seg-btn" id="simTrack02">晚间 · 高申本</button>
+              </div>
+              <label class="field">
+                模拟基准日期
+                <input type="date" id="simDate">
+              </label>
+              <div id="slidersContainer" style="display:flex;flex-direction:column;gap:7px;"></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn sm" id="resetWeightsBtn">↺ 恢复默认权重</button>
+                <button class="btn sm primary" id="copyWeightsBtn">复制权重配置</button>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="card">
+                <div class="card-hdr">
+                  <div class="card-title" id="rankListTitle">全部可用候选排序明细</div>
+                  <div class="card-sub">满分 100 分 = 词包与证据(35) + 阶段旺季雷达(30) + 利润梯队与合集(20) + 体裁与防连发(15)</div>
+                </div>
+                <div class="rank-list" id="rankList"></div>
+              </div>
+              <div class="card">
+                <details>
+                  <summary id="filteredSummary">已过滤 / 已出稿 / 被拦截选题（0 条）</summary>
+                  <div class="rank-list" id="filteredList" style="margin-top:10px;"></div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- TAB 2: 选题库与合集（每周盘库存用） -->
+    <section class="tab-panel" id="tab-bank">
+      <div class="kpi-strip" id="poolKpis"></div>
+
+      <div class="card">
+        <div class="card-hdr">
+          <div class="card-title">小红书合集建设进度（方便高意向家长连看 3–5 篇后咨询）</div>
+          <div class="card-sub">优先补齐「高毛利主粮」合集的空白篇数</div>
+        </div>
+        <div class="cluster-grid" id="clusterGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="filter-bar">
+          <input type="text" id="fSearch" placeholder="搜索标题 / 关键词 / 编号...">
+          <select id="fAudTrack"></select>
+          <select id="fPhase"><option value="">全部搜索阶段</option></select>
+          <select id="fRegion"><option value="">全部 9 个地区</option></select>
+          <select id="fStatus">
+            <option value="">全部状态</option>
+            <option value="queued">置顶优先</option>
+            <option value="backlog">待选储备</option>
+            <option value="pending_confirm">待确认插队</option>
+            <option value="consumed">已出稿</option>
+            <option value="expired">已过期</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="explorer-split">
+        <div class="card" style="overflow-x:auto;">
+          <div class="card-hdr"><div class="card-title" id="poolCountLabel">选题总表</div></div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>编号</th>
+                <th>利润梯队</th>
+                <th>搜索阶段</th>
+                <th>标题草案</th>
+                <th>目标搜索词</th>
+                <th>地区</th>
+                <th>状态</th>
+                <th>今日得分</th>
+              </tr>
+            </thead>
+            <tbody id="poolTableBody"></tbody>
+          </table>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card" id="inspectorCard"></div>
+          <div class="card">
+            <details>
+              <summary>新增选题助手（自动拦截超字数与不做的赛道）</summary>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                  <label class="field">编号<input type="text" id="newId" value="M-2026-016"></label>
+                  <label class="field">赛道
+                    <select id="newTrack"><option value="01">午间 · 本申硕</option><option value="02">晚间 · 高申本</option></select>
+                  </label>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                  <label class="field">利润梯队
+                    <select id="newTier">
+                      <option value="tier_a_cash_cow">高毛利主粮</option>
+                      <option value="tier_b_prestige_halo">名校立人设</option>
+                      <option value="tier_c_reach_trust">破圈信任弹</option>
+                    </select>
+                  </label>
+                  <label class="field">内容体裁
+                    <select id="newArch">
+                      <option value="tool_list">硬核算账</option>
+                      <option value="case_teardown">案例复盘</option>
+                      <option value="buyer_truth">买方实话</option>
+                    </select>
+                  </label>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                  <label class="field">搜索阶段<select id="newPhase"></select></label>
+                  <label class="field">目标人群<select id="newAud"></select></label>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                  <label class="field">所属合集<select id="newCluster"></select></label>
+                  <label class="field">目标搜索词<input type="text" id="newKw" placeholder="双非75申澳洲八大"></label>
+                </div>
+                <label class="field">标题草案（≤20字且含｜，禁写艺术生/博士/低龄）<input type="text" id="newTitle" placeholder="本申硕算账｜..."></label>
+                <div class="card-sub" id="newTitleCheck"></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                  <label class="field">地区（逗号分隔≤2）<input type="text" id="newRegions" value="英国"></label>
+                  <label class="field">旺季月份<input type="text" id="newMonths" value="12,1,2"></label>
+                </div>
+                <label class="field">防撞题短标识<input type="text" id="newSeg" value="uk_custom_segment"></label>
+                <label class="field">核心切入角度<textarea id="newHook" rows="2"></textarea></label>
+                <div class="code-box" id="newCliOutput"></div>
+                <button class="btn sm primary" id="copyNewCliBtn">复制新增选题命令</button>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 找题与线索（外部进货原料台） -->
+    <section class="tab-panel" id="tab-sourcing">
+      <!-- 聚光词包 -->
+      <div class="card">
+        <div class="card-hdr">
+          <div>
+            <div class="card-title">聚光关键词词包（建议先选「空白机会词」补进选题库）</div>
+            <div class="card-sub">在聚光后台 → 关键词规划工具导出表格后，运行导入命令即可自动剔除艺术生/博士/低龄并按 P1–P5 归类</div>
+          </div>
+          <button class="btn sm primary" id="copyJuguangCliBtn">复制聚光CSV导入命令</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:8px;">
+          <input type="text" id="kwSearch" placeholder="搜索关键词...">
+          <select id="kwAudTrack"></select>
+          <select id="kwPhase"><option value="">全部搜索阶段</option></select>
+          <select id="kwCov">
+            <option value="">全部覆盖状态</option>
+            <option value="uncovered">仅看空白机会词</option>
+            <option value="covered">已写进选题库</option>
+          </select>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>搜索关键词</th>
+                <th>机会分</th>
+                <th>赛道</th>
+                <th>搜索阶段</th>
+                <th>目标人群</th>
+                <th>月搜索量</th>
+                <th>竞争度</th>
+                <th>参考点击价</th>
+                <th>状态</th>
+              </tr>
+            </thead>
+            <tbody id="kwTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 一线灵感箱 + 政策雷达 -->
+      <div class="two-col">
+        <div class="card">
+          <div class="card-hdr">
+            <div class="card-title">评论区 / 私信 / 低粉爆文灵感箱</div>
+            <div class="card-sub">遇到家长或学生反复问的问题，先丢进这里</div>
+          </div>
+          <div class="radar-grid" id="inboxGrid"></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <select id="capSource">
+                <option value="comment">评论区提问</option>
+                <option value="dm">私信咨询</option>
+                <option value="low_follower_viral">低粉爆文</option>
+              </select>
+              <select id="capTrack"><option value="01">午间 · 本申硕</option><option value="02">晚间 · 高申本</option></select>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <input type="text" id="capText" placeholder="记一句真实问题或对标爆文角度...">
+              <button class="btn sm primary" id="copyCapBtn">复制收集命令</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr">
+            <div class="card-title">每日政策雷达动态</div>
+            <div class="card-sub">早间早报与官方实锤是否已转化进选题库</div>
+          </div>
+          <div class="radar-grid" id="radarGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 数据洞察（Insight：三张体检图联动筛选漏斗、利润与季节断档） -->
+    <section class="tab-panel" id="tab-insight">
+      <!-- 顶部全局筛选工具栏 -->
+      <div class="insight-toolbar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button class="btn sm primary" id="openInsightDrawerBtn" type="button">筛选</button>
+          <div class="filter-chips" id="insightFilterChips"></div>
+          <button class="btn sm" id="insightQuickResetBtn" type="button" style="display:none;">↺ 清空</button>
+        </div>
+        <div class="card-sub" id="insightScopeCounts"></div>
+      </div>
+
+      <!-- 1. 12个月季节储备 + 官方节点 -->
+      <div class="card">
+        <div class="card-hdr">
+          <div>
+            <div class="card-title">12个月季节储备（断粮预警与各国周期对照）</div>
+            <div class="card-sub">通过顶部「筛选」侧边抽屉按地区、人群或搜索阶段联动体检；确保未来 2 个月及目标国旺季不低于 5 条</div>
+          </div>
+          <span class="scope-badge" id="seasonScopeBadge"></span>
+        </div>
+        <div class="card-sub" id="seasonSummary"></div>
+        <div class="season-bars" id="seasonBars"></div>
+        <div class="season-cal-box" id="seasonCalendarBox"></div>
+      </div>
+
+      <!-- 2. 搜索阶段 × 5类人群 -->
+      <div class="card">
+        <div class="card-hdr">
+          <div>
+            <div class="card-title">搜索阶段 × 5类人群（买方漏斗体检）</div>
+            <div class="card-sub">格子为「已发 | 库 | 词」；红底 0 | 0 | 0 需区分“逻辑零”（如考研党不在 P1/P2）与“真缺口”</div>
+          </div>
+          <span class="scope-badge" id="paScopeBadge"></span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="heat-table" id="phaseAudienceTable"></table>
+        </div>
+      </div>
+
+      <!-- 3. 9个地区 × 3类利润梯队 -->
+      <div class="card">
+        <div class="card-hdr">
+          <div>
+            <div class="card-title">9个地区 × 3类利润梯队（货架与毛利体检）</div>
+            <div class="card-sub">格子为「已发 | 库」；如马来西亚/新西兰/澳门在“名校立人设”为 0 属正常，重点盯「高毛利主粮」是否断货</div>
+          </div>
+          <span class="scope-badge" id="rtScopeBadge"></span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="heat-table" id="heatTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 历史帖子（已生成历史帖子清单与发布状态沟通桥） -->
+    <section class="tab-panel" id="tab-history">
+      <div class="card">
+        <div class="card-hdr">
+          <div>
+            <div class="card-title">已生成历史帖子清单（发布状态沟通桥）</div>
+            <div class="card-sub">在此切换每篇已生成帖子的「已发 / 未发」状态；标记为「未发」的帖子将自动归入「帖子覆盖数据」的「漏发」统计，并可一键复制同步命令告知 AI</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="btn sm primary" data-hist-status="all" id="histBtnAll">全部</button>
+            <button type="button" class="btn sm" data-hist-status="published" id="histBtnPub">已发</button>
+            <button type="button" class="btn sm" data-hist-status="missed" id="histBtnMissed">漏发</button>
+          </div>
+          <div class="card-sub" id="histSummary"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px;">
+          <input type="text" id="histSearch" placeholder="搜索编号 / 标题 / 关键词...">
+          <select id="histTrack">
+            <option value="">全部赛道</option>
+            <option value="01">午间 · 本申硕</option>
+            <option value="02">晚间 · 高申本与家长</option>
+          </select>
+          <select id="histRegion">
+            <option value="">全部地区</option>
+          </select>
+        </div>
+        <div class="sync-bridge-bar" id="syncBridgeBar" style="display:none;"></div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>编号与日期</th>
+                <th>赛道</th>
+                <th>标题与标签</th>
+                <th>数据回流</th>
+                <th>发布状态（沟通桥）</th>
+              </tr>
+            </thead>
+            <tbody id="histTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 数据洞察 · 侧边筛选抽屉 -->
+  <div class="drawer-backdrop" id="insightDrawerBackdrop"></div>
+  <aside class="side-drawer" id="insightDrawer" aria-hidden="true">
+    <div class="drawer-hdr">
+      <div class="card-title">数据洞察 · 全局筛选</div>
+      <button class="btn sm" id="closeInsightDrawerBtn" type="button">✕ 关闭</button>
+    </div>
+    <div class="drawer-body">
+      <div>
+        <div class="drawer-section-title">时间范围（作用于已发数据）</div>
+        <div class="drawer-grid-3" id="drawerTimeframes"></div>
+      </div>
+      <div>
+        <div class="drawer-section-title">发布状态</div>
+        <div class="drawer-grid-2" id="drawerStatuses"></div>
+      </div>
+      <div>
+        <div class="drawer-section-title">地区（含加拿大）</div>
+        <div class="drawer-grid-3" id="drawerRegions"></div>
+      </div>
+      <div>
+        <div class="drawer-section-title">赛道与目标人群</div>
+        <div class="drawer-stack" id="drawerAudTracks"></div>
+      </div>
+      <div>
+        <div class="drawer-section-title">搜索阶段</div>
+        <div class="drawer-stack" id="drawerPhases"></div>
+      </div>
+    </div>
+    <div class="drawer-ftr">
+      <div class="card-sub" id="drawerMatchCount"></div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn sm" id="drawerResetBtn" type="button">↺ 重置</button>
+        <button class="btn sm primary" id="drawerDoneBtn" type="button">完成</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast">已复制</div>
+
+  <script src="./topics_catalog.js"></script>
+  <script>
+    (() => {
+      const DATA = window.DAXI_TOPICS_DATA;
+      if (!DATA) {
+        document.getElementById("metaHeader").textContent = "未找到数据文件，请先运行同步命令。";
+        return;
+      }
+
+      // Pure Chinese Translation Dictionary (Zero internal code leaked into visible UI)
+      const TIER_KEYS = ["tier_a_cash_cow", "tier_b_prestige_halo", "tier_c_reach_trust"];
+      const TIER_CN = { tier_a_cash_cow: "高毛利主粮", tier_b_prestige_halo: "名校立人设", tier_c_reach_trust: "破圈信任弹" };
+      const TIER_PILL = { tier_a_cash_cow: "pill-tA", tier_b_prestige_halo: "pill-tB", tier_c_reach_trust: "pill-tC" };
+
+      const ARCH_KEYS = ["tool_list", "case_teardown", "buyer_truth"];
+      const ARCH_CN = { tool_list: "硬核算账", case_teardown: "案例复盘", buyer_truth: "买方实话" };
+      const ARCH_PILL = { tool_list: "pill-tool", case_teardown: "pill-case", buyer_truth: "pill-truth" };
+
+      const PHASE_CN = {
+        P1_feasibility: "P1 摸底预算",
+        P2_selection: "P2 选校定位",
+        P3_agency_vet: "P3 决策选中介",
+        P4_execution: "P4 文书与网申",
+        P5_post_decision: "P5 补申与工签",
+      };
+      const PHASE_KEYS = Object.keys(PHASE_CN);
+
+      const AUD_CN = {
+        m_pragmatic_gpa: "双非/普通本科 70-83 省心拿录取",
+        m_kaoyan_rescue: "考研党 / 早申被拒急迫转申",
+        m_prestige_roi: "中高均分冲名校 / 考公落户实用派",
+        u_gaokao_parent: "普高家长 · 高考直录/转轨预科/港澳",
+        u_intl_curriculum: "国际班家长 · 国际课程联申",
+      };
+      const AUD_KEYS = Object.keys(AUD_CN);
+
+      const EV_CN = {
+        winner_sequel: "爆款衍生",
+        audience_asked: "读者真实提问",
+        competitor_hit: "低粉爆文对标",
+        juguang_verified: "聚光词包验证",
+        radar_confirmed: "政策雷达实锤",
+        untested: "常青待验证",
+      };
+
+      const STATUS_CN = {
+        queued: "置顶优先",
+        backlog: "待选储备",
+        pending_confirm: "待确认插队",
+        consumed: "已出稿",
+        expired: "已过期",
+        archived: "已归档",
+      };
+
+      const COMP_CN = { low: "低竞争", mid: "中竞争", high: "高竞争" };
+      const INBOX_SRC_CN = { comment: "评论区提问", dm: "私信咨询", low_follower_viral: "低粉爆文" };
+      const INBOX_STATUS_CN = { new: "待整理", promoted: "已转选题" };
+      const QUARTER_CN = {
+        Sep_Oct_Nov: "9–11月秋申季",
+        Dec_Jan_Feb: "12–2月冲刺补申季",
+        Mar_Apr_May: "3–5月定校与签约季",
+        Jun_Jul_Aug: "6–8月出分与文书季",
+      };
+      const NICHE_CN = { art_portfolio: "艺术生/作品集", phd_research: "博士/申博", k12_junior: "低龄中小学" };
+
+      const DEFAULT_WEIGHTS = JSON.parse(JSON.stringify(DATA.config.scoring_weights));
+      const KW_MAP = {};
+      (DATA.keyword_packs || []).forEach(k => { KW_MAP[k.keyword] = k; });
+      const CLUSTER_MAP = {};
+      (DATA.clusters || []).forEach(c => { CLUSTER_MAP[c.id] = c; });
+
+      const state = {
+        simTrack: "01",
+        simDate: DATA.reference_date,
+        weights: JSON.parse(JSON.stringify(DEFAULT_WEIGHTS)),
+        insight: { timeframe: "all", status: "all", region: "", audTrack: "", phase: "" },
+        histStatus: "all",
+        drawerOpen: false,
+        selectedTopicId: DATA.topics[0]?.id || null,
+      };
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 1800);
+      }
+      function copyText(txt, label = "已复制到剪贴板") {
+        if (navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast(label)).catch(() => showToast(label));
+        } else { showToast(label); }
+      }
+
+      function parseDate(str) {
+        const [y, m, d] = str.split("-").map(Number);
+        return new Date(Date.UTC(y, m - 1, d));
+      }
+      function diffDays(a, b) { return Math.round((parseDate(a) - parseDate(b)) / 86400000); }
+      function addDaysStr(str, days) {
+        const dt = parseDate(str);
+        dt.setUTCDate(dt.getUTCDate() + days);
+        return dt.toISOString().slice(0, 10);
+      }
+      function formatYYMMDD(dateStr) { return dateStr.slice(2, 4) + dateStr.slice(5, 7) + dateStr.slice(8, 10); }
+      function quarterKeyForMonth(m) {
+        if ([9, 10, 11].includes(m)) return "Sep_Oct_Nov";
+        if ([12, 1, 2].includes(m)) return "Dec_Jan_Feb";
+        if ([3, 4, 5].includes(m)) return "Mar_Apr_May";
+        return "Jun_Jul_Aug";
+      }
+
+      function findExcludedNicheHits(text) {
+        const lower = (text || "").toLowerCase();
+        const hits = [];
+        for (const [k, kws] of Object.entries(DATA.config.excluded_niches || {})) {
+          for (const kw of kws) {
+            if (lower.includes(kw.toLowerCase())) hits.push([k, kw]);
+          }
+        }
+        return hits;
+      }
+
+      function keywordOpportunity15(kwEntry, oppMax = 15) {
+        if (!kwEntry) return Math.min(5, oppMax);
+        const vol = Number(kwEntry.monthly_search || 0);
+        const cpc = Number(kwEntry.est_cpc || 0);
+        const comp = kwEntry.competition || "mid";
+        const volPts = Math.min(6, Math.log10(Math.max(vol, 10)) * 1.5);
+        const cpcPts = Math.min(6, cpc * 0.9);
+        const compBonus = comp === "low" ? 3 : comp === "mid" ? 1.5 : 0;
+        const base = Math.round(Math.min(15, volPts + cpcPts + compBonus));
+        return Math.round((base / 15) * oppMax);
+      }
+
+      function trailingMix(trackHistory, targetDateStr, windowSize) {
+        const eligible = trackHistory.filter(p => p.publish_date <= targetDateStr);
+        const recent = windowSize > 0 ? eligible.slice(-windowSize) : eligible;
+        const n = recent.length;
+        const archTargets = DATA.config.archetype_targets;
+        const archCounts = { tool_list: 0, case_teardown: 0, buyer_truth: 0 };
+        const tierTargets = {};
+        const tierCounts = {};
+        for (const k of TIER_KEYS) {
+          tierTargets[k] = Number(DATA.config.commercial_tiers[k].target);
+          tierCounts[k] = 0;
+        }
+        let exploitCount = 0;
+        for (const p of recent) {
+          if (archCounts[p.archetype] !== undefined) archCounts[p.archetype]++;
+          if (tierCounts[p.commercial_tier] !== undefined) tierCounts[p.commercial_tier]++;
+          if (["evergreen", "metrics_followup"].includes(p.source_track)) exploitCount++;
+        }
+        const archShares = {}, archDef = {}, tierShares = {}, tierDef = {};
+        for (const k of ARCH_KEYS) {
+          archShares[k] = n ? Number((archCounts[k] / n).toFixed(4)) : archTargets[k];
+          archDef[k] = Number((archTargets[k] - archShares[k]).toFixed(4));
+        }
+        for (const k of TIER_KEYS) {
+          tierShares[k] = n ? Number((tierCounts[k] / n).toFixed(4)) : tierTargets[k];
+          tierDef[k] = Number((tierTargets[k] - tierShares[k]).toFixed(4));
+        }
+        return {
+          window_size: n,
+          archetype: { counts: archCounts, shares: archShares, targets: archTargets, deficits: archDef },
+          commercial_tier: { counts: tierCounts, shares: tierShares, targets: tierTargets, deficits: tierDef },
+          exploit_share: n ? Number((exploitCount / n).toFixed(4)) : DATA.config.exploit_target,
+          exploit_target: DATA.config.exploit_target,
+        };
+      }
+
+      function translateFilterReason(reason) {
+        if (!reason) return "";
+        if (reason === "consumed") return "已出稿使用";
+        if (reason === "archived") return "已归档";
+        if (reason === "expired_ttl") return "已过截止有效期";
+        if (reason.startsWith("segment_collision:")) return `14天内与 ${reason.split(":")[1]} 切口撞题`;
+        if (reason.startsWith("excluded_niche:")) {
+          const k = reason.split(":")[1];
+          return `命中排除赛道（${NICHE_CN[k] || k}）`;
+        }
+        return reason;
+      }
+
+      // Exact mathematical mirror of scripts/topic_pool.py::score_topic (100% Chinese explanations)
+      function scoreTopic(topic, targetDateStr, trackHistory, weights, mixSnapshot, clusterCounts) {
+        const status = topic.status || "backlog";
+        const source = topic.source || "evergreen";
+        const collisionDays = Number(weights.collision_window_days ?? 14);
+        const mix = mixSnapshot || trailingMix(trackHistory, targetDateStr, Number(weights.trailing_window_posts ?? 10));
+
+        let filterReason = null;
+        const hits = findExcludedNicheHits(`${topic.title_draft || ""} ${topic.angle_hook || ""} ${topic.primary_keyword || ""}`);
+        if (hits.length) filterReason = `excluded_niche:${hits[0][0]}`;
+        else if (status === "archived") filterReason = "archived";
+        else if (status === "expired") filterReason = "expired_ttl";
+        else if (topic.ttl_date && targetDateStr > topic.ttl_date) filterReason = "expired_ttl";
+
+        if (!filterReason && (status === "consumed" || topic.consumed_by)) {
+          if (topic.recyclable && topic.consumed_date) {
+            const ds = diffDays(targetDateStr, topic.consumed_date);
+            if (ds < Number(topic.cooldown_days ?? 120)) filterReason = "consumed";
+          } else {
+            filterReason = "consumed";
+          }
+        }
+
+        const seg = (topic.segment || "").trim().toLowerCase();
+        let collidingPost = null;
+        for (const p of trackHistory) {
+          const d = diffDays(targetDateStr, p.publish_date);
+          if (d >= 0 && d < collisionDays && seg && p.segment === seg) {
+            collidingPost = [p.post_id, d];
+            break;
+          }
+        }
+        if (!filterReason && collidingPost) filterReason = `segment_collision:${collidingPost[0]}`;
+
+        // 1. 需求与证据 (0..35)
+        const evTier = topic.evidence_tier || "untested";
+        const evPts = Number((weights.evidence_scores || {})[evTier] ?? 5);
+        const pk = topic.primary_keyword || "";
+        const kwEntry = KW_MAP[pk];
+        const kwPts = keywordOpportunity15(kwEntry, Number(weights.keyword_opp_max ?? 15));
+        const p1Pts = Math.min(35, evPts + kwPts);
+        const kwNote = kwEntry
+          ? `搜索词「${pk}」(月搜${kwEntry.monthly_search} · 点击价¥${kwEntry.est_cpc} · ${COMP_CN[kwEntry.competition] || "中竞争"}) +${kwPts}`
+          : `未关联词包基准 +${kwPts}`;
+        const p1Detail = `${EV_CN[evTier] || "待验证"} +${evPts}；${kwNote}`;
+
+        // 2. 阶段与旺季 (0..30)
+        const m = Number(targetDateStr.slice(5, 7));
+        const nextM = m === 12 ? 1 : m + 1;
+        const qkey = quarterKeyForMonth(m);
+        const phase = topic.search_phase || "P2_selection";
+        const phasePts = Math.min(Number(weights.phase_max ?? 12), Number((DATA.config.phase_weights_by_quarter[qkey] || {})[phase] ?? 8));
+        const sMonths = topic.season_months || [];
+        let seasonPts = Number(weights.off_season_pts ?? 1);
+        let sNote = `非主季 +${seasonPts}`;
+        if (sMonths.includes(m)) {
+          seasonPts = Number(weights.in_season_pts ?? 8);
+          sNote = `命中${m}月招生旺季 +${seasonPts}`;
+        } else if (sMonths.includes(nextM)) {
+          seasonPts = Number(weights.adjacent_season_pts ?? 4);
+          sNote = `临近${nextM}月旺季 +${seasonPts}`;
+        }
+        let urgPts = 0;
+        const uParts = [];
+        if (source === "radar_S" && ["pending_confirm", "queued", "backlog"].includes(status)) {
+          const pts = Number(weights.radar_S_pts ?? 10);
+          urgPts += pts;
+          uParts.push(`S级插队 +${pts}`);
+        } else if (source === "radar_A_bundle") {
+          const pts = Number(weights.radar_A_bundle_pts ?? 6);
+          urgPts += pts;
+          uParts.push(`雷达A级聚簇 +${pts}`);
+        }
+        if (status === "queued") {
+          const pts = Number(weights.queued_pin_pts ?? 4);
+          urgPts += pts;
+          uParts.push(`置顶优先 +${pts}`);
+        }
+        urgPts = Math.min(Number(weights.urgency_max ?? 10), urgPts);
+        const p2Pts = Math.min(30, phasePts + seasonPts + urgPts);
+        const p2Detail = `${QUARTER_CN[qkey]}处于「${PHASE_CN[phase]}」+${phasePts}；${sNote}${uParts.length ? "；" + uParts.join("+") : ""}`;
+
+        // 3. 利润与合集 (0..20)
+        const tier = topic.commercial_tier || "tier_a_cash_cow";
+        const tierBase = Number((weights.tier_base || {})[tier] ?? 5);
+        const tierDef = mix.commercial_tier.deficits[tier] ?? 0;
+        const tierPts = Math.min(Number(weights.tier_max ?? 10), tierBase + Math.round(Math.max(0, tierDef) * Number(weights.tier_deficit_scale ?? 12)));
+        const t1Set = new Set(DATA.config.region_tiers.tier_1 || []);
+        const isT1 = (topic.regions || []).some(r => t1Set.has(r));
+        const regTierPts = isT1 ? Number(weights.region_t1_pts ?? 5) : Number(weights.region_t2_pts ?? 3);
+        const cid = topic.cluster_id || "";
+        const cl = CLUSTER_MAP[cid];
+        const clUsed = (clusterCounts || {})[cid] || 0;
+        const clName = cl ? cl.name : "通用合集";
+        let clPts = 1, clNote = `合集「${clName}」已饱和 +1`;
+        if (cl && clUsed < Number(cl.target_spokes || 5)) {
+          clPts = Number(weights.cluster_gap_pts ?? 3);
+          clNote = `补齐合集「${clName}」缺口(${clUsed}/${cl.target_spokes}) +${clPts}`;
+        }
+        const expMode = topic.explore_or_exploit || "exploit";
+        const expDef = mix.exploit_target - mix.exploit_share;
+        const expPts = ((expDef > 0 && expMode === "exploit") || (expDef <= 0 && expMode === "explore")) ? Number(weights.exploit_fit_pts ?? 2) : 0;
+        const p3Pts = Math.min(20, tierPts + regTierPts + clPts + expPts);
+        const p3Detail = `${TIER_CN[tier]}(距目标差${tierDef >= 0 ? "+" : ""}${Math.round(tierDef * 100)}%) +${tierPts}；${isT1 ? "主流需求地区" : "长尾地区"} +${regTierPts}；${clNote}`;
+
+        // 4. 风格与防连发 (0..15)
+        const arch = topic.archetype;
+        const archDef = mix.archetype.deficits[arch] ?? 0;
+        const archPts = Math.min(Number(weights.archetype_max ?? 9), Number(weights.archetype_base ?? 5) + Math.round(Math.max(0, archDef) * Number(weights.archetype_deficit_scale ?? 12)));
+        let lastReg = null;
+        for (const reg of (topic.regions || [])) {
+          for (const p of trackHistory) {
+            if ((p.regions || []).includes(reg)) {
+              const d = diffDays(targetDateStr, p.publish_date);
+              if (d >= 0 && (!lastReg || d < lastReg[1])) lastReg = [reg, d, p.post_id];
+            }
+          }
+        }
+        let antiPts = Number(weights.region_fresh_5d_pts ?? 6);
+        let antiNote = lastReg ? `${lastReg[0]}距上次已过${lastReg[1]}天 +${antiPts}` : `同赛道近5天未发该地区 +${antiPts}`;
+        if (lastReg && lastReg[1] <= 2) {
+          antiPts = Number(weights.region_fresh_2d_pts ?? 0);
+          antiNote = `${lastReg[0]} ${lastReg[1]}天前刚发过(防连发) +${antiPts}`;
+        } else if (lastReg && lastReg[1] <= 4) {
+          antiPts = Number(weights.region_fresh_3d_pts ?? 3);
+          antiNote = `${lastReg[0]} ${lastReg[1]}天前发过(轻度间隔) +${antiPts}`;
+        }
+        const p4Pts = Math.min(15, archPts + antiPts);
+        const p4Detail = `${ARCH_CN[arch]}(距目标差${archDef >= 0 ? "+" : ""}${Math.round(archDef * 100)}%) +${archPts}；${antiNote}`;
+
+        const components = [
+          { key: "demand_evidence", label: "需求与证据", max: 35, points: p1Pts, detail: p1Detail, color: "#10b981" },
+          { key: "phase_season_urgency", label: "阶段与旺季", max: 30, points: p2Pts, detail: p2Detail, color: "#f59e0b" },
+          { key: "commercial_cluster", label: "利润与合集", max: 20, points: p3Pts, detail: p3Detail, color: "#38bdf8" },
+          { key: "style_antifatigue", label: "风格与防连发", max: 15, points: p4Pts, detail: p4Detail, color: "#a78bfa" },
+        ];
+        const totalScore = Math.max(0, Math.min(100, p1Pts + p2Pts + p3Pts + p4Pts));
+        return {
+          topic,
+          id: topic.id,
+          track: topic.track,
+          eligible: filterReason === null,
+          filter_reason: filterReason,
+          filter_reason_cn: translateFilterReason(filterReason),
+          total_score: totalScore,
+          is_s_preempt: source === "radar_S" && ["pending_confirm", "queued"].includes(status),
+          components,
+        };
+      }
+
+      function clusterCountsFromHist(hist) {
+        const m = {};
+        for (const p of hist) { if (p.cluster_id) m[p.cluster_id] = (m[p.cluster_id] || 0) + 1; }
+        return m;
+      }
+
+      function rankTrackJS(track, targetDateStr, weights) {
+        const trHist = DATA.history.filter(p => p.track === track);
+        const mix = trailingMix(trHist, targetDateStr, Number(weights.trailing_window_posts ?? 10));
+        const clCounts = clusterCountsFromHist(DATA.history);
+        const scored = DATA.topics.filter(t => t.track === track).map(t => scoreTopic(t, targetDateStr, trHist, weights, mix, clCounts));
+        const ranked = scored.filter(s => s.eligible).sort((a, b) => (Number(b.is_s_preempt) - Number(a.is_s_preempt)) || (b.total_score - a.total_score) || a.id.localeCompare(b.id));
+        const filtered = scored.filter(s => !s.eligible);
+        return { track, target_date: targetDateStr, trailing_mix: mix, ready_count: ranked.length, ranked, filtered };
+      }
+
+      function simulateForwardPlanJS(startDateStr, days, weights) {
+        const win = Number(weights.trailing_window_posts ?? 10);
+        const simHist = DATA.history.slice();
+        const usedIds = new Set();
+        const schedule = [];
+        const prevDay = addDaysStr(startDateStr, -1);
+        const beforeMix = {
+          "01": trailingMix(DATA.history.filter(p => p.track === "01"), prevDay, win),
+          "02": trailingMix(DATA.history.filter(p => p.track === "02"), prevDay, win),
+        };
+        const wkNames = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+
+        for (let i = 0; i < days; i++) {
+          const dayStr = addDaysStr(startDateStr, i);
+          const dt = parseDate(dayStr);
+          const clCounts = clusterCountsFromHist(simHist);
+          const slots = {};
+          for (const tr of ["01", "02"]) {
+            const trHist = simHist.filter(p => p.track === tr);
+            const mix = trailingMix(trHist, dayStr, win);
+            const cands = DATA.topics
+              .filter(t => t.track === tr && !usedIds.has(t.id))
+              .map(t => scoreTopic(t, dayStr, trHist, weights, mix, clCounts))
+              .filter(s => s.eligible)
+              .sort((a, b) => (Number(b.is_s_preempt) - Number(a.is_s_preempt)) || (b.total_score - a.total_score) || a.id.localeCompare(b.id));
+            if (!cands.length) { slots[tr] = null; continue; }
+            const pick = cands[0];
+            const t = pick.topic;
+            usedIds.add(t.id);
+            const topReasons = pick.components.slice().sort((a, b) => b.points - a.points).slice(0, 2).map(c => c.detail);
+            slots[tr] = {
+              topic_id: t.id, title_draft: t.title_draft, archetype: t.archetype,
+              commercial_tier: t.commercial_tier, search_phase: t.search_phase,
+              primary_keyword: t.primary_keyword || "", cluster_id: t.cluster_id || "",
+              regions: t.regions, total_score: pick.total_score, rationale: topReasons.join(" ｜ "),
+            };
+            simHist.push({
+              post_id: `${formatYYMMDD(dayStr)}-${tr}`, publish_date: dayStr, track: tr,
+              archetype: t.archetype, source_track: t.source, commercial_tier: t.commercial_tier,
+              search_phase: t.search_phase, audience_group: t.audience_group, cluster_id: t.cluster_id,
+              regions: t.regions, segment: t.segment,
+            });
+          }
+          schedule.push({ date: dayStr, weekday: wkNames[dt.getUTCDay()], slots });
+        }
+        const endStr = addDaysStr(startDateStr, Math.max(days - 1, 0));
+        const afterMix = {
+          "01": trailingMix(simHist.filter(p => p.track === "01"), endStr, win),
+          "02": trailingMix(simHist.filter(p => p.track === "02"), endStr, win),
+        };
+        return { start_date: startDateStr, days, schedule, before_mix: beforeMix, after_mix: afterMix };
+      }
+
+      const SLIDER_SPECS = [
+        { key: "keyword_opp_max", label: "聚光搜索词需求权重上限", min: 5, max: 25, step: 1 },
+        { key: "tier_deficit_scale", label: "利润梯队纠偏倍率 (58/27/15)", min: 0, max: 30, step: 2 },
+        { key: "archetype_deficit_scale", label: "内容体裁纠偏倍率 (40/35/25)", min: 0, max: 30, step: 2 },
+        { key: "in_season_pts", label: "命中当月旺季加分", min: 0, max: 14, step: 1 },
+        { key: "radar_A_bundle_pts", label: "雷达政策聚簇加分", min: 0, max: 10, step: 1 },
+        { key: "radar_S_pts", label: "重大新政插队加分", min: 4, max: 15, step: 1 },
+      ];
+
+      function initSliders() {
+        document.getElementById("slidersContainer").innerHTML = SLIDER_SPECS.map(s => `
+          <div class="slider-row">
+            <div class="slider-hdr"><span>${s.label}</span><span class="slider-val" id="val_${s.key}">${state.weights[s.key]}</span></div>
+            <input type="range" id="sl_${s.key}" min="${s.min}" max="${s.max}" step="${s.step}" value="${state.weights[s.key]}">
+          </div>
+        `).join("");
+        for (const s of SLIDER_SPECS) {
+          const inp = document.getElementById(`sl_${s.key}`);
+          inp.oninput = () => {
+            state.weights[s.key] = Number(inp.value);
+            document.getElementById(`val_${s.key}`).textContent = inp.value;
+            renderDynamicViews();
+          };
+        }
+      }
+
+      function renderDailyTab(res01, res02) {
+        const heroes = [
+          { label: "午间 12:30 · 本申硕专栏", tr: "01", item: res01.ranked[0] },
+          { label: "晚间 20:00 · 高申本与家长专栏", tr: "02", item: res02.ranked[0] },
+        ];
+        document.getElementById("heroGrid").innerHTML = heroes.map(h => {
+          if (!h.item) return `<div class="hero-card"><div class="card-title">${h.label}</div><div class="card-sub">当前暂无可用选题，请前往「找题与线索」补充。</div></div>`;
+          const t = h.item.topic;
+          const clName = CLUSTER_MAP[t.cluster_id]?.name || "默认合集";
+          const barsHtml = h.item.components.map(c => {
+            const pct = Math.round((c.points / c.max) * 100);
+            return `
+              <div class="mini-bar-item" title="${c.detail}">
+                <div class="mini-bar-hdr"><span>${c.label}</span><b class="mono">${c.points}/${c.max}</b></div>
+                <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${c.color}"></div></div>
+              </div>
+            `;
+          }).join("");
+          const reasons = h.item.components.slice().sort((a, b) => b.points - a.points).slice(0, 2).map(c => c.detail).join("；");
+          const cmd = `使用 daxi-daily-post 生成 posts/${formatYYMMDD(state.simDate)}-${h.tr}(${t.id})`;
+          return `
+            <div class="hero-card">
+              <div class="hero-top">
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <span class="mono" style="font-size:11.5px;color:var(--heading-highlight);font-weight:800;">${h.label}</span>
+                    <span class="pill ${TIER_PILL[t.commercial_tier]}">${TIER_CN[t.commercial_tier]}</span>
+                    <span class="pill pill-phase">${PHASE_CN[t.search_phase]}</span>
+                    <span class="pill ${ARCH_PILL[t.archetype]}">${ARCH_CN[t.archetype]}</span>
+                  </div>
+                  <div style="font-size:16px;font-weight:900;">${t.title_draft}</div>
+                  <div class="card-sub">
+                    地区：${t.regions.join(" / ")} · 合集：${clName}
+                    ${t.primary_keyword ? ` · 搜索词：<b style="color:var(--kw-text);">${t.primary_keyword}</b>` : ""}
+                  </div>
+                </div>
+                <div class="score-big">${h.item.total_score}<span>/ 100分</span></div>
+              </div>
+              <div class="mini-bars">${barsHtml}</div>
+              <div class="card-sub"><b>为什么今天排第一：</b>${reasons}</div>
+              <div style="font-size:12px;color:var(--text-secondary);"><b>切入角度：</b>${t.angle_hook}</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <span class="mono" style="font-size:11px;color:var(--muted);">编号 ${t.id} · 证据：${EV_CN[t.evidence_tier]}</span>
+                <button class="btn sm primary copy-hero-cmd" data-cmd="${cmd.replace(/"/g, "&quot;")}">复制此帖出稿指令</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        document.querySelectorAll(".copy-hero-cmd").forEach(btn => { btn.onclick = () => copyText(btn.dataset.cmd, "已复制出稿指令"); });
+        const h01 = res01.ranked[0]?.id || "", h02 = res02.ranked[0]?.id || "";
+        document.getElementById("copyTodayPairBtn").onclick = () => copyText(
+          `使用 daxi-daily-post 生成 posts/${formatYYMMDD(state.simDate)}-01(${h01}) 和 posts/${formatYYMMDD(state.simDate)}-02(${h02})`,
+          "已复制今日双帖出稿指令"
+        );
+
+        // 10-Day Plan + Portfolio Trajectories
+        const plan = simulateForwardPlanJS(addDaysStr(state.simDate, 1), 10, state.weights);
+        document.getElementById("planMeta").textContent = `推演周期：${plan.start_date} 起共 10 天（20 篇）`;
+        document.getElementById("trajectoryGrid").innerHTML = ["01", "02"].map(tr => {
+          const bt = plan.before_mix[tr].commercial_tier.shares, at = plan.after_mix[tr].commercial_tier.shares;
+          const ba = plan.before_mix[tr].archetype.shares, aa = plan.after_mix[tr].archetype.shares;
+          return `
+            <div class="traj-card">
+              <div class="card-title">${tr === "01" ? "午间 · 本申硕专栏" : "晚间 · 高申本与家长专栏"}</div>
+              <div class="card-sub"><b>利润梯队（目标 主粮58% / 人设27% / 破圈15%）</b>：
+                高毛利主粮 <span class="mono">${Math.round(bt.tier_a_cash_cow*100)}%→<b style="color:var(--green)">${Math.round(at.tier_a_cash_cow*100)}%</b></span> ·
+                名校立人设 <span class="mono">${Math.round(bt.tier_b_prestige_halo*100)}%→<b style="color:var(--sky)">${Math.round(at.tier_b_prestige_halo*100)}%</b></span> ·
+                破圈信任 <span class="mono">${Math.round(bt.tier_c_reach_trust*100)}%→<b style="color:var(--accent)">${Math.round(at.tier_c_reach_trust*100)}%</b></span>
+              </div>
+              <div class="card-sub"><b>内容风格（目标 算账40% / 复盘35% / 实话25%）</b>：
+                硬核算账 <span class="mono">${Math.round(ba.tool_list*100)}%→<b>${Math.round(aa.tool_list*100)}%</b></span> ·
+                案例复盘 <span class="mono">${Math.round(ba.case_teardown*100)}%→<b>${Math.round(aa.case_teardown*100)}%</b></span> ·
+                买方实话 <span class="mono">${Math.round(ba.buyer_truth*100)}%→<b>${Math.round(aa.buyer_truth*100)}%</b></span>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        document.getElementById("planGrid").innerHTML = plan.schedule.map(day => {
+          const slotHtml = ["01", "02"].map(tr => {
+            const s = day.slots[tr];
+            const slotLabel = tr === "01" ? "12:30 本申硕" : "20:00 高申本";
+            if (!s) return `<div class="day-slot"><div class="card-sub">${slotLabel}：暂无可用选题</div></div>`;
+            return `
+              <div class="day-slot">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+                    <span class="mono" style="font-size:11px;color:var(--muted);">${slotLabel}</span>
+                    <span class="pill ${TIER_PILL[s.commercial_tier]}">${TIER_CN[s.commercial_tier]}</span>
+                    <span class="pill pill-phase">${PHASE_CN[s.search_phase]}</span>
+                    ${s.regions.map(r => `<span class="pill pill-reg">${r}</span>`).join("")}
+                  </div>
+                  <span class="mono" style="color:var(--accent);font-weight:900;">${s.total_score}分</span>
+                </div>
+                <div style="font-size:13.5px;font-weight:800;">[${s.topic_id}] ${s.title_draft}</div>
+                <div class="card-sub">搜索词：<span style="color:var(--kw-text);font-weight:700;">${s.primary_keyword || "待定"}</span> ｜ ${s.rationale}</div>
+              </div>
+            `;
+          }).join("");
+          const p01 = day.slots["01"], p02 = day.slots["02"];
+          const cmd = `使用 daxi-daily-post 生成 posts/${formatYYMMDD(day.date)}-01${p01 ? `(${p01.topic_id})` : ""} 和 posts/${formatYYMMDD(day.date)}-02${p02 ? `(${p02.topic_id})` : ""}`;
+          return `<div class="day-card"><div class="day-hdr"><div class="card-title"><span class="mono">${day.date}</span> · ${day.weekday}</div><button class="btn sm copy-day-cmd" data-cmd="${cmd.replace(/"/g, "&quot;")}">复制当日指令</button></div>${slotHtml}</div>`;
+        }).join("");
+        document.querySelectorAll(".copy-day-cmd").forEach(btn => { btn.onclick = () => copyText(btn.dataset.cmd, "已复制当日出稿指令"); });
+
+        // Collapsible X-Ray details
+        const readyTotal = res01.ready_count + res02.ready_count;
+        const filtTotal = res01.filtered.length + res02.filtered.length;
+        const nodes = [
+          { x: 16, title: "① 多源需求输入", sub: `词包 ${(DATA.keyword_packs||[]).length} · 选题 ${DATA.topics.length}`, foot: `灵感箱 ${(DATA.inbox||[]).length} · 雷达 ${(DATA.radar_entries||[]).length}天`, color: "#38bdf8" },
+          { x: 234, title: "② 第一层：硬过滤", sub: "艺术/博士/低龄 + 14天撞题", foot: `拦截 ${filtTotal} 条 → 放行 ${readyTotal}`, color: "#f43f5e" },
+          { x: 452, title: "③ 二三层：0–100评分", sub: "词包35+阶段30+利润20+风格15", foot: "9国加权 · 防连发不锁死", color: "#f59e0b" },
+          { x: 670, title: "④ 人工确认立项", sub: "70%爆款延展 / 30%新探", foot: "双帖首选 + 新政人工确认", color: "#a78bfa" },
+          { x: 888, title: "⑤ 线索归因与裂变", sub: "私信/加微/成单 → 合集", foot: "高点击率提示 1拆5", color: "#10b981" },
+        ];
+        const arrows = [0, 1, 2, 3].map(i => `<line x1="${nodes[i].x + 198}" y1="77" x2="${nodes[i + 1].x - 4}" y2="77" stroke="var(--svg-arrow)" stroke-width="2.5" marker-end="url(#arr)"/>`).join("");
+        const boxes = nodes.map(n => `
+          <g transform="translate(${n.x}, 16)">
+            <rect width="196" height="122" rx="12" fill="var(--svg-box)" stroke="${n.color}" stroke-opacity="0.7" stroke-width="1.6"/>
+            <rect width="196" height="6" rx="3" fill="${n.color}"/>
+            <text x="14" y="34" fill="var(--svg-title)" font-size="13.5" font-weight="800" font-family="Noto Sans SC, sans-serif">${n.title}</text>
+            <text x="14" y="64" fill="var(--svg-sub)" font-size="11.5" font-family="Noto Sans SC, sans-serif">${n.sub}</text>
+            <rect x="12" y="80" width="172" height="28" rx="6" fill="var(--svg-pill)"/>
+            <text x="20" y="98" fill="${n.color}" font-size="11" font-weight="700" font-family="Noto Sans SC, sans-serif">${n.foot}</text>
+          </g>
+        `).join("");
+        document.getElementById("pipelineSvg").innerHTML = `<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-arrow)"/></marker></defs>${arrows}${boxes}`;
+
+        const active = state.simTrack === "01" ? res01 : res02;
+        document.getElementById("rankListTitle").textContent = `${state.simTrack === "01" ? "午间·本申硕" : "晚间·高申本与家长"} · 全部可用候选排序（${active.ready_count} 条）`;
+        document.getElementById("rankList").innerHTML = active.ranked.map((item, idx) => {
+          const t = item.topic;
+          return `
+            <div class="topic-card">
+              <div class="topic-top">
+                <div style="display:flex;flex-direction:column;gap:5px;">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <span class="rank-num">#${idx + 1}</span>
+                    <span class="mono" style="font-size:11.5px;color:var(--muted);">${t.id}</span>
+                    <span class="pill ${TIER_PILL[t.commercial_tier]}">${TIER_CN[t.commercial_tier]}</span>
+                    <span class="pill pill-phase">${PHASE_CN[t.search_phase]}</span>
+                    <span class="pill ${ARCH_PILL[t.archetype]}">${ARCH_CN[t.archetype]}</span>
+                    ${t.regions.map(r => `<span class="pill pill-reg">${r}</span>`).join("")}
+                  </div>
+                  <div style="font-size:14.5px;font-weight:800;">${t.title_draft}</div>
+                </div>
+                <div class="score-big" style="font-size:19px;">${item.total_score}<span>/ 100分</span></div>
+              </div>
+              <div class="comp-details">${item.components.map(c => `<div><b>${c.label} (${c.points}/${c.max})</b>：${c.detail}</div>`).join("")}</div>
+            </div>
+          `;
+        }).join("");
+
+        document.getElementById("filteredSummary").textContent = `已过滤 / 已出稿 / 被拦截选题（${active.filtered.length} 条）`;
+        document.getElementById("filteredList").innerHTML = active.filtered.length
+          ? active.filtered.map(item => `<div class="topic-card"><div class="topic-top"><div><span class="mono">${item.id}</span> <span class="pill pill-expired">拦截原因：${item.filter_reason_cn}</span><div style="font-size:14px;font-weight:800;margin-top:4px;">${item.topic.title_draft}</div></div></div></div>`).join("")
+          : `<div class="card-sub">当前赛道暂无被过滤的选题。</div>`;
+      }
+
+      function renderBankTab(res01, res02) {
+        const lowThresh = Number(DATA.config.scoring_weights.low_pool_threshold_per_track ?? 5);
+        const totalLeads = DATA.history.reduce((s, p) => s + Number(p.dm_leads || 0), 0);
+        const totalDeals = DATA.history.reduce((s, p) => s + Number(p.signed_deals || 0), 0);
+        document.getElementById("poolKpis").innerHTML = `
+          <div class="kpi-box ${res01.ready_count < lowThresh ? "warn" : ""}"><div class="kpi-label">本申硕可用库存</div><div class="kpi-val" style="color:var(--sky)">${res01.ready_count} 条</div></div>
+          <div class="kpi-box ${res02.ready_count < lowThresh ? "warn" : ""}"><div class="kpi-label">高申本可用库存</div><div class="kpi-val" style="color:var(--accent)">${res02.ready_count} 条</div></div>
+          <div class="kpi-box"><div class="kpi-label">聚光词包规模</div><div class="kpi-val" style="color:var(--green)">${(DATA.keyword_packs || []).length} 个</div></div>
+          <div class="kpi-box"><div class="kpi-label">灵感箱待整理</div><div class="kpi-val">${(DATA.inbox || []).filter(i => i.status === "new").length} 条</div></div>
+          <div class="kpi-box"><div class="kpi-label">累计归因线索 / 签约</div><div class="kpi-val">${totalLeads} / ${totalDeals}</div></div>
+        `;
+
+        document.getElementById("clusterGrid").innerHTML = (DATA.coverage_matrix.cluster_rollup || []).map(cl => {
+          const pct = Math.min(100, Math.round((cl.published_spokes / Math.max(1, cl.target_spokes)) * 100));
+          return `
+            <div class="cluster-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:11px;color:var(--muted);font-weight:700;">${cl.track === "01" ? "本申硕" : "高申本"}</span>
+                <span class="pill ${TIER_PILL[cl.commercial_tier]}">${TIER_CN[cl.commercial_tier]}</span>
+              </div>
+              <div style="font-size:13.5px;font-weight:800;">${cl.name}</div>
+              <div class="mix-bar" style="height:7px;"><div style="background:var(--green);width:${pct}%"></div></div>
+              <div class="card-sub">已发 <b>${cl.published_spokes}/${cl.target_spokes} 篇</b> · 库存 <b>${cl.ready_spokes} 篇</b> · 线索 ${cl.total_dm_leads} / 签约 ${cl.total_signed_deals}</div>
+            </div>
+          `;
+        }).join("");
+
+        const scoreById = {};
+        for (const item of [...res01.ranked, ...res01.filtered, ...res02.ranked, ...res02.filtered]) scoreById[item.id] = item;
+        const q = document.getElementById("fSearch").value.trim().toLowerCase();
+        const fAudTrack = document.getElementById("fAudTrack").value;
+        const fPhase = document.getElementById("fPhase").value;
+        const fRegion = document.getElementById("fRegion").value;
+        const fStatus = document.getElementById("fStatus").value;
+
+        const filtered = DATA.topics.filter(t => {
+          if (!matchesAudTrack(t, fAudTrack)) return false;
+          if (fPhase && t.search_phase !== fPhase) return false;
+          if (fRegion && !(t.regions || []).includes(fRegion)) return false;
+          if (fStatus && t.status !== fStatus) return false;
+          if (q && !`${t.id} ${t.title_draft} ${t.primary_keyword} ${t.angle_hook}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        document.getElementById("poolCountLabel").textContent = `选题总表（显示 ${filtered.length} / ${DATA.topics.length} 条）`;
+        document.getElementById("poolTableBody").innerHTML = filtered.map(t => {
+          const sc = scoreById[t.id];
+          return `
+            <tr data-tid="${t.id}" class="${t.id === state.selectedTopicId ? "selected" : ""}">
+              <td class="mono">${t.id}</td>
+              <td><span class="pill ${TIER_PILL[t.commercial_tier]}">${TIER_CN[t.commercial_tier]}</span></td>
+              <td><span class="pill pill-phase">${PHASE_CN[t.search_phase]}</span></td>
+              <td style="font-weight:700;">${t.title_draft}</td>
+              <td style="font-size:11.5px;color:var(--kw-text);font-weight:600;">${t.primary_keyword || "待定"}</td>
+              <td>${t.regions.map(r => `<span class="pill pill-reg">${r}</span>`).join(" ")}</td>
+              <td>${t.status === "queued" ? `<span class="pill pill-queued">${STATUS_CN[t.status]}</span>` : `<span class="pill pill-evergreen">${STATUS_CN[t.status] || t.status}</span>`}</td>
+              <td class="mono" style="font-weight:800;color:${sc?.eligible ? "var(--accent)" : "var(--muted)"}">${sc ? sc.total_score : "-"}</td>
+            </tr>
+          `;
+        }).join("");
+
+        document.querySelectorAll("#poolTableBody tr").forEach(tr => {
+          tr.onclick = () => { state.selectedTopicId = tr.dataset.tid; renderBankTab(res01, res02); };
+        });
+
+        const sel = DATA.topics.find(t => t.id === state.selectedTopicId) || filtered[0];
+        const insp = document.getElementById("inspectorCard");
+        if (!sel) { insp.innerHTML = `<div class="card-title">选题详情检查器</div><div class="card-sub">无匹配条目</div>`; return; }
+        const sc = scoreById[sel.id];
+        const clName = CLUSTER_MAP[sel.cluster_id]?.name || "默认合集";
+        const consumeCmd = `python3 scripts/topic_pool.py consume ${sel.id} ${formatYYMMDD(state.simDate)}-${sel.track}`;
+        insp.innerHTML = `
+          <div class="card-hdr"><div class="card-title">${sel.id} · ${sel.track === "01" ? "本申硕" : "高申本"}</div><span class="pill ${TIER_PILL[sel.commercial_tier]}">${TIER_CN[sel.commercial_tier]}</span></div>
+          <div style="font-size:15px;font-weight:800;">${sel.title_draft}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="pill pill-phase">${PHASE_CN[sel.search_phase]}</span>
+            <span class="pill ${ARCH_PILL[sel.archetype]}">${ARCH_CN[sel.archetype]}</span>
+            ${sel.primary_keyword ? `<span class="pill pill-kw">搜索词：${sel.primary_keyword}</span>` : ""}
+          </div>
+          <div style="font-size:12px;color:var(--text-secondary);"><b>切入角度：</b>${sel.angle_hook}</div>
+          <div class="card-sub">合集：${clName} · 可跨季复用：${sel.recyclable ? "是" : "否"} · 衍生来源：${sel.parent_post_id || "原创选题"}</div>
+          ${sc ? `<div class="comp-details">${sc.components.map(c => `<div><b>${c.label} (${c.points}/${c.max})</b>：${c.detail}</div>`).join("")}</div>` : ""}
+          <div class="code-box">${consumeCmd}</div>
+          <button class="btn sm primary" id="copyConsumeCmdBtn">复制标记已出稿命令</button>
+        `;
+        document.getElementById("copyConsumeCmdBtn").onclick = () => copyText(consumeCmd, "已复制标记命令");
+      }
+
+      const REGION_CAL_KEYS = {
+        "英国": ["UK_HK_SG_master", "UK_undergrad", "current_applicants", "next_cycle"],
+        "澳大利亚": ["AUS_NZ", "AUS_NZ_MY", "current_applicants", "next_cycle"],
+        "新西兰": ["AUS_NZ", "AUS_NZ_MY", "current_applicants", "next_cycle"],
+        "美国": ["US", "current_applicants", "next_cycle"],
+        "加拿大": ["CA"],
+        "香港": ["UK_HK_SG_master", "HK_MO_gaokao", "current_applicants"],
+        "新加坡": ["UK_HK_SG_master", "current_applicants", "next_cycle"],
+        "马来西亚": ["MY", "AUS_NZ_MY"],
+        "澳门": ["HK_MO_gaokao"],
+      };
+      const CAL_KEY_CN = {
+        UK_HK_SG_master: "硕士",
+        UK_undergrad: "本科",
+        HK_MO_gaokao: "高考/独招",
+        current_applicants: "当季入学",
+        next_cycle: "下季规划",
+      };
+      const CAL_QUARTERS = ["Sep_Oct_Nov", "Dec_Jan_Feb", "Mar_Apr_May", "Jun_Jul_Aug"];
+
+      function getReadyTopics() {
+        return DATA.topics.filter(t => !["consumed", "expired", "archived"].includes(t.status) && !t.consumed_by);
+      }
+
+      function getAvailableYears() {
+        const yrs = new Set();
+        const refYear = (DATA.reference_date || "").slice(0, 4);
+        if (/^\d{4}$/.test(refYear)) yrs.add(refYear);
+        for (const p of (DATA.history || [])) {
+          const y = (p.publish_date || "").slice(0, 4);
+          if (/^\d{4}$/.test(y)) yrs.add(y);
+        }
+        return Array.from(yrs).sort((a, b) => b.localeCompare(a));
+      }
+
+      function matchesTimeframe(post, tf = state.insight.timeframe) {
+        if (!tf || tf === "all") return true;
+        const pd = post?.publish_date || "";
+        if (!pd) return false;
+        if (tf === "last_12m") {
+          const dt = parseDate(DATA.reference_date);
+          dt.setUTCFullYear(dt.getUTCFullYear() - 1);
+          dt.setUTCDate(dt.getUTCDate() + 1);
+          const cutoff = dt.toISOString().slice(0, 10);
+          return pd >= cutoff && pd <= DATA.reference_date;
+        }
+        if (tf.startsWith("year:")) return pd.startsWith(tf.slice(5));
+        return true;
+      }
+
+      function formatTimeframeLabel(tf) {
+        if (!tf || tf === "all") return "全部时间";
+        if (tf === "last_12m") return "近 12 个月";
+        if (tf.startsWith("year:")) return `${tf.slice(5)}年`;
+        return tf;
+      }
+
+      function formatStatusLabel(st) {
+        if (st === "published") return "已发";
+        if (st === "missed") return "漏发";
+        if (st === "unpublished") return "未发";
+        return "全部";
+      }
+
+      const OVERRIDES_KEY = "daxi_post_publish_overrides";
+      function loadPostOverrides() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(OVERRIDES_KEY) || "{}");
+          return (raw && typeof raw === "object") ? raw : {};
+        } catch { return {}; }
+      }
+      let postOverrides = loadPostOverrides();
+      // Prune overrides that already match CSV state
+      (() => {
+        const byId = {};
+        for (const p of (DATA.history || [])) byId[p.post_id] = p.publish_status || "published";
+        let changed = false;
+        for (const [pid, val] of Object.entries(postOverrides)) {
+          if (!byId[pid] || byId[pid] === val) {
+            delete postOverrides[pid];
+            changed = true;
+          }
+        }
+        if (changed) localStorage.setItem(OVERRIDES_KEY, JSON.stringify(postOverrides));
+      })();
+
+      function getEffectivePostStatus(post) {
+        return postOverrides[post.post_id] || post.publish_status || "published";
+      }
+
+      function setPostOverride(postId, nextStatus) {
+        const post = (DATA.history || []).find(p => p.post_id === postId);
+        if (!post) return;
+        const base = post.publish_status || "published";
+        if (nextStatus === base) delete postOverrides[postId];
+        else postOverrides[postId] = nextStatus;
+        localStorage.setItem(OVERRIDES_KEY, JSON.stringify(postOverrides));
+        renderHistoryTab();
+        renderInsightTab();
+      }
+
+      function getUnsyncedChanges() {
+        const published = [];
+        const missed = [];
+        for (const p of (DATA.history || [])) {
+          const base = p.publish_status || "published";
+          const ov = postOverrides[p.post_id];
+          if (ov && ov !== base) {
+            if (ov === "missed") missed.push(p.post_id);
+            else if (ov === "published") published.push(p.post_id);
+          }
+        }
+        return { published, missed };
+      }
+
+      function buildSyncCommand(changes) {
+        const parts = ["python3 scripts/topic_pool.py set-post-status"];
+        if (changes.missed.length) parts.push(`--missed ${changes.missed.join(",")}`);
+        if (changes.published.length) parts.push(`--published ${changes.published.join(",")}`);
+        return parts.join(" ");
+      }
+
+      function matchesInsight(item, filter = state.insight) {
+        if (filter.region && !(item.regions || []).includes(filter.region)) return false;
+        if (filter.audTrack && !matchesAudTrack(item, filter.audTrack)) return false;
+        if (filter.phase && item.search_phase !== filter.phase) return false;
+        return true;
+      }
+
+      function formatAudTrackLabel(val) {
+        if (!val) return "";
+        if (val === "track:01") return "午间 · 全部本申硕";
+        if (val === "track:02") return "晚间 · 全部高申本与家长";
+        if (val.startsWith("aud:")) return AUD_CN[val.slice(4)] || val.slice(4);
+        return val;
+      }
+
+      function setInsightDrawer(open) {
+        state.drawerOpen = Boolean(open);
+        const drawer = document.getElementById("insightDrawer");
+        const backdrop = document.getElementById("insightDrawerBackdrop");
+        if (drawer) {
+          drawer.classList.toggle("open", state.drawerOpen);
+          drawer.setAttribute("aria-hidden", state.drawerOpen ? "false" : "true");
+        }
+        if (backdrop) backdrop.classList.toggle("open", state.drawerOpen);
+      }
+
+      function renderInsightDrawer(readyTopics, allHist) {
+        const timeFilteredHist = allHist.filter(p => matchesTimeframe(p));
+        const timePubHist = timeFilteredHist.filter(p => getEffectivePostStatus(p) === "published");
+        const timeMissedHist = timeFilteredHist.filter(p => getEffectivePostStatus(p) === "missed");
+        const st = state.insight.status || "all";
+
+        const tfEl = document.getElementById("drawerTimeframes");
+        const tfOpts = [
+          { val: "all", label: "全部时间", cnt: allHist.length },
+          { val: "last_12m", label: "近 12 个月", cnt: allHist.filter(p => matchesTimeframe(p, "last_12m")).length },
+          ...getAvailableYears().map(y => ({
+            val: `year:${y}`,
+            label: `${y}年`,
+            cnt: allHist.filter(p => matchesTimeframe(p, `year:${y}`)).length,
+          })),
+        ];
+        tfEl.innerHTML = tfOpts.map(o =>
+          `<button type="button" class="drawer-pill ${state.insight.timeframe === o.val ? "active" : ""}" data-ins-tf="${o.val}"><span>${o.label}</span><span class="drawer-pill-count">${o.cnt}</span></button>`
+        ).join("");
+
+        const stEl = document.getElementById("drawerStatuses");
+        const stOpts = [
+          { val: "all", label: "全部", cnt: timeFilteredHist.length + readyTopics.length },
+          { val: "published", label: "已发", cnt: timePubHist.length },
+          { val: "missed", label: "漏发", cnt: timeMissedHist.length },
+          { val: "unpublished", label: "未发", cnt: readyTopics.length },
+        ];
+        stEl.innerHTML = stOpts.map(o =>
+          `<button type="button" class="drawer-pill ${st === o.val ? "active" : ""}" data-ins-status="${o.val}"><span>${o.label}</span><span class="drawer-pill-count">${o.cnt}</span></button>`
+        ).join("");
+
+        const countPool = st === "published"
+          ? timePubHist
+          : (st === "missed" ? timeMissedHist : (st === "unpublished" ? readyTopics : [...timeFilteredHist, ...readyTopics]));
+        const poolTotal = countPool.length;
+
+        const regEl = document.getElementById("drawerRegions");
+        const regHtml = [
+          `<button type="button" class="drawer-pill ${!state.insight.region ? "active" : ""}" data-ins-region=""><span>全部地区</span><span class="drawer-pill-count">${poolTotal}</span></button>`,
+          ...DATA.coverage_matrix.regions.map(r => {
+            const cnt = countPool.filter(t => (t.regions || []).includes(r)).length;
+            return `<button type="button" class="drawer-pill ${state.insight.region === r ? "active" : ""}" data-ins-region="${r}"><span>${r}</span><span class="drawer-pill-count">${cnt}</span></button>`;
+          })
+        ].join("");
+        regEl.innerHTML = regHtml;
+
+        const audEl = document.getElementById("drawerAudTracks");
+        const cntT01 = countPool.filter(t => t.track === "01").length;
+        const cntT02 = countPool.filter(t => t.track === "02").length;
+        const audRows = [
+          `<button type="button" class="drawer-pill ${!state.insight.audTrack ? "active" : ""}" data-ins-aud=""><span>全部赛道与人群</span><span class="drawer-pill-count">${poolTotal}</span></button>`,
+          `<button type="button" class="drawer-pill ${state.insight.audTrack === "track:01" ? "active" : ""}" data-ins-aud="track:01"><span>午间 · 全部本申硕</span><span class="drawer-pill-count">${cntT01}</span></button>`,
+          ...AUD_KEYS.filter(a => DATA.config.audience_groups[a].track === "01").map(a => {
+            const v = `aud:${a}`;
+            const cnt = countPool.filter(t => t.audience_group === a).length;
+            return `<button type="button" class="drawer-pill indent ${state.insight.audTrack === v ? "active" : ""}" data-ins-aud="${v}"><span>↳ ${AUD_CN[a]}</span><span class="drawer-pill-count">${cnt}</span></button>`;
+          }),
+          `<button type="button" class="drawer-pill ${state.insight.audTrack === "track:02" ? "active" : ""}" data-ins-aud="track:02"><span>晚间 · 全部高申本与家长</span><span class="drawer-pill-count">${cntT02}</span></button>`,
+          ...AUD_KEYS.filter(a => DATA.config.audience_groups[a].track === "02").map(a => {
+            const v = `aud:${a}`;
+            const cnt = countPool.filter(t => t.audience_group === a).length;
+            return `<button type="button" class="drawer-pill indent ${state.insight.audTrack === v ? "active" : ""}" data-ins-aud="${v}"><span>↳ ${AUD_CN[a]}</span><span class="drawer-pill-count">${cnt}</span></button>`;
+          }),
+        ].join("");
+        audEl.innerHTML = audRows;
+
+        const phEl = document.getElementById("drawerPhases");
+        const phRows = [
+          `<button type="button" class="drawer-pill ${!state.insight.phase ? "active" : ""}" data-ins-phase=""><span>全部搜索阶段</span><span class="drawer-pill-count">${poolTotal}</span></button>`,
+          ...PHASE_KEYS.map(ph => {
+            const cnt = countPool.filter(t => t.search_phase === ph).length;
+            return `<button type="button" class="drawer-pill ${state.insight.phase === ph ? "active" : ""}" data-ins-phase="${ph}"><span>${PHASE_CN[ph]}</span><span class="drawer-pill-count">${cnt}</span></button>`;
+          })
+        ].join("");
+        phEl.innerHTML = phRows;
+
+        tfEl.querySelectorAll("[data-ins-tf]").forEach(btn => {
+          btn.onclick = () => {
+            const val = btn.dataset.insTf;
+            state.insight.timeframe = (val !== "all" && state.insight.timeframe === val) ? "all" : val;
+            renderInsightTab();
+          };
+        });
+        stEl.querySelectorAll("[data-ins-status]").forEach(btn => {
+          btn.onclick = () => {
+            const val = btn.dataset.insStatus;
+            state.insight.status = (val !== "all" && state.insight.status === val) ? "all" : val;
+            renderInsightTab();
+          };
+        });
+        regEl.querySelectorAll("[data-ins-region]").forEach(btn => {
+          btn.onclick = () => {
+            const val = btn.dataset.insRegion;
+            state.insight.region = (val && state.insight.region === val) ? "" : val;
+            renderInsightTab();
+          };
+        });
+        audEl.querySelectorAll("[data-ins-aud]").forEach(btn => {
+          btn.onclick = () => {
+            const val = btn.dataset.insAud;
+            state.insight.audTrack = (val && state.insight.audTrack === val) ? "" : val;
+            renderInsightTab();
+          };
+        });
+        phEl.querySelectorAll("[data-ins-phase]").forEach(btn => {
+          btn.onclick = () => {
+            const val = btn.dataset.insPhase;
+            state.insight.phase = (val && state.insight.phase === val) ? "" : val;
+            renderInsightTab();
+          };
+        });
+      }
+
+      function renderInsightToolbar(filteredPubHist, filteredMissedHist, filteredReady, filteredKws, totalPub, totalMissed, totalReady, totalKws) {
+        const st = state.insight.status || "all";
+        const chips = [];
+        if (state.insight.timeframe && state.insight.timeframe !== "all") {
+          chips.push({ key: "timeframe", label: `时间：${formatTimeframeLabel(state.insight.timeframe)}` });
+        }
+        if (st !== "all") {
+          chips.push({ key: "status", label: `状态：${formatStatusLabel(st)}` });
+        }
+        if (state.insight.region) chips.push({ key: "region", label: `地区：${state.insight.region}` });
+        if (state.insight.audTrack) chips.push({ key: "audTrack", label: `人群：${formatAudTrackLabel(state.insight.audTrack)}` });
+        if (state.insight.phase) chips.push({ key: "phase", label: `阶段：${PHASE_CN[state.insight.phase] || state.insight.phase}` });
+
+        const openBtn = document.getElementById("openInsightDrawerBtn");
+        openBtn.textContent = chips.length ? `筛选 (${chips.length})` : "筛选";
+
+        const chipsEl = document.getElementById("insightFilterChips");
+        if (chips.length) {
+          chipsEl.innerHTML = chips.map(c => `<button type="button" class="filter-chip" data-clear="${c.key}">${c.label} <span>✕</span></button>`).join("");
+          chipsEl.querySelectorAll("[data-clear]").forEach(btn => {
+            btn.onclick = () => {
+              const k = btn.dataset.clear;
+              state.insight[k] = (k === "timeframe" || k === "status") ? "all" : "";
+              renderInsightTab();
+            };
+          });
+        } else {
+          chipsEl.innerHTML = `<span class="card-sub">当前查看：全量数据（点左侧按钮按时间范围 / 发布状态 / 地区 / 人群 / 搜索阶段联动筛选以下 3 张图）</span>`;
+        }
+
+        document.getElementById("insightQuickResetBtn").style.display = chips.length ? "inline-flex" : "none";
+        let scopeText = "";
+        let drawerText = "";
+        if (st === "published") {
+          scopeText = `当前范围：仅看已发 <b class="mono">${filteredPubHist.length}/${totalPub}</b> 篇`;
+          drawerText = `已发 <b class="mono">${filteredPubHist.length}</b> 篇`;
+        } else if (st === "missed") {
+          scopeText = `当前范围：仅看漏发 <b class="mono">${filteredMissedHist.length}/${totalMissed}</b> 篇`;
+          drawerText = `漏发 <b class="mono">${filteredMissedHist.length}</b> 篇`;
+        } else if (st === "unpublished") {
+          scopeText = `当前范围：仅看未发 <b class="mono">${filteredReady.length}/${totalReady}</b> 条 · 聚光词 <b class="mono">${filteredKws.length}/${totalKws}</b> 个`;
+          drawerText = `未发 <b class="mono">${filteredReady.length}</b> 条 · 词 <b class="mono">${filteredKws.length}</b> 个`;
+        } else {
+          scopeText = `当前范围：已发 <b class="mono">${filteredPubHist.length}/${totalPub}</b> · 漏发 <b class="mono">${filteredMissedHist.length}/${totalMissed}</b> · 未发 <b class="mono">${filteredReady.length}/${totalReady}</b> · 词 <b class="mono">${filteredKws.length}/${totalKws}</b>`;
+          drawerText = `已发 <b class="mono">${filteredPubHist.length}</b> · 漏发 <b class="mono">${filteredMissedHist.length}</b> · 未发 <b class="mono">${filteredReady.length}</b>`;
+        }
+        document.getElementById("insightScopeCounts").innerHTML = scopeText;
+        document.getElementById("drawerMatchCount").innerHTML = drawerText;
+
+        const effectiveChips = (st === "unpublished") ? chips.filter(c => c.key !== "timeframe") : chips;
+        const badgeText = effectiveChips.length ? `已筛选：${effectiveChips.map(c => c.label).join(" · ")}` : "";
+        for (const id of ["seasonScopeBadge", "paScopeBadge", "rtScopeBadge"]) {
+          document.getElementById(id).textContent = badgeText;
+        }
+      }
+
+      function renderSeasonality(readyTopics, matchedReady, matchedPubHist, matchedMissedHist, totalPub, totalMissed) {
+        const reg = state.insight.region;
+        const st = state.insight.status || "all";
+        const activeFilterCount = [state.insight.region, state.insight.audTrack, state.insight.phase].filter(Boolean).length;
+        const warnNote = activeFilterCount >= 2 ? " ｜ 提示：当前叠加了多项筛选，题库尚小时建议每次单选 1 个维度查漏更准确。" : "";
+
+        let summaryHead = "";
+        if (st === "published") {
+          summaryHead = `蓝色 = 本申硕，橙色 = 高申本 ｜ 仅看已发：当前命中 <b class="mono">${matchedPubHist.length} / ${totalPub}</b> 篇（按实际发文月份分布）`;
+        } else if (st === "missed") {
+          summaryHead = `蓝色 = 本申硕，橙色 = 高申本 ｜ 仅看漏发：当前命中 <b class="mono">${matchedMissedHist.length} / ${totalMissed}</b> 篇（已生成待发，按生成日期月份分布）`;
+        } else if (st === "unpublished") {
+          summaryHead = `蓝色 = 本申硕，橙色 = 高申本 ｜ 仅看未发：当前命中 <b class="mono">${matchedReady.length} / ${readyTopics.length}</b> 条（按适用旺季月份分布）`;
+        } else {
+          const missPart = matchedMissedHist.length ? ` + 漏发 <b class="mono">${matchedMissedHist.length}</b> 篇` : "";
+          summaryHead = `蓝色 = 本申硕，橙色 = 高申本 ｜ 当前命中：已发 <b class="mono">${matchedPubHist.length}</b> 篇${missPart} + 未发 <b class="mono">${matchedReady.length}</b> 条`;
+        }
+        document.getElementById("seasonSummary").innerHTML = `${summaryHead}${warnNote}`;
+
+        const months = Array.from({ length: 12 }, (_, idx) => {
+          const m = idx + 1;
+          const pubM = (st === "all" || st === "published")
+            ? matchedPubHist.filter(p => Number((p.publish_date || "").slice(5, 7)) === m)
+            : [];
+          const missM = (st === "all" || st === "missed")
+            ? matchedMissedHist.filter(p => Number((p.publish_date || "").slice(5, 7)) === m)
+            : [];
+          const unpubM = (st === "all" || st === "unpublished")
+            ? matchedReady.filter(t => (t.season_months || []).includes(m))
+            : [];
+          const t01 = pubM.filter(x => x.track === "01").length + missM.filter(x => x.track === "01").length + unpubM.filter(x => x.track === "01").length;
+          const t02 = pubM.filter(x => x.track === "02").length + missM.filter(x => x.track === "02").length + unpubM.filter(x => x.track === "02").length;
+          const total = t01 + t02;
+
+          let tip = `${m}月：暂无匹配条目（0条）`;
+          if (total > 0) {
+            const lines = [];
+            if (st === "published") {
+              lines.push(`${m}月（已发 ${total} 篇：本申硕${t01} / 高申本${t02}）`);
+              pubM.slice(0, 6).forEach(x => lines.push(`• [已发] ${x.cover_title || x.post_id}`));
+            } else if (st === "missed") {
+              lines.push(`${m}月（漏发 ${total} 篇：本申硕${t01} / 高申本${t02}）`);
+              missM.slice(0, 6).forEach(x => lines.push(`• [漏发] ${x.cover_title || x.post_id}`));
+            } else if (st === "unpublished") {
+              lines.push(`${m}月（未发储备 ${total} 条：本申硕${t01} / 高申本${t02}）`);
+              unpubM.slice(0, 6).forEach(x => lines.push(`• ${x.title_draft}`));
+            } else {
+              lines.push(`${m}月（共 ${total} 条：已发${pubM.length} + 漏发${missM.length} + 未发${unpubM.length}；本申硕${t01} / 高申本${t02}）`);
+              pubM.slice(0, 2).forEach(x => lines.push(`• [已发] ${x.cover_title || x.post_id}`));
+              missM.slice(0, 2).forEach(x => lines.push(`• [漏发] ${x.cover_title || x.post_id}`));
+              unpubM.slice(0, 3).forEach(x => lines.push(`• [未发] ${x.title_draft}`));
+            }
+            if (total > 6) lines.push(`…等共 ${total} 条`);
+            tip = lines.join("\n");
+          }
+          return { month: m, track_01: t01, track_02: t02, total, tip };
+        });
+
+        const maxM = Math.max(1, ...months.map(x => x.total));
+        document.getElementById("seasonBars").innerHTML = months.map(m => {
+          const h1 = Math.round((m.track_01 / maxM) * 96);
+          const h2 = Math.round((m.track_02 / maxM) * 96);
+          const countStyle = m.total === 0 ? "color:var(--muted);" : "font-weight:700;";
+          return `<div class="month-col" title="${m.tip.replace(/"/g, "&quot;")}"><div class="mono" style="font-size:10.5px;${countStyle}">${m.total}</div><div class="month-stack"><div style="background:#38bdf8;height:${h1}px"></div><div style="background:#f59e0b;height:${h2}px"></div></div><div class="mono" style="font-size:11px;color:var(--muted);">${m.month}月</div></div>`;
+        }).join("");
+
+        const calBox = document.getElementById("seasonCalendarBox");
+        const calData = DATA.admissions_calendar || {};
+        if (!reg) {
+          calBox.innerHTML = `<div class="card-sub">提示：在顶部「筛选」侧边抽屉中选择具体地区后，这里会自动对照展开该国四季官方招生节点，帮你核对旺季月份是否断粮。</div>`;
+          return;
+        }
+        const keys = REGION_CAL_KEYS[reg] || [];
+        calBox.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <div style="font-size:12.5px;font-weight:800;color:var(--heading-highlight);">${reg} · 官方四季招生节点对照（来自招生日历）</div>
+            <div class="card-sub">对照上方柱状图：节点越密集的月份，储备尽量保持 ≥ 2–3 条</div>
+          </div>
+          <div class="season-cal-grid">
+            ${CAL_QUARTERS.map(qk => {
+              const qObj = calData[qk] || {};
+              const items = [];
+              for (const k of keys) {
+                if (!qObj[k]) continue;
+                const prefix = CAL_KEY_CN[k] ? `<b>${CAL_KEY_CN[k]}</b>：` : "";
+                items.push(`<div>${prefix}${qObj[k]}</div>`);
+              }
+              return `
+                <div class="season-cal-card">
+                  <div class="season-cal-card-hdr">${QUARTER_CN[qk] || qk}</div>
+                  ${items.length ? items.join("") : `<div style="color:var(--muted);">常规筹备期</div>`}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      function renderSourcingTab() {
+        const q = document.getElementById("kwSearch").value.trim().toLowerCase();
+        const fAudTrack = document.getElementById("kwAudTrack").value;
+        const fPh = document.getElementById("kwPhase").value;
+        const fCov = document.getElementById("kwCov").value;
+        const kws = (DATA.keyword_packs || []).filter(k => {
+          if (!matchesAudTrack(k, fAudTrack)) return false;
+          if (fPh && k.search_phase !== fPh) return false;
+          if (fCov === "covered" && !k.covered) return false;
+          if (fCov === "uncovered" && k.covered) return false;
+          if (q && !k.keyword.toLowerCase().includes(q)) return false;
+          return true;
+        });
+        document.getElementById("kwTableBody").innerHTML = kws.map(k => `
+          <tr>
+            <td style="font-weight:800;">${k.keyword}</td>
+            <td class="mono" style="color:var(--accent);font-weight:800;">${k.opp_100}</td>
+            <td>${k.track === "01" ? "本申硕" : "高申本"}</td>
+            <td><span class="pill pill-phase">${PHASE_CN[k.search_phase]}</span></td>
+            <td style="font-size:11.5px;">${AUD_CN[k.audience_group] || k.audience_group}</td>
+            <td class="mono">${k.monthly_search}</td>
+            <td>${COMP_CN[k.competition] || "中竞争"}</td>
+            <td class="mono">¥${k.est_cpc}</td>
+            <td>${k.covered ? `<span class="pill pill-consumed">已有选题</span>` : `<span class="pill pill-expired">空白机会词</span>`}</td>
+          </tr>
+        `).join("");
+
+        document.getElementById("inboxGrid").innerHTML = (DATA.inbox || []).map(item => `
+          <div class="day-card">
+            <div class="day-hdr">
+              <div class="card-title"><span class="mono">${item.id}</span> · ${INBOX_SRC_CN[item.source] || item.source}</div>
+              <span class="pill ${item.status === "promoted" ? "pill-consumed" : "pill-queued"}">${INBOX_STATUS_CN[item.status] || item.status}${item.promoted_topic_id ? " → " + item.promoted_topic_id : ""}</span>
+            </div>
+            <div style="font-size:12.5px;font-weight:700;">${item.text}</div>
+            <div class="card-sub">${item.note || ""}</div>
+          </div>
+        `).join("");
+
+        const cleanMd = s => (s || "")
+          .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+          .replace(/`([^`]*)`/g, "$1")
+          .replace(/\*\*([^*]+)\*\*/g, "$1")
+          .replace(/\s+/g, " ")
+          .trim();
+        document.getElementById("radarGrid").innerHTML = (DATA.radar_entries || []).map(e => {
+          const sTxt = e.s_items.length ? cleanMd(e.s_items.join("；")).slice(0, 140) : "无";
+          const aTxt = e.a_items.slice(0, 2).map(x => cleanMd(x).slice(0, 68) + "…").join(" ｜ ") || "无";
+          return `
+            <div class="day-card">
+              <div class="day-hdr"><div class="card-title"><span class="mono">${e.date}</span> 政策雷达</div></div>
+              <div style="font-size:12px;font-weight:700;color:var(--heading-highlight);">${cleanMd(e.conclusion)}</div>
+              <div class="card-sub"><b>重大插队线索</b>：${sTxt}</div>
+              <div class="card-sub"><b>常规更新 (${e.a_items.length})</b>：${aTxt}</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">${e.linked_topics.length ? e.linked_topics.map(lt => `<span class="pill pill-radar-a">已入库：${lt.id}</span>`).join(" ") : `<span class="pill pill-evergreen">暂未关联选题</span>`}</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderHistoryTab() {
+        const allHist = DATA.history || [];
+        const allPubCnt = allHist.filter(p => getEffectivePostStatus(p) === "published").length;
+        const allMissCnt = allHist.length - allPubCnt;
+        document.getElementById("histBtnAll").textContent = `全部 (${allHist.length})`;
+        document.getElementById("histBtnPub").textContent = `已发 (${allPubCnt})`;
+        document.getElementById("histBtnMissed").textContent = `漏发 (${allMissCnt})`;
+
+        const st = state.histStatus || "all";
+        const q = (document.getElementById("histSearch").value || "").trim().toLowerCase();
+        const tr = document.getElementById("histTrack").value;
+        const reg = document.getElementById("histRegion").value;
+
+        const rows = allHist
+          .filter(p => {
+            const eff = getEffectivePostStatus(p);
+            if (st === "published" && eff !== "published") return false;
+            if (st === "missed" && eff !== "missed") return false;
+            if (tr && p.track !== tr) return false;
+            if (reg && !(p.regions || []).includes(reg)) return false;
+            if (q && !`${p.post_id} ${p.cover_title} ${p.primary_keyword} ${(p.regions || []).join(" ")}`.toLowerCase().includes(q)) return false;
+            return true;
+          })
+          .sort((a, b) => b.publish_date.localeCompare(a.publish_date) || b.post_id.localeCompare(a.post_id));
+
+        const viewPub = rows.filter(p => getEffectivePostStatus(p) === "published").length;
+        const viewMissed = rows.length - viewPub;
+        document.getElementById("histSummary").innerHTML =
+          `当前显示 <b class="mono">${rows.length} / ${allHist.length}</b> 篇 ｜ 已发 <b class="mono" style="color:var(--green)">${viewPub}</b> · 漏发 <b class="mono" style="color:${viewMissed ? "var(--rose)" : "var(--muted)"}">${viewMissed}</b>`;
+
+        const changes = getUnsyncedChanges();
+        const unsyncedCount = changes.published.length + changes.missed.length;
+        const syncBar = document.getElementById("syncBridgeBar");
+        if (unsyncedCount > 0) {
+          const cmd = buildSyncCommand(changes);
+          syncBar.style.display = "flex";
+          syncBar.innerHTML = `
+            <div style="font-size:12px;">
+              <b>待同步状态变更（${unsyncedCount} 篇）</b>：
+              ${changes.missed.length ? `标为未发 <span class="mono">${changes.missed.join(", ")}</span>` : ""}
+              ${changes.missed.length && changes.published.length ? " ｜ " : ""}
+              ${changes.published.length ? `标为已发 <span class="mono">${changes.published.join(", ")}</span>` : ""}
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button type="button" class="btn sm primary" id="copySyncBridgeBtn">复制同步命令给 AI</button>
+              <button type="button" class="btn sm" id="revertSyncBridgeBtn">撤销本地改动</button>
+            </div>
+          `;
+          document.getElementById("copySyncBridgeBtn").onclick = () => copyText(cmd, "已复制同步命令，发给 AI 即可写入台账");
+          document.getElementById("revertSyncBridgeBtn").onclick = () => {
+            postOverrides = {};
+            localStorage.removeItem(OVERRIDES_KEY);
+            renderHistoryTab();
+            renderInsightTab();
+            showToast("已撤销本地未同步改动");
+          };
+        } else {
+          syncBar.style.display = "none";
+          syncBar.innerHTML = "";
+        }
+
+        const tbody = document.getElementById("histTableBody");
+        if (!rows.length) {
+          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:18px;">当前筛选条件下暂无已生成历史帖子</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = rows.map(p => {
+          const eff = getEffectivePostStatus(p);
+          const base = p.publish_status || "published";
+          const unsynced = eff !== base;
+          const metrics = p.impressions > 0
+            ? `曝光 ${p.impressions} · CTR ${p.cover_ctr_pct}%`
+            : "待录入数据";
+          return `
+            <tr style="cursor:default;">
+              <td class="mono" style="white-space:nowrap;"><b>${p.post_id}</b><div class="card-sub">${p.publish_date}</div></td>
+              <td style="white-space:nowrap;">${p.track === "01" ? "午间 · 本申硕" : "晚间 · 高申本"}</td>
+              <td>
+                <div style="font-weight:700;">${p.cover_title || p.post_id}</div>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;">
+                  ${(p.regions || []).map(r => `<span class="pill pill-reg">${r}</span>`).join("")}
+                  <span class="pill ${TIER_PILL[p.commercial_tier]}">${TIER_CN[p.commercial_tier] || ""}</span>
+                  <span class="pill pill-phase">${PHASE_CN[p.search_phase] || ""}</span>
+                  ${p.primary_keyword ? `<span class="pill pill-kw">${p.primary_keyword}</span>` : ""}
+                </div>
+              </td>
+              <td class="mono" style="font-size:11.5px;color:var(--text-secondary);white-space:nowrap;">${metrics}</td>
+              <td style="white-space:nowrap;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <div class="pub-toggle">
+                    <button type="button" class="pub-toggle-btn ${eff === "published" ? "active-pub" : ""}" data-toggle-post="${p.post_id}" data-toggle-val="published">已发</button>
+                    <button type="button" class="pub-toggle-btn ${eff === "missed" ? "active-missed" : ""}" data-toggle-post="${p.post_id}" data-toggle-val="missed">未发</button>
+                  </div>
+                  ${unsynced ? `<span class="unsynced-dot">未同步</span>` : ""}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        tbody.querySelectorAll("[data-toggle-post]").forEach(btn => {
+          btn.onclick = () => setPostOverride(btn.dataset.togglePost, btn.dataset.toggleVal);
+        });
+      }
+
+      function renderInsightTab() {
+        const readyTopics = getReadyTopics();
+        const allHist = DATA.history || [];
+        const allKws = DATA.keyword_packs || [];
+        const st = state.insight.status || "all";
+
+        const allPubHist = allHist.filter(p => getEffectivePostStatus(p) === "published");
+        const allMissedHist = allHist.filter(p => getEffectivePostStatus(p) === "missed");
+
+        const filteredReady = readyTopics.filter(t => matchesInsight(t));
+        const filteredHistAll = allHist.filter(p => matchesTimeframe(p) && matchesInsight(p));
+        const filteredPubHist = filteredHistAll.filter(p => getEffectivePostStatus(p) === "published");
+        const filteredMissedHist = filteredHistAll.filter(p => getEffectivePostStatus(p) === "missed");
+        const filteredKws = allKws.filter(k => matchesInsight(k));
+
+        renderInsightDrawer(readyTopics, allHist);
+        renderInsightToolbar(filteredPubHist, filteredMissedHist, filteredReady, filteredKws, allPubHist.length, allMissedHist.length, readyTopics.length, allKws.length);
+        renderSeasonality(readyTopics, filteredReady, filteredPubHist, filteredMissedHist, allPubHist.length, allMissedHist.length);
+
+        // 2. 搜索阶段 × 5类人群 (cross-filtered)
+        const visPhases = state.insight.phase ? [state.insight.phase] : PHASE_KEYS;
+        let visAuds = AUD_KEYS;
+        if (state.insight.audTrack === "track:01") visAuds = AUD_KEYS.filter(a => DATA.config.audience_groups[a].track === "01");
+        else if (state.insight.audTrack === "track:02") visAuds = AUD_KEYS.filter(a => DATA.config.audience_groups[a].track === "02");
+        else if (state.insight.audTrack.startsWith("aud:")) visAuds = [state.insight.audTrack.slice(4)];
+
+        const pa = {};
+        for (const ph of visPhases) {
+          pa[ph] = {};
+          for (const aud of visAuds) pa[ph][aud] = { published: 0, missed: 0, ready: 0, keywords: 0 };
+        }
+        for (const p of filteredPubHist) {
+          if (pa[p.search_phase]?.[p.audience_group]) pa[p.search_phase][p.audience_group].published++;
+        }
+        for (const p of filteredMissedHist) {
+          if (pa[p.search_phase]?.[p.audience_group]) pa[p.search_phase][p.audience_group].missed++;
+        }
+        for (const t of filteredReady) {
+          if (pa[t.search_phase]?.[t.audience_group]) pa[t.search_phase][t.audience_group].ready++;
+        }
+        for (const k of filteredKws) {
+          if (pa[k.search_phase]?.[k.audience_group]) pa[k.search_phase][k.audience_group].keywords++;
+        }
+
+        document.getElementById("phaseAudienceTable").innerHTML =
+          `<thead><tr><th>搜索阶段 \\ 目标人群</th>${visAuds.map(a => `<th>${AUD_CN[a]}</th>`).join("")}</tr></thead>` +
+          `<tbody>${visPhases.map(ph => `
+            <tr>
+              <td style="text-align:left;font-weight:800;white-space:nowrap;">${PHASE_CN[ph]}</td>
+              ${visAuds.map(aud => {
+                const cell = pa[ph][aud];
+                let cls = "heat-ok", txt = "";
+                if (st === "published") {
+                  cls = cell.published === 0 ? "heat-gap" : (cell.published === 1 ? "heat-low" : "heat-ok");
+                  txt = `已发 ${cell.published}`;
+                } else if (st === "missed") {
+                  cls = cell.missed > 0 ? "heat-gap" : "heat-neutral";
+                  txt = `漏发 ${cell.missed}`;
+                } else if (st === "unpublished") {
+                  cls = (cell.ready === 0 && cell.keywords === 0) ? "heat-gap" : (cell.ready === 0 ? "heat-low" : "heat-ok");
+                  txt = `未发 ${cell.ready} | 词 ${cell.keywords}`;
+                } else {
+                  cls = (cell.published === 0 && cell.missed === 0 && cell.ready === 0 && cell.keywords === 0) ? "heat-gap" : (cell.ready === 0 ? "heat-low" : "heat-ok");
+                  txt = `已发 ${cell.published}${cell.missed ? ` · 漏 ${cell.missed}` : ""} | 库 ${cell.ready} | 词 ${cell.keywords}`;
+                }
+                return `<td><div class="heat-cell ${cls}">${txt}</div></td>`;
+              }).join("")}
+            </tr>
+          `).join("")}</tbody>`;
+
+        // 3. 9个地区 × 3类利润梯队 (cross-filtered)
+        const visRegions = state.insight.region ? [state.insight.region] : DATA.coverage_matrix.regions;
+        const rt = {};
+        for (const r of visRegions) {
+          rt[r] = {};
+          for (const tier of TIER_KEYS) rt[r][tier] = { published: 0, missed: 0, ready: 0 };
+        }
+        for (const p of filteredPubHist) {
+          const tier = TIER_KEYS.includes(p.commercial_tier) ? p.commercial_tier : "tier_a_cash_cow";
+          for (const reg of (p.regions || [])) {
+            if (rt[reg]) rt[reg][tier].published++;
+          }
+        }
+        for (const p of filteredMissedHist) {
+          const tier = TIER_KEYS.includes(p.commercial_tier) ? p.commercial_tier : "tier_a_cash_cow";
+          for (const reg of (p.regions || [])) {
+            if (rt[reg]) rt[reg][tier].missed++;
+          }
+        }
+        for (const t of filteredReady) {
+          const tier = TIER_KEYS.includes(t.commercial_tier) ? t.commercial_tier : "tier_a_cash_cow";
+          for (const reg of (t.regions || [])) {
+            if (rt[reg]) rt[reg][tier].ready++;
+          }
+        }
+
+        document.getElementById("heatTable").innerHTML =
+          `<thead><tr><th>地区</th>${TIER_KEYS.map(k => `<th>${TIER_CN[k]}</th>`).join("")}<th>合计</th></tr></thead>` +
+          `<tbody>${visRegions.map(r => {
+            let sumPub = 0, sumMissed = 0, sumReady = 0;
+            const tds = TIER_KEYS.map(k => {
+              const c = rt[r][k];
+              sumPub += c.published; sumMissed += c.missed; sumReady += c.ready;
+              let cls = "heat-ok", txt = "";
+              if (st === "published") {
+                cls = c.published === 0 ? "heat-gap" : (c.published === 1 ? "heat-low" : "heat-ok");
+                txt = `已发 ${c.published}`;
+              } else if (st === "missed") {
+                cls = c.missed > 0 ? "heat-gap" : "heat-neutral";
+                txt = `漏发 ${c.missed}`;
+              } else if (st === "unpublished") {
+                cls = c.ready === 0 ? "heat-gap" : (c.ready === 1 ? "heat-low" : "heat-ok");
+                txt = `未发 ${c.ready}`;
+              } else {
+                cls = (c.published === 0 && c.missed === 0 && c.ready === 0) ? "heat-gap" : (c.ready === 0 ? "heat-low" : "heat-ok");
+                txt = `已发 ${c.published}${c.missed ? ` · 漏 ${c.missed}` : ""} | 库 ${c.ready}`;
+              }
+              return `<td><div class="heat-cell ${cls}">${txt}</div></td>`;
+            }).join("");
+            const totalHtml = st === "published"
+              ? `<b>${sumPub}</b>`
+              : (st === "missed" ? `<b>${sumMissed}</b>` : (st === "unpublished" ? `<b>${sumReady}</b>` : `<b>${sumPub}</b>${sumMissed ? `·漏${sumMissed}` : ""} | ${sumReady}`));
+            return `<tr><td style="font-weight:800;text-align:left;">${r}</td>${tds}<td class="mono">${totalHtml}</td></tr>`;
+          }).join("")}</tbody>`;
+      }
+
+      function updateNewTopicHelper() {
+        const id = document.getElementById("newId").value.trim() || "M-2026-016";
+        const tr = document.getElementById("newTrack").value;
+        const tier = document.getElementById("newTier").value;
+        const arch = document.getElementById("newArch").value;
+        const phase = document.getElementById("newPhase").value;
+        const aud = document.getElementById("newAud").value;
+        const cl = document.getElementById("newCluster").value;
+        const kw = document.getElementById("newKw").value.trim();
+        const title = document.getElementById("newTitle").value.trim();
+        const regs = document.getElementById("newRegions").value.trim() || "英国";
+        const months = document.getElementById("newMonths").value.trim() || "12,1,2";
+        const seg = document.getElementById("newSeg").value.trim() || "custom_seg";
+        const hook = document.getElementById("newHook").value.trim() || "待补充";
+
+        const len = [...title].length;
+        const nicheHits = findExcludedNicheHits(`${title} ${kw} ${hook}`);
+        const el = document.getElementById("newTitleCheck");
+        if (nicheHits.length) el.innerHTML = `<span style="color:var(--rose)">拦截：命中排除赛道（${NICHE_CN[nicheHits[0][0]]} · ${nicheHits[0][1]}），系统将自动拦截！</span>`;
+        else if (!title) el.textContent = "提示：标题 ≤20 字且含 ｜，禁写艺术生/博士/低龄";
+        else if (len > 20 || !title.includes("｜") || title.includes("#") || title.includes("＃")) el.innerHTML = `<span style="color:var(--rose)">提示：当前 ${len}/20 字，须包含全角｜且不能带 #</span>`;
+        else el.innerHTML = `<span style="color:var(--green)">合规：标题可用 (${len}/20 字)</span>`;
+
+        const s = x => x.replace(/"/g, '\\"');
+        const cmd = `python3 scripts/topic_pool.py add --id "${s(id)}" --track ${tr} --tier ${tier} --archetype ${arch} --phase ${phase} --audience ${aud} --cluster "${s(cl)}" --keyword "${s(kw)}" --title "${s(title)}" --regions "${s(regs)}" --months "${s(months)}" --segment "${s(seg)}" --hook "${s(hook)}"`;
+        document.getElementById("newCliOutput").textContent = cmd;
+        return cmd;
+      }
+
+      function renderDynamicViews() {
+        const r01 = rankTrackJS("01", state.simDate, state.weights);
+        const r02 = rankTrackJS("02", state.simDate, state.weights);
+        renderDailyTab(r01, r02);
+        renderBankTab(r01, r02);
+        renderSourcingTab();
+        renderInsightTab();
+        renderHistoryTab();
+      }
+
+      function matchesAudTrack(item, val) {
+        if (!val) return true;
+        if (val.startsWith("track:")) return item.track === val.slice(6);
+        if (val.startsWith("aud:")) return item.audience_group === val.slice(4);
+        return true;
+      }
+
+      function populateAudTrackSelect(sel) {
+        sel.innerHTML = "";
+        const addOpt = (v, t) => {
+          const o = document.createElement("option");
+          o.value = v; o.textContent = t; sel.appendChild(o);
+        };
+        addOpt("", "全部赛道与人群");
+        addOpt("track:01", "午间 · 全部本申硕");
+        AUD_KEYS.filter(a => DATA.config.audience_groups[a].track === "01").forEach(a => addOpt(`aud:${a}`, `↳ ${AUD_CN[a]}`));
+        addOpt("track:02", "晚间 · 全部高申本与家长");
+        AUD_KEYS.filter(a => DATA.config.audience_groups[a].track === "02").forEach(a => addOpt(`aud:${a}`, `↳ ${AUD_CN[a]}`));
+      }
+
+      // Populate dropdowns (100% Chinese labels)
+      populateAudTrackSelect(document.getElementById("fAudTrack"));
+      populateAudTrackSelect(document.getElementById("kwAudTrack"));
+      PHASE_KEYS.forEach(p => {
+        for (const id of ["kwPhase", "fPhase", "newPhase"]) {
+          const opt = document.createElement("option");
+          opt.value = p; opt.textContent = PHASE_CN[p];
+          document.getElementById(id).appendChild(opt);
+        }
+      });
+      AUD_KEYS.forEach(a => {
+        const opt = document.createElement("option");
+        opt.value = a; opt.textContent = AUD_CN[a];
+        document.getElementById("newAud").appendChild(opt);
+      });
+      (DATA.clusters || []).forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c.id; opt.textContent = `${c.name}（${c.track === "01" ? "本申硕" : "高申本"}）`;
+        document.getElementById("newCluster").appendChild(opt);
+      });
+      DATA.coverage_matrix.regions.forEach(r => {
+        for (const id of ["fRegion", "histRegion"]) {
+          const opt = document.createElement("option");
+          opt.value = r; opt.textContent = r;
+          document.getElementById(id).appendChild(opt);
+        }
+      });
+
+      const readyCountAll = getReadyTopics().length;
+      document.getElementById("metaHeader").textContent = `快照：${DATA.generated_at.replace("T", " ")} · 基准日：${DATA.reference_date} · 可用选题 ${readyCountAll} 条 · 词包 ${(DATA.keyword_packs||[]).length} 个`;
+      document.getElementById("simDate").value = state.simDate;
+      document.getElementById("simDate").onchange = e => { if (e.target.value) { state.simDate = e.target.value; renderDynamicViews(); } };
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+          if (btn.dataset.tab !== "insight") setInsightDrawer(false);
+        };
+      });
+
+      // Side drawer listeners
+      document.getElementById("openInsightDrawerBtn").onclick = () => setInsightDrawer(true);
+      document.getElementById("closeInsightDrawerBtn").onclick = () => setInsightDrawer(false);
+      document.getElementById("drawerDoneBtn").onclick = () => setInsightDrawer(false);
+      document.getElementById("insightDrawerBackdrop").onclick = () => setInsightDrawer(false);
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && state.drawerOpen) setInsightDrawer(false); });
+      const resetAllInsightFilters = () => {
+        state.insight = { timeframe: "all", status: "all", region: "", audTrack: "", phase: "" };
+        renderInsightTab();
+      };
+      document.getElementById("drawerResetBtn").onclick = resetAllInsightFilters;
+      document.getElementById("insightQuickResetBtn").onclick = resetAllInsightFilters;
+
+      document.getElementById("simTrack01").onclick = () => {
+        state.simTrack = "01"; document.getElementById("simTrack01").classList.add("active"); document.getElementById("simTrack02").classList.remove("active"); renderDynamicViews();
+      };
+      document.getElementById("simTrack02").onclick = () => {
+        state.simTrack = "02"; document.getElementById("simTrack02").classList.add("active"); document.getElementById("simTrack01").classList.remove("active"); renderDynamicViews();
+      };
+      document.getElementById("resetWeightsBtn").onclick = () => {
+        state.weights = JSON.parse(JSON.stringify(DEFAULT_WEIGHTS)); initSliders(); renderDynamicViews(); showToast("已恢复默认权重");
+      };
+      document.getElementById("copyWeightsBtn").onclick = () => copyText(JSON.stringify(state.weights, null, 2), "已复制权重配置");
+      document.getElementById("copyPlanCliBtn").onclick = () => copyText(`python3 scripts/topic_pool.py plan --days 10 --start ${addDaysStr(state.simDate, 1)}`, "已复制排期命令");
+      document.getElementById("copyJuguangCliBtn").onclick = () => copyText("python3 scripts/topic_pool.py import-juguang ~/Downloads/juguang_keywords.csv", "已复制聚光导入命令");
+
+      ["kwSearch", "kwAudTrack", "kwPhase", "kwCov"].forEach(id => {
+        document.getElementById(id).addEventListener("input", renderSourcingTab);
+        document.getElementById(id).addEventListener("change", renderSourcingTab);
+      });
+      document.querySelectorAll("[data-hist-status]").forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll("[data-hist-status]").forEach(b => b.classList.remove("primary"));
+          btn.classList.add("primary");
+          state.histStatus = btn.dataset.histStatus;
+          renderHistoryTab();
+        };
+      });
+      document.getElementById("histSearch").addEventListener("input", renderHistoryTab);
+      document.getElementById("histTrack").addEventListener("change", renderHistoryTab);
+      document.getElementById("histRegion").addEventListener("change", renderHistoryTab);
+      ["fSearch", "fAudTrack", "fPhase", "fRegion", "fStatus"].forEach(id => {
+        document.getElementById(id).addEventListener("input", renderDynamicViews);
+        document.getElementById(id).addEventListener("change", renderDynamicViews);
+      });
+      ["newId", "newTrack", "newTier", "newArch", "newPhase", "newAud", "newCluster", "newKw", "newTitle", "newRegions", "newMonths", "newSeg", "newHook"].forEach(id => {
+        document.getElementById(id).addEventListener("input", updateNewTopicHelper);
+        document.getElementById(id).addEventListener("change", updateNewTopicHelper);
+      });
+      document.getElementById("copyNewCliBtn").onclick = () => copyText(updateNewTopicHelper(), "已复制新增命令");
+      document.getElementById("copyCapBtn").onclick = () => {
+        const src = document.getElementById("capSource").value;
+        const tr = document.getElementById("capTrack").value;
+        const txt = document.getElementById("capText").value.trim() || "家长咨询细节";
+        copyText(`python3 scripts/topic_pool.py capture "${txt.replace(/"/g, '\\"')}" --source ${src} --track ${tr}`, "已复制收集命令");
+      };
+
+      // Theme Toggle (Light / Dark with localStorage persistence)
+      const THEME_KEY = "daxi_topics_theme";
+      function applyTheme(theme) {
+        const mode = theme === "light" ? "light" : "dark";
+        document.documentElement.dataset.theme = mode;
+        const btn = document.getElementById("themeToggleBtn");
+        if (btn) {
+          btn.setAttribute("aria-checked", mode === "dark" ? "true" : "false");
+          btn.title = mode === "dark" ? "当前夜间模式，点击切换白天模式" : "当前白天模式，点击切换夜间模式";
+        }
+      }
+      applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+      document.getElementById("themeToggleBtn").onclick = () => {
+        const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+        localStorage.setItem(THEME_KEY, next);
+        applyTheme(next);
+      };
+
+      initSliders();
+      updateNewTopicHelper();
+      renderDynamicViews();
+    })();
+  </script>
+</body>
+</html>

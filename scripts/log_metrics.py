@@ -95,9 +95,25 @@ def add(a):
         "new_followers": a.followers,
         "velocity_imp_per_day": vel,
     }
+    if a.dm_leads is not None:
+        rollup_updates["dm_leads"] = a.dm_leads
+    if a.wechat_adds is not None:
+        rollup_updates["wechat_adds"] = a.wechat_adds
+    if a.signed_deals is not None:
+        rollup_updates["signed_deals"] = a.signed_deals
+    if a.ad_boost:
+        rollup_updates["ad_boost_candidate"] = a.ad_boost
+    if a.impressions > 0:
+        rollup_updates["publish_status"] = "published"
     _sync_rollup_csv(MASTER, a.post_id, rollup_updates)
     _sync_rollup_csv(PERF, a.post_id, rollup_updates)
     print(f"[metrics] {a.post_id} {a.checkpoint}: 曝光 {a.impressions} 观看 {a.views} 封面CTR {ctr}% (已同步至 posts_master.csv)")
+    if ctr >= 12.0 or a.comments >= 3 or (a.dm_leads or 0) >= 2:
+        print(
+            f"[Winner Sequel Alert] {a.post_id} 表现达标 (CTR={ctr}%, 评论={a.comments}, 私信线索={a.dm_leads or 0})！"
+            f" 建议立即裂变同题并考虑聚光 S 计划："
+            f"\n  python3 scripts/topic_pool.py spawn-sequel {a.post_id} --id <NEW_ID> --title '<赛道｜衍生标题>' --phase <P1..P5> --archetype <case_teardown|buyer_truth|tool_list> --hook '<衍生角度>'"
+        )
 
 
 def evaluate(a):
@@ -159,6 +175,10 @@ if __name__ == "__main__":
         ad.add_argument(f"--{k}", type=int, default=0)
     ad.add_argument("--avg-view-sec", type=float, default=0.0)
     ad.add_argument("--checkpoint", default="T48h")
+    ad.add_argument("--dm-leads", type=int, default=None, help="DM leads attributed to this post")
+    ad.add_argument("--wechat-adds", type=int, default=None, help="WeChat private-domain adds")
+    ad.add_argument("--signed-deals", type=int, default=None, help="Signed consulting contracts")
+    ad.add_argument("--ad-boost", choices=["yes", "no", ""], default="", help="Mark candidate for 聚光 S 计划")
     ev = sub.add_parser("evaluate")
     ev.add_argument("sprint")
     args = ap.parse_args()

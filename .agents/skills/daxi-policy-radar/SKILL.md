@@ -1,6 +1,6 @@
 ---
 name: daxi-policy-radar
-description: 大熙教育每日早间留学政策雷达。优先直读 Gmail `Digest - Elite`（Gemini Spark 每日早报）并对照知识库增量去重，按 S/A/B 三级评估（若早报断更超 48 小时则自动预警并由 daxi-intel-researcher 兜底轻扫 7 国官方源）；仅 S 级经用户确认后插队顶替常规坑位，结果写入 radar/radar_log.md 并同步 iCloud XHS_Ready/_Radar/latest.txt。
+description: 大熙教育每日早间留学政策雷达。优先直读 Gmail `Digest - Elite`（Gemini Spark 每日早报）并对照知识库增量去重，按 S/A/B 三级评估（若早报断更超 48 小时则自动预警并由 daxi-intel-researcher 兜底轻扫 8 国官方源）；仅 S 级经用户确认后插队顶替常规坑位，结果写入 radar/radar_log.md 并同步 iCloud XHS_Ready/_Radar/latest.txt。
 ---
 
 # 大熙教育 · 每日政策雷达（Timely 热点捕捉器）
@@ -27,9 +27,9 @@ description: 大熙教育每日早间留学政策雷达。优先直读 Gmail `Di
    - **检查邮件日期是否 ≤ 48 小时**：
      - **新鲜（≤ 48 小时）**：直接读取邮件中的 `[Education]`、`[Immigration]` 与 `[Currency]` 条目作为今日上游线索。对标注为 `[PROPOSED/RUMOR]` 或引用非官方二手资讯站（如印度聚合站、自媒体博客）的条目**不得直接判为 S 级**；如某条疑似 S 级且缺少一级官方链接，可委派 `daxi-intel-researcher` 做 1–2 次定向官方复核。
      - **断更（> 48 小时）或 Gmail 不可用**：立刻在早报首行预警 **`⚠️ Gemini Spark 早报已断更超 48 小时（最新为 YYYY-MM-DD），已自动切换本机兜底轻扫`**，并执行下方兜底扫描。
-2. **兜底（本机 `daxi-intel-researcher` 轻扫 7 国官方源）**：
+2. **兜底（本机 `daxi-intel-researcher` 轻扫 8 国官方源）**：
    - 调用子智能体 `daxi-intel-researcher`，要求它仅关注最近 48–72 小时（或近一周内最新官宣）的政策、学费、截止、签证、招生口径变化。
-   - **硬性搜索预算**：严格 **1 轮并行发起 7 次 `search_web`**（英 UKVI/UCAS、美 SEVP/UC/头部校、港八大/入境处、新 MOM/公立校、澳 Home Affairs/Go8、纽 NZ Immigration、马 EMGS/UM），严禁超过 8 次搜索，只返回新增未入库的官方实锤及官方 URL。
+   - **硬性搜索预算**：严格 **1 轮并行发起 8 次 `search_web`**（英 UKVI/UCAS、美 SEVP/UC/头部校、加 IRCC/EduCanada、港八大/入境处、新 MOM/公立校、澳 Home Affairs/Go8、纽 NZ Immigration、马 EMGS/UM），严禁超过 9 次搜索，只返回新增未入库的官方实锤及官方 URL。
 
 ### 3. 严守 S / A / B 三级评估闸门（宁缺毋滥）
 - **S 级（建议插队顶替当天对应常规坑位）**：须同时满足 **① 官方已正式发布/生效实锤 + ② 影响 ≥ 20% 目标读者 + ③ 直接改写花钱账单 / 录取硬门槛 / 工签权益 / 核心时间线**。每条必须写清：
@@ -52,5 +52,5 @@ description: 大熙教育每日早间留学政策雷达。优先直读 Gmail `Di
    - **A 级待入库（不发帖）**：
      - （单校微调 / 移民 / 汇率更新提示 + 日期 + URL；若无则写“无”）
    ```
-2. 运行 `python3 scripts/sync_radar.py`，自动同步纯文本简报至 iCloud `XHS_Ready/_Radar/latest.txt`（及 `YYYY-MM-DD.txt`）。
+2. 若发现新的 **S 级官宣实锤**或可聚簇成篇的 **A 级信号组合**（`radar_A_bundle`），运行 `python3 scripts/topic_pool.py add ...` 写入 `config/topic_pool.json`（自动同步 `tools/topics_catalog.js`），再运行 `python3 scripts/sync_radar.py`，自动同步纯文本简报与今日候选选题建议至 iCloud `XHS_Ready/_Radar/latest.txt`（及 `YYYY-MM-DD.txt`）。
 3. **等待确认**：只向用户汇报今日早报。只有收到用户明确指令（如「S 级这条顶替今天 -01 开写」）时，才启动 `daxi-daily-post`；绝不擅自加发第 3 篇。

@@ -60,6 +60,15 @@ def to_mobile_plain_text(date_str: str, block_md: str) -> str:
         lines.append(line)
 
     out = "\n".join(lines).strip() + "\n"
+    try:
+        import datetime as _dt
+        from topic_pool import format_mobile_suggestions
+        ref_date = _dt.date.fromisoformat(date_str)
+        suggestions = format_mobile_suggestions(target_date=ref_date, top_n=2)
+        if suggestions.strip():
+            out = out.rstrip() + "\n\n" + suggestions.strip() + "\n"
+    except Exception:
+        pass
     if not out.strip():
         raise ValueError(f"Rendered empty radar briefing for {date_str}")
     return out

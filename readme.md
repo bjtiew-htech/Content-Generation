@@ -20,9 +20,10 @@
 ```
 *(Mac Mini 不用常开，想出稿时手动发一句即可；Orchestrator 会先规划好选题与结构，再并行核查事实、写稿、过审。)*
 
-### 动作 B：打开 Dashboard 挑模板 & 导出 JPG
+### 动作 B：打开 Dashboard 挑模板 / 看选题池透视面板
 ```bash
-open tools/dashboard.html
+open tools/dashboard.html          # 模板工坊 & JPG 按需导出
+open tools/topics_dashboard.html   # 选题池算法透视、未来 10 天排期 & 覆盖热图
 ```
 - **直接用浏览器导出**：选中帖子 → 切换 Case 1 / Case 2 版式与配色（Case 2 可直接拖入本地照片并调 Zoom/Pan/滤镜）→ 点 **「导出全部 JPG」**。
 - **或用命令行批量导出**（适合使用了相对路径本地图片的帖子）：
@@ -62,12 +63,13 @@ python3 scripts/log_metrics.py evaluate Sprint1_Cover_Test
 
 ```text
 AGENTS.md                      AI 入口规则
-config/                        rules.json（唯一规则源）/ brand.md / editorial.md / pipeline.md / admissions_calendar.json
+config/                        rules.json（唯一规则源）/ topic_pool.json（选题池）/ brand.md / editorial.md / pipeline.md / admissions_calendar.json
 experiments/sprint_01.md       当前 A/B 测试排期（6 对）
 knowledge/facts_2026.md        带核验日期的 2026 招生事实库
 tools/dashboard.html           本地离线排版预览 & JPG 导出面板
+tools/topics_dashboard.html    选题池算法透视、What-If 模拟器 & 10 天排期面板
 tools/deck_engine.js           JS 模板引擎（Case 1 & Case 2 共 8 种封面 + 4 种内页风格）
-scripts/                       preflight_gate.py / publish_gate.py / render_deck.py / log_metrics.py
+scripts/                       preflight_gate.py / publish_gate.py / topic_pool.py / render_deck.py / log_metrics.py
 scripts/workflows/daily_pair.py 手动触发双帖并行工作流
 scripts/hooks/                 SessionStart / PreToolUse / Stop 护栏脚本
 tracker/                       posts_master.csv / metrics_snapshots.csv
