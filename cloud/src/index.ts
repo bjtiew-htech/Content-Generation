@@ -91,8 +91,15 @@ export default {
           const body = await request.json<{
             impressions?: number;
             views?: number;
+            cover_ctr_pct?: number;
+            interaction_rate_pct?: number;
+            likes?: number;
             comments?: number;
             saves?: number;
+            shares?: number;
+            citations?: number;
+            avg_view_sec?: number;
+            new_followers?: number;
             dm_leads?: number;
             wechat_adds?: number;
             signed_deals?: number;
@@ -105,31 +112,47 @@ export default {
 
           const impressions = Math.max(0, Number(body.impressions ?? 0));
           const views = Math.max(0, Number(body.views ?? 0));
+          const likes = Math.max(0, Number(body.likes ?? 0));
           const comments = Math.max(0, Number(body.comments ?? 0));
           const saves = Math.max(0, Number(body.saves ?? 0));
+          const shares = Math.max(0, Number(body.shares ?? 0));
+          const citations = Math.max(0, Number(body.citations ?? 0));
+          const avg_view_sec = Math.max(0, Math.round(Number(body.avg_view_sec ?? 0) * 10) / 10);
+          const new_followers = Math.max(0, Number(body.new_followers ?? 0));
           const dm_leads = Math.max(0, Number(body.dm_leads ?? 0));
           const wechat_adds = Math.max(0, Number(body.wechat_adds ?? 0));
           const signed_deals = Math.max(0, Number(body.signed_deals ?? 0));
-          const ctr = impressions > 0 ? Math.round((10000 * views) / impressions) / 100 : 0;
+          const hasExplicitCtr = body.cover_ctr_pct !== undefined && body.cover_ctr_pct !== null && Number.isFinite(Number(body.cover_ctr_pct)) && Number(body.cover_ctr_pct) >= 0;
+          const ctr = hasExplicitCtr
+            ? Math.round(Number(body.cover_ctr_pct) * 100) / 100
+            : (impressions > 0 ? Math.round((10000 * views) / impressions) / 100 : 0);
+          const hasExplicitIr = body.interaction_rate_pct !== undefined && body.interaction_rate_pct !== null && Number.isFinite(Number(body.interaction_rate_pct)) && Number(body.interaction_rate_pct) >= 0;
+          const interaction_rate_pct = hasExplicitIr
+            ? Math.round(Number(body.interaction_rate_pct) * 100) / 100
+            : (views > 0 ? Math.round((10000 * (likes + comments + saves + shares + citations)) / views) / 100 : 0);
           const nextStatus = impressions > 0 ? "published" : existing.publish_status;
 
           await env.DB.prepare(
             `UPDATE posts SET
-               impressions = ?, views = ?, cover_ctr_pct = ?, comments = ?, saves = ?,
+               impressions = ?, views = ?, cover_ctr_pct = ?, interaction_rate_pct = ?,
+               likes = ?, comments = ?, saves = ?, shares = ?, citations = ?,
+               avg_view_sec = ?, new_followers = ?,
                dm_leads = ?, wechat_adds = ?, signed_deals = ?,
                ad_boost_candidate = COALESCE(?, ad_boost_candidate),
                publish_status = ?, updated_at = ?
              WHERE post_id = ?`
           )
             .bind(
-              impressions, views, ctr, comments, saves,
+              impressions, views, ctr, interaction_rate_pct,
+              likes, comments, saves, shares, citations,
+              avg_view_sec, new_followers,
               dm_leads, wechat_adds, signed_deals,
               body.ad_boost_candidate ?? null,
               nextStatus, nowIso(), postId
             )
             .run();
-          console.log(JSON.stringify({ event: "post_metrics_updated", postId, impressions, views, ctr, via: auth.via }));
-          return Response.json({ ok: true, post_id: postId, cover_ctr_pct: ctr, publish_status: nextStatus });
+          console.log(JSON.stringify({ event: "post_metrics_updated", postId, impressions, views, ctr, interaction_rate_pct, via: auth.via }));
+          return Response.json({ ok: true, post_id: postId, cover_ctr_pct: ctr, interaction_rate_pct, publish_status: nextStatus });
         }
 
         // POST /api/posts (AI pushes newly generated post)
@@ -141,13 +164,14 @@ export default {
           if (!postId || !pubDate || !title) return jsonErr("缺少必填字段 post_id / publish_date / cover_title");
           const st = b.publish_status === "published" ? "published" : "missed";
           await env.DB.prepare(
-            `INSERT INTO posts (
+               `INSERT INTO posts (
                post_id, publish_date, track, publish_status, account, ab_sprint, ab_pair_id, variant,
                cluster_focus, cover_title, archetype, source_track, cluster_id, primary_keyword,
                regions_json, segment, search_phase, audience_group, commercial_tier,
-               impressions, views, cover_ctr_pct, comments, saves, dm_leads, wechat_adds, signed_deals,
+               impressions, views, cover_ctr_pct, interaction_rate_pct, likes, comments, saves, shares, citations,
+               avg_view_sec, new_followers, dm_leads, wechat_adds, signed_deals,
                ad_boost_candidate, status_and_diagnosis, updated_at
-             ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+             ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
              ON CONFLICT(post_id) DO UPDATE SET
                publish_date=excluded.publish_date, track=excluded.track, cover_title=excluded.cover_title,
                archetype=excluded.archetype, cluster_id=excluded.cluster_id, primary_keyword=excluded.primary_keyword,
@@ -164,8 +188,10 @@ export default {
               String(b.search_phase || "P2_selection"), String(b.audience_group || "m_pragmatic_gpa"),
               String(b.commercial_tier || "tier_a_cash_cow"),
               Number(b.impressions || 0), Number(b.views || 0), Number(b.cover_ctr_pct || 0),
-              Number(b.comments || 0), Number(b.saves || 0), Number(b.dm_leads || 0),
-              Number(b.wechat_adds || 0), Number(b.signed_deals || 0),
+              Number(b.interaction_rate_pct || 0), Number(b.likes || 0), Number(b.comments || 0),
+              Number(b.saves || 0), Number(b.shares || 0), Number(b.citations || 0),
+              Number(b.avg_view_sec || 0), Number(b.new_followers || 0),
+              Number(b.dm_leads || 0), Number(b.wechat_adds || 0), Number(b.signed_deals || 0),
               String(b.ad_boost_candidate || ""), String(b.status_and_diagnosis || ""), nowIso()
             )
             .run();

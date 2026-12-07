@@ -81,11 +81,18 @@ def main() -> None:
     sprint_posts = []
     awaiting_metrics = []
     missed_posts = []
+    pub_total = 0
+    p3_pub = 0
     if os.path.exists(master_path):
         with open(master_path, encoding="utf-8") as f:
             for row in csv.DictReader(f):
-                if (row.get("publish_status") or "").strip().lower() == "missed":
+                st = (row.get("publish_status") or "").strip().lower()
+                if st == "missed":
                     missed_posts.append(row["post_id"])
+                else:
+                    pub_total += 1
+                    if (row.get("search_phase") or "").strip() == "P3_agency_vet":
+                        p3_pub += 1
                 if row.get("ab_sprint") == "Sprint1_Cover_Test":
                     sprint_posts.append(f"{row['post_id']}({row.get('ab_pair_id')}:{row.get('variant')})")
                     if int(row.get("impressions") or 0) == 0:
@@ -111,11 +118,17 @@ def main() -> None:
 
     pool_note = _topic_pool_summary(today)
     missed_note = f" Missed (generated but unposted): {len(missed_posts)} ({', '.join(missed_posts)})." if missed_posts else ""
+    p3_note = ""
+    if p3_pub == 0:
+        if pub_total >= 35:
+            p3_note = f" REMINDER: {pub_total} published posts with 0 P3_agency_vet — time to pin & publish P3 trust posts!"
+        else:
+            p3_note = f" P3_milestone={pub_total}/35."
     msg = (
         f"[Daxi Session Status] Sprint 1 authored: {len(sprint_posts)} posts ({', '.join(sprint_posts)}). "
         f"Awaiting T+48h metrics: {len(awaiting_metrics)} ({', '.join(awaiting_metrics) or 'none'}). "
         f"Facts >=75d old in knowledge/facts_2026.md: {', '.join(stale_facts) or 'none'}."
-        f"{cloud_note}{missed_note}{pool_note}"
+        f"{cloud_note}{missed_note}{p3_note}{pool_note}"
     )
     print(json.dumps({"injectSteps": [{"systemMessage": {"systemMessage": msg}}]}, ensure_ascii=False))
 

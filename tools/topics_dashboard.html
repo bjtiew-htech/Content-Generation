@@ -571,6 +571,9 @@
     .login-title { font-size: 17px; font-weight: 700; color: var(--text); }
     .login-err { font-size: 12px; color: var(--rose); font-weight: 600; min-height: 16px; }
     .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .modal-grid > *, .modal-grid-3 > * { min-width: 0; }
+    .modal-section-title { font-size: 11.5px; font-weight: 700; color: var(--heading-highlight); margin-top: 2px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
 
     /* Responsive Desktop Overrides */
     @media (min-width: 480px) {
@@ -702,6 +705,8 @@
     <section class="tab-panel active" id="tab-daily">
       <!-- T+48h 待录数据提醒条 -->
       <div class="sync-bridge-bar" id="pendingMetricsBanner" style="display:none;"></div>
+      <!-- P3 满 35 篇提醒条 -->
+      <div class="sync-bridge-bar" id="p3MilestoneBanner" style="display:none;"></div>
 
       <!-- 今日推荐双帖 -->
       <div class="card">
@@ -728,6 +733,7 @@
           <div class="card-sub" id="planMeta"></div>
         </div>
         <div class="trajectory-grid" id="trajectoryGrid"></div>
+        <div class="card-sub" id="p3MilestoneNote" style="display:none;padding-top:6px;border-top:1px dashed var(--border);"></div>
       </div>
 
       <!-- 系统闭环说明（折叠收纳） -->
@@ -1167,7 +1173,7 @@
 
   <!-- 历史帖子数据录入弹窗（云端模式） -->
   <div class="modal-backdrop" id="metricsModal">
-    <form class="modal-card" id="metricsForm">
+    <form class="modal-card" id="metricsForm" style="max-width:500px;">
       <div class="card-hdr">
         <div>
           <div class="card-title" id="metricsModalTitle">录入数据</div>
@@ -1175,18 +1181,36 @@
         </div>
         <button class="btn sm" id="metricsCancelBtn" type="button">✕ 关闭</button>
       </div>
-      <div class="modal-grid">
+      <div class="modal-section-title">1. 流量转化</div>
+      <div class="modal-grid-3">
         <label class="field">曝光量<input type="number" id="mImpressions" min="0" value="0"></label>
         <label class="field">观看数<input type="number" id="mViews" min="0" value="0"></label>
+        <label class="field">点击率 %<input type="number" id="mCtr" min="0" step="0.01" value="0"></label>
+      </div>
+      <div class="modal-section-title">2. 互动表现</div>
+      <div class="modal-grid-3">
+        <label class="field">互动率 %<input type="number" id="mInteractRate" min="0" step="0.01" value="0"></label>
+        <label class="field">点赞数<input type="number" id="mLikes" min="0" value="0"></label>
         <label class="field">评论数<input type="number" id="mComments" min="0" value="0"></label>
         <label class="field">收藏数<input type="number" id="mSaves" min="0" value="0"></label>
+        <label class="field">被引用数<input type="number" id="mCitations" min="0" value="0"></label>
+        <label class="field">分享数<input type="number" id="mShares" min="0" value="0"></label>
+      </div>
+      <div class="modal-section-title">3. 内容深度</div>
+      <div class="modal-grid">
+        <label class="field">平均观看时长 (秒)<input type="number" id="mAvgViewSec" min="0" step="0.1" value="0"></label>
+        <label class="field">涨粉数<input type="number" id="mNewFollowers" min="0" value="0"></label>
+      </div>
+      <div class="modal-section-title">4. 商业转化（大熙自有）</div>
+      <div class="modal-grid-3">
         <label class="field">私信线索<input type="number" id="mDmLeads" min="0" value="0"></label>
         <label class="field">加微人数<input type="number" id="mWechatAdds" min="0" value="0"></label>
         <label class="field">签约成单<input type="number" id="mSignedDeals" min="0" value="0"></label>
       </div>
-      <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
         <button class="btn sm" id="metricsCloseBtn" type="button">取消</button>
-        <button class="btn sm primary" id="metricsSaveBtn" type="submit">保存至云端数据库</button>
+        <button class="btn sm" id="metricsSaveBtn" type="submit">保存</button>
+        <button class="btn sm primary" id="metricsSaveNextBtn" type="button" style="display:none;">保存并录下一篇</button>
       </div>
     </form>
   </div>
@@ -1933,8 +1957,58 @@
         document.getElementById("jumpPendingMetricsBtn").onclick = openPendingMetricsQueue;
       }
 
+      function formatPostMetricsHtml(p) {
+        if (Number(p?.impressions || 0) <= 0) return "";
+        const ir = Number(p.interaction_rate_pct || 0);
+        const line1 = `曝光 ${p.impressions} · 观看 ${p.views || 0} · CTR ${p.cover_ctr_pct}%${ir > 0 ? ` · 互动 ${ir}%` : ""}`;
+        const parts2 = [`赞${p.likes || 0} 藏${p.saves || 0} 评${p.comments || 0} 转${p.shares || 0}`];
+        if (Number(p.citations || 0) > 0) parts2[0] += ` 引${p.citations}`;
+        if (Number(p.avg_view_sec || 0) > 0) parts2.push(`${p.avg_view_sec}s`);
+        if (Number(p.new_followers || 0) > 0) parts2.push(`涨粉+${p.new_followers}`);
+        if (Number(p.dm_leads || 0) > 0) parts2.push(`私信${p.dm_leads}`);
+        return `<div>${line1}</div><div class="card-sub">${parts2.join(" · ")}</div>`;
+      }
+
+      function renderP3MilestoneReminder() {
+        const banner = document.getElementById("p3MilestoneBanner");
+        const note = document.getElementById("p3MilestoneNote");
+        if (!banner || !note) return;
+        const pubPosts = (DATA?.history || []).filter(p => getEffectivePostStatus(p) === "published");
+        const pubTotal = pubPosts.length;
+        const p3Pub = pubPosts.filter(p => p.search_phase === "P3_agency_vet").length;
+        if (p3Pub === 0 && pubTotal >= 35) {
+          banner.style.display = "flex";
+          banner.innerHTML = `
+            <div style="font-size:12px;line-height:1.5;">
+              <b>已发满 <span class="mono">${pubTotal}</span> 篇，但「P3 决策选中介」仍为 0 篇</b>
+              <div class="card-sub" style="margin-top:2px;">主页厚度已足够，建议现在开始穿插 P3 信任转化帖，把收藏流量转成真实咨询。</div>
+            </div>
+            <button type="button" class="btn sm primary" id="jumpP3TopicsBtn">去选题库挑 P3 置顶</button>
+          `;
+          document.getElementById("jumpP3TopicsBtn").onclick = () => {
+            document.getElementById("fPhase").value = "P3_agency_vet";
+            state.pages.pool = 1;
+            renderDynamicViews();
+            switchToTab("bank");
+          };
+          note.style.display = "none";
+          note.textContent = "";
+        } else if (p3Pub === 0) {
+          banner.style.display = "none";
+          banner.innerHTML = "";
+          note.style.display = "block";
+          note.textContent = `P3 决策选中介提醒已设：当前已发 ${pubTotal} / 35 篇（满 35 篇将自动在顶部高亮提醒穿插 P3 信任帖）`;
+        } else {
+          banner.style.display = "none";
+          banner.innerHTML = "";
+          note.style.display = "none";
+          note.textContent = "";
+        }
+      }
+
       function renderDailyTab(res01, res02) {
         renderPendingMetricsBanner();
+        renderP3MilestoneReminder();
         const heroes = [
           { label: "午间 12:30 · 本申硕专栏", tr: "01", item: res01.ranked[0], genPost: findGeneratedPostForDate(state.simDate, "01") },
           { label: "晚间 20:00 · 高申本与家长专栏", tr: "02", item: res02.ranked[0], genPost: findGeneratedPostForDate(state.simDate, "02") },
@@ -1965,9 +2039,7 @@
             const eff = getEffectivePostStatus(p);
             const clName = CLUSTER_MAP[p.cluster_id]?.name || "默认合集";
             const linkedTopic = (DATA.topics || []).find(t => t.consumed_by === p.post_id);
-            const metrics = p.impressions > 0
-              ? `曝光 ${p.impressions} · CTR ${p.cover_ctr_pct}%${p.dm_leads > 0 ? ` · 私信 ${p.dm_leads}` : ""}`
-              : "待录入数据";
+            const metricsHtml = p.impressions > 0 ? formatPostMetricsHtml(p) : "<div>待录入数据</div>";
             const winBadges = getPostWinBadges(p);
             const tmrw = plan.schedule[0]?.slots[h.tr];
             const nextNote = tmrw
@@ -1999,7 +2071,7 @@
                 </div>
                 ${linkedTopic?.angle_hook ? `<div style="font-size:12px;color:var(--text-secondary);"><b>切入角度：</b>${linkedTopic.angle_hook}</div>` : ""}
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--border);">
-                  <span class="mono" style="font-size:11.5px;color:var(--text-secondary);">${metrics}</span>
+                  <div class="mono" style="font-size:11.5px;color:var(--text-secondary);">${metricsHtml}</div>
                   ${IS_CLOUD ? `<button type="button" class="btn sm" data-edit-metrics="${p.post_id}">录入数据</button>` : ""}
                 </div>
                 <div class="card-sub" style="padding-top:4px;border-top:1px dashed var(--border);">${nextNote}</div>
@@ -2385,6 +2457,7 @@
             });
             post.publish_status = nextStatus;
             renderPendingMetricsBanner();
+            renderP3MilestoneReminder();
             renderHistoryTab();
             renderInsightTab();
             showToast(`${postId} 已更新为「${nextStatus === "missed" ? "未发（计入漏发）" : "已发"}」并存入云库`);
@@ -2398,6 +2471,7 @@
         else postOverrides[postId] = nextStatus;
         localStorage.setItem(OVERRIDES_KEY, JSON.stringify(postOverrides));
         renderPendingMetricsBanner();
+        renderP3MilestoneReminder();
         renderHistoryTab();
         renderInsightTab();
       }
@@ -3146,9 +3220,9 @@
           const base = p.publish_status || "published";
           const unsynced = !IS_CLOUD && (eff !== base);
           const isOverdue48h = eff === "published" && Number(p.impressions || 0) === 0 && Boolean(p.publish_date && refDate && diffDays(refDate, p.publish_date) >= 2);
-          const metrics = p.impressions > 0
-            ? `曝光 ${p.impressions} · CTR ${p.cover_ctr_pct}%${p.dm_leads > 0 ? ` · 私信 ${p.dm_leads}` : ""}`
-            : `待录入数据${isOverdue48h ? ` <span class="pill pill-expired">满48h待录</span>` : ""}`;
+          const metricsHtml = p.impressions > 0
+            ? formatPostMetricsHtml(p)
+            : `<div>待录入数据${isOverdue48h ? ` <span class="pill pill-expired">满48h待录</span>` : ""}</div>`;
           const winBadges = getPostWinBadges(p);
           return `
             <tr style="cursor:default;">
@@ -3164,8 +3238,8 @@
                   ${winBadges}
                 </div>
               </td>
-              <td class="mono td-metrics" style="font-size:11.5px;color:var(--text-secondary);white-space:nowrap;">
-                <div>${metrics}</div>
+              <td class="mono td-metrics" style="font-size:11.5px;color:var(--text-secondary);">
+                <div style="min-width:0;">${metricsHtml}</div>
                 ${IS_CLOUD ? `<button type="button" class="btn sm" data-edit-metrics="${p.post_id}" style="margin-top:4px;">录入数据</button>` : ""}
               </td>
               <td class="td-status" style="white-space:nowrap;">
@@ -3190,19 +3264,62 @@
         });
       }
 
+      let metricsCtrTouched = false;
+      let metricsIrTouched = false;
+
+      function getNextPendingMetricsPostId(excludePostId) {
+        const overdue = getPendingMetricsPosts(true)
+          .filter(p => p.post_id !== excludePostId)
+          .sort((a, b) => b.publish_date.localeCompare(a.publish_date) || b.post_id.localeCompare(a.post_id));
+        if (overdue.length) return overdue[0].post_id;
+        const rest = getPendingMetricsPosts(false)
+          .filter(p => p.post_id !== excludePostId)
+          .sort((a, b) => b.publish_date.localeCompare(a.publish_date) || b.post_id.localeCompare(a.post_id));
+        return rest.length ? rest[0].post_id : null;
+      }
+
+      function recalcMetricsRates() {
+        const imp = Number(document.getElementById("mImpressions").value || 0);
+        const views = Number(document.getElementById("mViews").value || 0);
+        if (!metricsCtrTouched) {
+          document.getElementById("mCtr").value = imp > 0 ? ((views / imp) * 100).toFixed(2) : "0";
+        }
+        if (!metricsIrTouched) {
+          const eng =
+            Number(document.getElementById("mLikes").value || 0) +
+            Number(document.getElementById("mComments").value || 0) +
+            Number(document.getElementById("mSaves").value || 0) +
+            Number(document.getElementById("mShares").value || 0) +
+            Number(document.getElementById("mCitations").value || 0);
+          document.getElementById("mInteractRate").value = views > 0 ? ((eng / views) * 100).toFixed(2) : "0";
+        }
+      }
+
       function openMetricsModal(postId) {
         const p = (DATA.history || []).find(x => x.post_id === postId);
         if (!p) return;
         editingMetricsPostId = postId;
+        metricsCtrTouched = Number(p.cover_ctr_pct || 0) > 0;
+        metricsIrTouched = Number(p.interaction_rate_pct || 0) > 0;
         document.getElementById("metricsModalTitle").textContent = `录入数据 · ${p.post_id}`;
         document.getElementById("metricsModalSub").textContent = p.cover_title || "";
         document.getElementById("mImpressions").value = Number(p.impressions || 0);
         document.getElementById("mViews").value = Number(p.views || 0);
+        document.getElementById("mCtr").value = Number(p.cover_ctr_pct || 0);
+        document.getElementById("mInteractRate").value = Number(p.interaction_rate_pct || 0);
+        document.getElementById("mLikes").value = Number(p.likes || 0);
         document.getElementById("mComments").value = Number(p.comments || 0);
         document.getElementById("mSaves").value = Number(p.saves || 0);
+        document.getElementById("mCitations").value = Number(p.citations || 0);
+        document.getElementById("mShares").value = Number(p.shares || 0);
+        document.getElementById("mAvgViewSec").value = Number(p.avg_view_sec || 0);
+        document.getElementById("mNewFollowers").value = Number(p.new_followers || 0);
         document.getElementById("mDmLeads").value = Number(p.dm_leads || 0);
         document.getElementById("mWechatAdds").value = Number(p.wechat_adds || 0);
         document.getElementById("mSignedDeals").value = Number(p.signed_deals || 0);
+        const nextBtn = document.getElementById("metricsSaveNextBtn");
+        const hasNext = Boolean(getNextPendingMetricsPostId(postId));
+        nextBtn.style.display = IS_CLOUD && hasNext ? "inline-flex" : "none";
         document.getElementById("metricsModal").classList.add("open");
       }
 
@@ -3211,22 +3328,24 @@
           const items = posts.filter(p => accessor(p) === k);
           const count = items.length;
           if (!count) {
-            return `<tr><td style="text-align:left;"><span class="pill ${pillMap[k] || ""}">${labelMap[k] || k}</span></td><td class="mono" style="color:var(--muted);">0</td><td class="mono" style="color:var(--muted);">-</td><td class="mono" style="color:var(--muted);">-</td><td class="mono" style="color:var(--muted);">-</td><td class="mono" style="color:var(--muted);">-</td></tr>`;
+            return `<tr><td style="text-align:left;"><span class="pill ${pillMap[k] || ""}">${labelMap[k] || k}</span></td><td class="mono" style="color:var(--muted);">0</td><td class="mono" style="color:var(--muted);">-</td><td class="mono" style="color:var(--muted);">-</td><td class="mono" style="color:var(--muted);">-</td><td class="mono" style="color:var(--muted);">-</td><td class="mono" style="color:var(--muted);">-</td><td class="mono" style="color:var(--muted);">-</td></tr>`;
           }
           const avgImp = Math.round(items.reduce((s, p) => s + Number(p.impressions || 0), 0) / count);
           const avgCtr = (items.reduce((s, p) => s + Number(p.cover_ctr_pct || 0), 0) / count).toFixed(1);
+          const avgIr = (items.reduce((s, p) => s + Number(p.interaction_rate_pct || 0), 0) / count).toFixed(1);
+          const avgSec = (items.reduce((s, p) => s + Number(p.avg_view_sec || 0), 0) / count).toFixed(1);
           const sumSaves = items.reduce((s, p) => s + Number(p.saves || 0), 0);
           const sumDm = items.reduce((s, p) => s + Number(p.dm_leads || 0), 0);
           const sumDeals = items.reduce((s, p) => s + Number(p.signed_deals || 0), 0);
           const ctrColor = Number(avgCtr) >= 14 ? "var(--green)" : "var(--text)";
-          return `<tr><td style="text-align:left;"><span class="pill ${pillMap[k] || ""}">${labelMap[k] || k}</span></td><td class="mono">${count}</td><td class="mono" style="color:var(--sky);font-weight:600;">${avgImp}</td><td class="mono" style="color:${ctrColor};font-weight:600;">${avgCtr}%</td><td class="mono">${sumSaves}</td><td class="mono">${sumDm} / ${sumDeals}</td></tr>`;
+          return `<tr><td style="text-align:left;"><span class="pill ${pillMap[k] || ""}">${labelMap[k] || k}</span></td><td class="mono">${count}</td><td class="mono" style="color:var(--sky);font-weight:600;">${avgImp}</td><td class="mono" style="color:${ctrColor};font-weight:600;">${avgCtr}%</td><td class="mono">${avgIr}%</td><td class="mono">${avgSec}s</td><td class="mono">${sumSaves}</td><td class="mono">${sumDm} / ${sumDeals}</td></tr>`;
         }).join("");
         return `
           <div class="perf-subcard">
             <div style="font-size:12.5px;font-weight:600;color:var(--heading-highlight);">${title}</div>
             <div class="heat-scroll">
               <table class="heat-table perf-table">
-                <thead><tr><th>分类</th><th>篇数</th><th>均曝光</th><th>均CTR</th><th>总收藏</th><th>私信/签约</th></tr></thead>
+                <thead><tr><th>分类</th><th>篇数</th><th>均曝光</th><th>均CTR</th><th>均互动</th><th>均时长</th><th>总收藏</th><th>私信/签约</th></tr></thead>
                 <tbody>${rows}</tbody>
               </table>
             </div>
@@ -3629,29 +3748,54 @@
 
           document.getElementById("metricsCancelBtn").onclick = () => document.getElementById("metricsModal").classList.remove("open");
           document.getElementById("metricsCloseBtn").onclick = () => document.getElementById("metricsModal").classList.remove("open");
-          document.getElementById("metricsForm").onsubmit = async (e) => {
-            e.preventDefault();
+          document.getElementById("mCtr").addEventListener("input", () => { metricsCtrTouched = true; });
+          document.getElementById("mInteractRate").addEventListener("input", () => { metricsIrTouched = true; });
+          ["mImpressions", "mViews", "mLikes", "mComments", "mSaves", "mCitations", "mShares"].forEach(id => {
+            document.getElementById(id).addEventListener("input", recalcMetricsRates);
+          });
+
+          async function saveCurrentMetrics(goNext = false) {
             if (!editingMetricsPostId || !IS_CLOUD) return;
+            const savedId = editingMetricsPostId;
             try {
-              await apiFetch(`/api/posts/${encodeURIComponent(editingMetricsPostId)}/metrics`, {
+              await apiFetch(`/api/posts/${encodeURIComponent(savedId)}/metrics`, {
                 method: "PATCH",
                 body: JSON.stringify({
                   impressions: Number(document.getElementById("mImpressions").value || 0),
                   views: Number(document.getElementById("mViews").value || 0),
+                  cover_ctr_pct: Number(document.getElementById("mCtr").value || 0),
+                  interaction_rate_pct: Number(document.getElementById("mInteractRate").value || 0),
+                  likes: Number(document.getElementById("mLikes").value || 0),
                   comments: Number(document.getElementById("mComments").value || 0),
                   saves: Number(document.getElementById("mSaves").value || 0),
+                  citations: Number(document.getElementById("mCitations").value || 0),
+                  shares: Number(document.getElementById("mShares").value || 0),
+                  avg_view_sec: Number(document.getElementById("mAvgViewSec").value || 0),
+                  new_followers: Number(document.getElementById("mNewFollowers").value || 0),
                   dm_leads: Number(document.getElementById("mDmLeads").value || 0),
                   wechat_adds: Number(document.getElementById("mWechatAdds").value || 0),
                   signed_deals: Number(document.getElementById("mSignedDeals").value || 0),
                 }),
               });
-              document.getElementById("metricsModal").classList.remove("open");
               await refreshFromCloud();
-              showToast(`已保存 ${editingMetricsPostId} 数据至云端数据库`);
+              const nextId = goNext ? getNextPendingMetricsPostId(savedId) : null;
+              if (nextId) {
+                openMetricsModal(nextId);
+                showToast(`已保存 ${savedId}，继续录入 ${nextId}`);
+              } else {
+                document.getElementById("metricsModal").classList.remove("open");
+                showToast(`已保存 ${savedId} 数据至云端数据库`);
+              }
             } catch (err) {
               showToast(`保存失败：${err.message}`);
             }
+          }
+
+          document.getElementById("metricsForm").onsubmit = async (e) => {
+            e.preventDefault();
+            await saveCurrentMetrics(false);
           };
+          document.getElementById("metricsSaveNextBtn").onclick = () => saveCurrentMetrics(true);
 
           document.getElementById("simTrack01").onclick = () => {
             state.simTrack = "01"; state.pages.rank = 1; state.pages.filtered = 1; document.getElementById("simTrack01").classList.add("active"); document.getElementById("simTrack02").classList.remove("active"); renderDynamicViews();

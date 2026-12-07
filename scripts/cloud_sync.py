@@ -148,7 +148,8 @@ def generate_seed_sql(out_path: str) -> dict:
                     "post_id, publish_date, track, publish_status, account, ab_sprint, ab_pair_id, variant, "
                     "cluster_focus, cover_title, archetype, source_track, cluster_id, primary_keyword, "
                     "regions_json, segment, search_phase, audience_group, commercial_tier, "
-                    "impressions, views, cover_ctr_pct, comments, saves, dm_leads, wechat_adds, signed_deals, "
+                    "impressions, views, cover_ctr_pct, interaction_rate_pct, likes, comments, saves, shares, citations, "
+                    "avg_view_sec, new_followers, dm_leads, wechat_adds, signed_deals, "
                     "ad_boost_candidate, status_and_diagnosis, updated_at) VALUES ("
                     f"{_sql_val(pid)}, {_sql_val(pub)}, {_sql_val(tr)}, {_sql_val(st)}, "
                     f"{_sql_val((row.get('account') or 'daxi_main').strip())}, "
@@ -167,8 +168,11 @@ def generate_seed_sql(out_path: str) -> dict:
                     f"{_sql_val(aud)}, "
                     f"{_sql_val((row.get('commercial_tier') or 'tier_a_cash_cow').strip())}, "
                     f"{int(row.get('impressions') or 0)}, {int(row.get('views') or 0)}, "
-                    f"{float(row.get('cover_ctr_pct') or 0.0)}, {int(row.get('comments') or 0)}, "
-                    f"{int(row.get('saves') or 0)}, {int(row.get('dm_leads') or 0)}, "
+                    f"{float(row.get('cover_ctr_pct') or 0.0)}, {float(row.get('interaction_rate_pct') or 0.0)}, "
+                    f"{int(row.get('likes') or 0)}, {int(row.get('comments') or 0)}, "
+                    f"{int(row.get('saves') or 0)}, {int(row.get('shares') or 0)}, {int(row.get('citations') or 0)}, "
+                    f"{float(row.get('avg_view_sec') or 0.0)}, {int(row.get('new_followers') or 0)}, "
+                    f"{int(row.get('dm_leads') or 0)}, "
                     f"{int(row.get('wechat_adds') or 0)}, {int(row.get('signed_deals') or 0)}, "
                     f"{_sql_val((row.get('ad_boost_candidate') or '').strip())}, "
                     f"{_sql_val((row.get('status_and_diagnosis') or '').strip())}, {_sql_val(ts)});"
@@ -247,13 +251,16 @@ def generate_seed_sql(out_path: str) -> dict:
     }
 
 
-_INT_SYNC_FIELDS = {"impressions", "views", "comments", "saves", "dm_leads", "wechat_adds", "signed_deals"}
+_INT_SYNC_FIELDS = {
+    "impressions", "views", "likes", "comments", "saves", "shares", "citations",
+    "new_followers", "dm_leads", "wechat_adds", "signed_deals",
+}
 
 
 def _field_differs(key: str, old_val, new_val) -> bool:
     if key in _INT_SYNC_FIELDS:
         return int(float(old_val or 0)) != int(float(new_val or 0))
-    if key == "cover_ctr_pct":
+    if key in {"cover_ctr_pct", "interaction_rate_pct", "avg_view_sec"}:
         return round(float(old_val or 0.0), 4) != round(float(new_val or 0.0), 4)
     return str(old_val or "").strip() != str(new_val or "").strip()
 
@@ -275,9 +282,10 @@ def pull_from_cloud(
         fields = list(reader.fieldnames or [])
         rows = list(reader)
     csv_changed = False
-    if "publish_status" not in fields:
-        fields.append("publish_status")
-        csv_changed = True
+    for extra_col in ("publish_status", "citations"):
+        if extra_col not in fields:
+            fields.append(extra_col)
+            csv_changed = True
 
     updated_posts = 0
     for r in rows:
@@ -285,7 +293,12 @@ def pull_from_cloud(
         cp = cloud_by_id.get(pid)
         if not cp:
             continue
-        for k in ("publish_status", "impressions", "views", "cover_ctr_pct", "comments", "saves", "dm_leads", "wechat_adds", "signed_deals", "ad_boost_candidate"):
+        for k in (
+            "publish_status", "impressions", "views", "cover_ctr_pct",
+            "interaction_rate_pct", "likes", "comments", "saves", "shares", "citations",
+            "avg_view_sec", "new_followers", "dm_leads", "wechat_adds", "signed_deals",
+            "ad_boost_candidate",
+        ):
             if k in fields and k in cp and _field_differs(k, r.get(k), cp.get(k)):
                 r[k] = cp[k]
                 csv_changed = True
@@ -362,8 +375,14 @@ def push_post(base_url: str, token: str, post_id: str, publish_status: str, topi
         "impressions": int(row.get("impressions") or 0),
         "views": int(row.get("views") or 0),
         "cover_ctr_pct": float(row.get("cover_ctr_pct") or 0.0),
+        "interaction_rate_pct": float(row.get("interaction_rate_pct") or 0.0),
+        "likes": int(row.get("likes") or 0),
         "comments": int(row.get("comments") or 0),
         "saves": int(row.get("saves") or 0),
+        "shares": int(row.get("shares") or 0),
+        "citations": int(row.get("citations") or 0),
+        "avg_view_sec": float(row.get("avg_view_sec") or 0.0),
+        "new_followers": int(row.get("new_followers") or 0),
         "dm_leads": int(row.get("dm_leads") or 0),
         "wechat_adds": int(row.get("wechat_adds") or 0),
         "signed_deals": int(row.get("signed_deals") or 0),
