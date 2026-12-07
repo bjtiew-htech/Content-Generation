@@ -1,0 +1,96 @@
+{
+  "_doc": "大熙教育长文（官网 Blog + 知乎）唯一机器规则源。preflight_article.py / publish_article_gate.py 只从这里读取。",
+  "blog": {
+    "required_frontmatter": [
+      "title",
+      "slug",
+      "date",
+      "locale",
+      "section",
+      "status",
+      "category",
+      "tags",
+      "summary"
+    ],
+    "allowed_sections": ["insights", "tips"],
+    "allowed_locales": ["zh"],
+    "allowed_statuses": ["Draft"],
+    "title_max_chars": 60,
+    "summary_min_chars": 40,
+    "summary_max_chars": 180,
+    "slug_pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+    "body_min_chars": 1800,
+    "body_max_chars": 6000,
+    "require_tldr": true,
+    "require_markdown_table": true,
+    "require_faq": true,
+    "faq_min_questions": 2
+  },
+  "zhihu": {
+    "body_min_chars": 1500,
+    "body_max_chars": 5500,
+    "require_opening_diff": true,
+    "opening_diff_chars": 150,
+    "forbid_external_links": true
+  },
+  "banned_words": {
+    "brand_legacy": ["EliteWorld", "Elite World", "eliteworld"],
+    "absolute": [
+      "第一",
+      "唯一",
+      "最牛",
+      "最强",
+      "顶级",
+      "顶尖",
+      "国家级",
+      "世界级",
+      "金牌",
+      "独家",
+      "首选",
+      "100%",
+      "保录",
+      "包过",
+      "稳录",
+      "内部渠道",
+      "内部名额"
+    ],
+    "zhihu_throttle": [
+      "私信",
+      "私聊",
+      "后台滴滴",
+      "加微信",
+      "加V",
+      "VX",
+      "扫码",
+      "二维码",
+      "免费领",
+      "点击预约",
+      "私戳"
+    ]
+  },
+  "fact_traceability": {
+    "enforce_qs_ranks": true,
+    "fact_freshness_max_days": 90
+  },
+  "required_files": {
+    "preflight": ["01_brief.md", "02_fact_sheet.md", "blog.md", "zhihu.md"],
+    "publish": [
+      "01_brief.md",
+      "02_fact_sheet.md",
+      "blog.md",
+      "zhihu.md",
+      "04_preflight_report.json",
+      "critic_audit.md"
+    ]
+  },
+  "export": {
+    "icloud_ready_dir": "~/Library/Mobile Documents/com~apple~CloudDocs/Articles_Ready",
+    "notion_mode": "plugin",
+    "notion_default_status": "Draft"
+  },
+  "critic": {
+    "transcript_root": "~/.gemini/antigravity/brain",
+    "transcript_relpath": ".system_generated/logs/transcript.jsonl",
+    "required_markers": ["VERDICT: APPROVED", "AUDITED_HASH: "]
+  }
+}

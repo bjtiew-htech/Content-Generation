@@ -22,14 +22,23 @@ def main() -> None:
 
     now = time.time()
     failing = []
-    for path in glob.glob(os.path.join(REPO_ROOT, "xhs", "posts", "*", "04_preflight_report.json")):
-        try:
-            if now - os.path.getmtime(path) <= 600:
-                data = json.load(open(path, encoding="utf-8"))
-                if data.get("status") == "FAIL":
-                    failing.append(data.get("post_id") or os.path.basename(os.path.dirname(path)))
-        except Exception:
-            continue
+    report_globs = (
+        os.path.join(REPO_ROOT, "xhs", "posts", "*", "04_preflight_report.json"),
+        os.path.join(REPO_ROOT, "articles", "posts", "*", "04_preflight_report.json"),
+    )
+    for pattern in report_globs:
+        for path in glob.glob(pattern):
+            try:
+                if now - os.path.getmtime(path) <= 600:
+                    data = json.load(open(path, encoding="utf-8"))
+                    if data.get("status") == "FAIL":
+                        failing.append(
+                            data.get("post_id")
+                            or data.get("article_id")
+                            or os.path.basename(os.path.dirname(path))
+                        )
+            except Exception:
+                continue
 
     if failing:
         print(
