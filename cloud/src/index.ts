@@ -40,7 +40,10 @@ function sanitizeFanShare(raw: unknown): Record<string, number> {
     const val = obj[k];
     if (val === undefined || val === null || val === "") continue;
     const num = Number(val);
-    if (Number.isFinite(num) && num >= 0 && num <= 100) {
+    if (!Number.isFinite(num) || num < 0) continue;
+    if (k === "avg_view_sec") {
+      out[k] = Math.round(num * 10) / 10;
+    } else if (num <= 100) {
       out[k] = Math.round(num * 100) / 100;
     }
   }

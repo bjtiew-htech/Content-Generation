@@ -1208,7 +1208,7 @@
         <label class="field">签约成单<input type="number" id="mSignedDeals" min="0" value="0"></label>
       </div>
       <details id="metricsFanShareDetails" style="border:1px solid var(--border);border-radius:10px;padding:9px 11px;background:var(--surface-soft);">
-        <summary id="metricsFanShareSummary" style="font-size:12px;">展开录入各项「粉丝占比 %」（选填 · 10 项，不含涨粉数）</summary>
+        <summary id="metricsFanShareSummary" style="font-size:12px;">展开录入各项「粉丝细分数据」（9项占比% + 粉丝时长秒，不含涨粉数）</summary>
         <div class="modal-grid-3" style="margin-top:9px;">
           <label class="field">曝光粉丝%<input type="number" id="mFsImpressions" min="0" max="100" step="0.01" placeholder="选填"></label>
           <label class="field">观看粉丝%<input type="number" id="mFsViews" min="0" max="100" step="0.01" placeholder="选填"></label>
@@ -1219,7 +1219,7 @@
           <label class="field">收藏粉丝%<input type="number" id="mFsSaves" min="0" max="100" step="0.01" placeholder="选填"></label>
           <label class="field">被引用粉丝%<input type="number" id="mFsCitations" min="0" max="100" step="0.01" placeholder="选填"></label>
           <label class="field">分享粉丝%<input type="number" id="mFsShares" min="0" max="100" step="0.01" placeholder="选填"></label>
-          <label class="field">时长粉丝%<input type="number" id="mFsAvgViewSec" min="0" max="100" step="0.01" placeholder="选填"></label>
+          <label class="field">粉丝时长(秒)<input type="number" id="mFsAvgViewSec" min="0" step="0.1" placeholder="选填(秒)"></label>
         </div>
       </details>
       <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
@@ -3365,8 +3365,8 @@
         const fsSummary = document.getElementById("metricsFanShareSummary");
         if (fsSummary) {
           fsSummary.textContent = fsCount > 0
-            ? `展开录入各项「粉丝占比 %」（已填 ${fsCount}/10 项 · 不含涨粉数）`
-            : "展开录入各项「粉丝占比 %」（选填 · 10 项，不含涨粉数）";
+            ? `展开录入各项「粉丝细分数据」（已填 ${fsCount}/10 项 · 含粉丝时长秒）`
+            : "展开录入各项「粉丝细分数据」（9项占比% + 粉丝时长秒，不含涨粉数）";
         }
         const nextBtn = document.getElementById("metricsSaveNextBtn");
         const hasNext = Boolean(getNextPendingMetricsPostId(postId));
