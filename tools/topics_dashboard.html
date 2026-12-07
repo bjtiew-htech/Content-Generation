@@ -491,6 +491,8 @@
     :root[data-theme="light"] .heat-ok { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
     :root[data-theme="light"] .heat-neutral { background: #f8fafc; color: #64748b; border-color: #e2e8f0; }
 
+    .insight-mode-wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .insight-mode-wrap .seg-toggle { width: 100%; }
     .insight-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
     .filter-chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .filter-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--heading-highlight); cursor: pointer; font-family: inherit; }
@@ -589,6 +591,8 @@
       .btn { padding: 6px 12px; font-size: 12px; }
       .btn.sm { padding: 4px 9px; font-size: 11.5px; }
       .kpi-strip { grid-template-columns: repeat(5, 1fr); gap: 11px; }
+      .kpi-strip.insight-kpis { grid-template-columns: repeat(4, 1fr); }
+      .insight-mode-wrap .seg-toggle { width: auto; min-width: 360px; }
       .kpi-box:last-child:nth-child(odd) { grid-column: auto; }
       .kpi-val { font-size: 22px; }
       .kw-filters { grid-template-columns: 1.5fr repeat(3, 1fr); }
@@ -970,8 +974,16 @@
       </div>
     </section>
 
-    <!-- TAB 4: 数据洞察（Insight：三张体检图联动筛选漏斗、利润与季节断档） -->
+    <!-- TAB 4: 数据洞察（历史复盘 vs 未来备粮双视角） -->
     <section class="tab-panel" id="tab-insight">
+      <!-- 一级视角切换：历史事实 vs 未来规划 -->
+      <div class="insight-mode-wrap">
+        <div class="seg-toggle" role="tablist" aria-label="覆盖视角切换">
+          <button type="button" class="seg-btn active" id="insightModeHistory">历史复盘 · 事实账</button>
+          <button type="button" class="seg-btn" id="insightModePlanning">未来备粮 · 库存账</button>
+        </div>
+      </div>
+
       <!-- 顶部全局筛选工具栏 -->
       <div class="insight-toolbar">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -982,12 +994,14 @@
         <div class="card-sub" id="insightScopeCounts"></div>
       </div>
 
-      <!-- 1. 12个月季节储备 + 官方节点 -->
+      <div class="kpi-strip insight-kpis" id="insightKpis"></div>
+
+      <!-- 1. 月度发文分布 / 未来 12 个月滚动储备 -->
       <div class="card">
         <div class="card-hdr">
           <div>
-            <div class="card-title">12个月季节储备（断粮预警与各国周期对照）</div>
-            <div class="card-sub">通过顶部「筛选」侧边抽屉按地区、人群或搜索阶段联动体检；确保未来 2 个月及目标国旺季不低于 5 条</div>
+            <div class="card-title" id="seasonCardTitle">月度发文分布（1–12月 · 实际产出复盘）</div>
+            <div class="card-sub" id="seasonCardSub">严格按真实发文 / 生成日期统计，每篇只计入唯一 1 个月</div>
           </div>
           <span class="scope-badge" id="seasonScopeBadge"></span>
         </div>
@@ -1000,8 +1014,8 @@
       <div class="card">
         <div class="card-hdr">
           <div>
-            <div class="card-title">搜索阶段 × 5类人群（买方漏斗体检）</div>
-            <div class="card-sub">格子为「已发 | 库 | 词」；红底 0 | 0 | 0 需区分“逻辑零”（如考研党不在 P1/P2）与“真缺口”</div>
+            <div class="card-title" id="paCardTitle">搜索阶段 × 5类人群（历史实发覆盖）</div>
+            <div class="card-sub" id="paCardSub">按真实已发与漏发统计；0 代表该交叉人群尚未实发覆盖</div>
           </div>
           <span class="scope-badge" id="paScopeBadge"></span>
         </div>
@@ -1014,8 +1028,8 @@
       <div class="card">
         <div class="card-hdr">
           <div>
-            <div class="card-title">9个地区 × 3类利润梯队（货架与毛利体检）</div>
-            <div class="card-sub">格子为「已发 | 库」；如马来西亚/新西兰/澳门在“名校立人设”为 0 属正常，重点盯「高毛利主粮」是否断货</div>
+            <div class="card-title" id="rtCardTitle">9个地区 × 3类利润梯队（历史实发覆盖）</div>
+            <div class="card-sub" id="rtCardSub">按真实已发统计；马来西亚/新西兰/澳门“名校立人设”为 0 属正常</div>
           </div>
           <span class="scope-badge" id="rtScopeBadge"></span>
         </div>
@@ -1081,13 +1095,13 @@
       <button class="btn sm" id="closeInsightDrawerBtn" type="button">✕ 关闭</button>
     </div>
     <div class="drawer-body">
-      <div>
-        <div class="drawer-section-title">时间范围（作用于已发数据）</div>
+      <div id="drawerTimeframeSection">
+        <div class="drawer-section-title">时间范围（作用于历史生成帖）</div>
         <div class="drawer-grid-3" id="drawerTimeframes"></div>
       </div>
-      <div>
-        <div class="drawer-section-title">发布状态</div>
-        <div class="drawer-grid-2" id="drawerStatuses"></div>
+      <div id="drawerStatusSection">
+        <div class="drawer-section-title">执行状态</div>
+        <div class="drawer-grid-3" id="drawerStatuses"></div>
       </div>
       <div>
         <div class="drawer-section-title">地区（含加拿大）</div>
@@ -1264,7 +1278,7 @@
         simTrack: "01",
         simDate: "",
         weights: {},
-        insight: { timeframe: "all", status: "all", region: "", audTrack: "", phase: "" },
+        insight: { mode: "history", timeframe: "all", histExec: "all", region: "", audTrack: "", phase: "" },
         histStatus: "all",
         drawerOpen: false,
         selectedTopicId: null,
@@ -2157,10 +2171,9 @@
       }
 
       function formatStatusLabel(st) {
-        if (st === "published") return "已发";
-        if (st === "missed") return "漏发";
-        if (st === "unpublished") return "未发";
-        return "全部";
+        if (st === "published") return "仅已发";
+        if (st === "missed") return "仅漏发";
+        return "全部已生成";
       }
 
       const OVERRIDES_KEY = "daxi_post_publish_overrides";
@@ -2263,10 +2276,15 @@
       }
 
       function renderInsightDrawer(readyTopics, allHist) {
+        const mode = state.insight.mode || "history";
+        const isHist = mode === "history";
+        document.getElementById("drawerTimeframeSection").style.display = isHist ? "" : "none";
+        document.getElementById("drawerStatusSection").style.display = isHist ? "" : "none";
+
         const timeFilteredHist = allHist.filter(p => matchesTimeframe(p));
         const timePubHist = timeFilteredHist.filter(p => getEffectivePostStatus(p) === "published");
         const timeMissedHist = timeFilteredHist.filter(p => getEffectivePostStatus(p) === "missed");
-        const st = state.insight.status || "all";
+        const exec = state.insight.histExec || "all";
 
         const tfEl = document.getElementById("drawerTimeframes");
         const tfOpts = [
@@ -2284,18 +2302,17 @@
 
         const stEl = document.getElementById("drawerStatuses");
         const stOpts = [
-          { val: "all", label: "全部", cnt: timeFilteredHist.length + readyTopics.length },
-          { val: "published", label: "已发", cnt: timePubHist.length },
-          { val: "missed", label: "漏发", cnt: timeMissedHist.length },
-          { val: "unpublished", label: "未发", cnt: readyTopics.length },
+          { val: "all", label: "全部已生成", cnt: timeFilteredHist.length },
+          { val: "published", label: "仅已发", cnt: timePubHist.length },
+          { val: "missed", label: "仅漏发", cnt: timeMissedHist.length },
         ];
         stEl.innerHTML = stOpts.map(o =>
-          `<button type="button" class="drawer-pill ${st === o.val ? "active" : ""}" data-ins-status="${o.val}"><span>${o.label}</span><span class="drawer-pill-count">${o.cnt}</span></button>`
+          `<button type="button" class="drawer-pill ${exec === o.val ? "active" : ""}" data-ins-status="${o.val}"><span>${o.label}</span><span class="drawer-pill-count">${o.cnt}</span></button>`
         ).join("");
 
-        const countPool = st === "published"
-          ? timePubHist
-          : (st === "missed" ? timeMissedHist : (st === "unpublished" ? readyTopics : [...timeFilteredHist, ...readyTopics]));
+        const countPool = isHist
+          ? (exec === "published" ? timePubHist : (exec === "missed" ? timeMissedHist : timeFilteredHist))
+          : readyTopics;
         const poolTotal = countPool.length;
 
         const regEl = document.getElementById("drawerRegions");
@@ -2348,7 +2365,7 @@
         stEl.querySelectorAll("[data-ins-status]").forEach(btn => {
           btn.onclick = () => {
             const val = btn.dataset.insStatus;
-            state.insight.status = (val !== "all" && state.insight.status === val) ? "all" : val;
+            state.insight.histExec = (val !== "all" && state.insight.histExec === val) ? "all" : val;
             renderInsightTab();
           };
         });
@@ -2376,13 +2393,15 @@
       }
 
       function renderInsightToolbar(filteredPubHist, filteredMissedHist, filteredReady, filteredKws, totalPub, totalMissed, totalReady, totalKws) {
-        const st = state.insight.status || "all";
+        const mode = state.insight.mode || "history";
+        const isHist = mode === "history";
+        const exec = state.insight.histExec || "all";
         const chips = [];
-        if (state.insight.timeframe && state.insight.timeframe !== "all") {
+        if (isHist && state.insight.timeframe && state.insight.timeframe !== "all") {
           chips.push({ key: "timeframe", label: `时间：${formatTimeframeLabel(state.insight.timeframe)}` });
         }
-        if (st !== "all") {
-          chips.push({ key: "status", label: `状态：${formatStatusLabel(st)}` });
+        if (isHist && exec !== "all") {
+          chips.push({ key: "histExec", label: `状态：${formatStatusLabel(exec)}` });
         }
         if (state.insight.region) chips.push({ key: "region", label: `地区：${state.insight.region}` });
         if (state.insight.audTrack) chips.push({ key: "audTrack", label: `人群：${formatAudTrackLabel(state.insight.audTrack)}` });
@@ -2397,117 +2416,175 @@
           chipsEl.querySelectorAll("[data-clear]").forEach(btn => {
             btn.onclick = () => {
               const k = btn.dataset.clear;
-              state.insight[k] = (k === "timeframe" || k === "status") ? "all" : "";
+              state.insight[k] = (k === "timeframe" || k === "histExec") ? "all" : "";
               renderInsightTab();
             };
           });
         } else {
-          chipsEl.innerHTML = `<span class="card-sub">当前查看：全量数据（点左侧按钮按时间范围 / 发布状态 / 地区 / 人群 / 搜索阶段联动筛选以下 3 张图）</span>`;
+          chipsEl.innerHTML = isHist
+            ? `<span class="card-sub">当前视角：历史复盘（按时间范围 / 执行状态 / 地区 / 人群 / 搜索阶段回顾实际产出）</span>`
+            : `<span class="card-sub">当前视角：未来备粮（按地区 / 人群 / 搜索阶段检查未发选题库存与聚光空白词）</span>`;
         }
 
         document.getElementById("insightQuickResetBtn").style.display = chips.length ? "inline-flex" : "none";
         let scopeText = "";
         let drawerText = "";
-        if (st === "published") {
-          scopeText = `当前范围：仅看已发 <b class="mono">${filteredPubHist.length}/${totalPub}</b> 篇`;
-          drawerText = `已发 <b class="mono">${filteredPubHist.length}</b> 篇`;
-        } else if (st === "missed") {
-          scopeText = `当前范围：仅看漏发 <b class="mono">${filteredMissedHist.length}/${totalMissed}</b> 篇`;
-          drawerText = `漏发 <b class="mono">${filteredMissedHist.length}</b> 篇`;
-        } else if (st === "unpublished") {
-          scopeText = `当前范围：仅看未发 <b class="mono">${filteredReady.length}/${totalReady}</b> 条 · 聚光词 <b class="mono">${filteredKws.length}/${totalKws}</b> 个`;
-          drawerText = `未发 <b class="mono">${filteredReady.length}</b> 条 · 词 <b class="mono">${filteredKws.length}</b> 个`;
+        if (isHist) {
+          if (exec === "published") {
+            scopeText = `历史已发 <b class="mono">${filteredPubHist.length}/${totalPub}</b> 篇`;
+            drawerText = `已发 <b class="mono">${filteredPubHist.length}</b> 篇`;
+          } else if (exec === "missed") {
+            scopeText = `历史漏发 <b class="mono">${filteredMissedHist.length}/${totalMissed}</b> 篇`;
+            drawerText = `漏发 <b class="mono">${filteredMissedHist.length}</b> 篇`;
+          } else {
+            scopeText = `已发 <b class="mono">${filteredPubHist.length}/${totalPub}</b> 篇 · 漏发 <b class="mono">${filteredMissedHist.length}/${totalMissed}</b> 篇`;
+            drawerText = `已发 <b class="mono">${filteredPubHist.length}</b> · 漏发 <b class="mono">${filteredMissedHist.length}</b>`;
+          }
         } else {
-          scopeText = `当前范围：已发 <b class="mono">${filteredPubHist.length}/${totalPub}</b> · 漏发 <b class="mono">${filteredMissedHist.length}/${totalMissed}</b> · 未发 <b class="mono">${filteredReady.length}/${totalReady}</b> · 词 <b class="mono">${filteredKws.length}/${totalKws}</b>`;
-          drawerText = `已发 <b class="mono">${filteredPubHist.length}</b> · 漏发 <b class="mono">${filteredMissedHist.length}</b> · 未发 <b class="mono">${filteredReady.length}</b>`;
+          scopeText = `未发储备 <b class="mono">${filteredReady.length}/${totalReady}</b> 条 · 聚光词 <b class="mono">${filteredKws.length}/${totalKws}</b> 个`;
+          drawerText = `未发储备 <b class="mono">${filteredReady.length}</b> 条 · 词 <b class="mono">${filteredKws.length}</b> 个`;
         }
         document.getElementById("insightScopeCounts").innerHTML = scopeText;
         document.getElementById("drawerMatchCount").innerHTML = drawerText;
 
-        const effectiveChips = (st === "unpublished") ? chips.filter(c => c.key !== "timeframe") : chips;
-        const badgeText = effectiveChips.length ? `已筛选：${effectiveChips.map(c => c.label).join(" · ")}` : "";
+        const badgeText = chips.length ? `已筛选：${chips.map(c => c.label).join(" · ")}` : "";
         for (const id of ["seasonScopeBadge", "paScopeBadge", "rtScopeBadge"]) {
           document.getElementById(id).textContent = badgeText;
         }
       }
 
-      function renderSeasonality(readyTopics, matchedReady, matchedPubHist, matchedMissedHist, totalPub, totalMissed) {
-        const reg = state.insight.region;
-        const st = state.insight.status || "all";
-        const activeFilterCount = [state.insight.region, state.insight.audTrack, state.insight.phase].filter(Boolean).length;
-        const warnNote = activeFilterCount >= 2 ? " ｜ 提示：当前叠加了多项筛选，题库尚小时建议每次单选 1 个维度查漏更准确。" : "";
-
-        let summaryHead = "";
-        if (st === "published") {
-          summaryHead = `蓝色 = 本申硕，橙色 = 高申本 ｜ 仅看已发：当前命中 <b class="mono">${matchedPubHist.length} / ${totalPub}</b> 篇（按实际发文月份分布）`;
-        } else if (st === "missed") {
-          summaryHead = `蓝色 = 本申硕，橙色 = 高申本 ｜ 仅看漏发：当前命中 <b class="mono">${matchedMissedHist.length} / ${totalMissed}</b> 篇（已生成待发，按生成日期月份分布）`;
-        } else if (st === "unpublished") {
-          summaryHead = `蓝色 = 本申硕，橙色 = 高申本 ｜ 仅看未发：当前命中 <b class="mono">${matchedReady.length} / ${readyTopics.length}</b> 条（按适用旺季月份分布）`;
+      function renderInsightKpis(mode, filteredPubHist, filteredMissedHist, filteredReady, filteredKws) {
+        const el = document.getElementById("insightKpis");
+        if (mode === "history") {
+          const allShown = state.insight.histExec === "missed"
+            ? filteredMissedHist
+            : (state.insight.histExec === "published" ? filteredPubHist : [...filteredPubHist, ...filteredMissedHist]);
+          const sumImp = filteredPubHist.reduce((s, p) => s + Number(p.impressions || 0), 0);
+          const sumDm = allShown.reduce((s, p) => s + Number(p.dm_leads || 0), 0);
+          const sumDeals = allShown.reduce((s, p) => s + Number(p.signed_deals || 0), 0);
+          el.innerHTML = `
+            <div class="kpi-box"><div class="kpi-label">范围内已发</div><div class="kpi-val" style="color:var(--green)">${filteredPubHist.length} 篇</div></div>
+            <div class="kpi-box ${filteredMissedHist.length > 0 ? "warn" : ""}"><div class="kpi-label">漏发待发</div><div class="kpi-val" style="color:${filteredMissedHist.length > 0 ? "var(--rose)" : "var(--muted)"}">${filteredMissedHist.length} 篇</div></div>
+            <div class="kpi-box"><div class="kpi-label">累计曝光</div><div class="kpi-val" style="color:var(--sky)">${sumImp}</div></div>
+            <div class="kpi-box"><div class="kpi-label">私信 / 签约</div><div class="kpi-val">${sumDm} / ${sumDeals}</div></div>
+          `;
         } else {
-          const missPart = matchedMissedHist.length ? ` + 漏发 <b class="mono">${matchedMissedHist.length}</b> 篇` : "";
-          summaryHead = `蓝色 = 本申硕，橙色 = 高申本 ｜ 当前命中：已发 <b class="mono">${matchedPubHist.length}</b> 篇${missPart} + 未发 <b class="mono">${matchedReady.length}</b> 条`;
+          const r01 = filteredReady.filter(t => t.track === "01").length;
+          const r02 = filteredReady.filter(t => t.track === "02").length;
+          const baseDt = parseDate(state.simDate || DATA.reference_date || new Date().toISOString().slice(0, 10));
+          const curM = baseDt.getUTCMonth() + 1;
+          const nxtM = (curM % 12) + 1;
+          const near2m = filteredReady.filter(t => {
+            const ms = t.season_months || [];
+            return ms.includes(curM) || ms.includes(nxtM);
+          }).length;
+          const uncovKws = filteredKws.filter(k => !k.covered).length;
+          el.innerHTML = `
+            <div class="kpi-box"><div class="kpi-label">本申硕储备</div><div class="kpi-val" style="color:var(--sky)">${r01} 条</div></div>
+            <div class="kpi-box"><div class="kpi-label">高申本储备</div><div class="kpi-val" style="color:var(--accent)">${r02} 条</div></div>
+            <div class="kpi-box ${near2m < 5 ? "warn" : ""}"><div class="kpi-label">${curM}–${nxtM}月旺季库存</div><div class="kpi-val" style="color:${near2m < 5 ? "var(--rose)" : "var(--green)"}">${near2m} 条</div></div>
+            <div class="kpi-box"><div class="kpi-label">聚光空白 / 总词</div><div class="kpi-val">${uncovKws} / ${filteredKws.length}</div></div>
+          `;
         }
-        document.getElementById("seasonSummary").innerHTML = `${summaryHead}${warnNote}`;
+      }
 
-        const months = Array.from({ length: 12 }, (_, idx) => {
-          const m = idx + 1;
-          const pubM = (st === "all" || st === "published")
-            ? matchedPubHist.filter(p => Number((p.publish_date || "").slice(5, 7)) === m)
-            : [];
-          const missM = (st === "all" || st === "missed")
-            ? matchedMissedHist.filter(p => Number((p.publish_date || "").slice(5, 7)) === m)
-            : [];
-          const unpubM = (st === "all" || st === "unpublished")
-            ? matchedReady.filter(t => (t.season_months || []).includes(m))
-            : [];
-          const t01 = pubM.filter(x => x.track === "01").length + missM.filter(x => x.track === "01").length + unpubM.filter(x => x.track === "01").length;
-          const t02 = pubM.filter(x => x.track === "02").length + missM.filter(x => x.track === "02").length + unpubM.filter(x => x.track === "02").length;
-          const total = t01 + t02;
+      function renderSeasonality(mode, filteredReady, filteredPubHist, filteredMissedHist, totalPub, totalMissed) {
+        const reg = state.insight.region;
+        const exec = state.insight.histExec || "all";
+        const activeFilterCount = [state.insight.region, state.insight.audTrack, state.insight.phase].filter(Boolean).length;
+        const warnNote = activeFilterCount >= 2 ? " ｜ 提示：叠加了多项筛选，题库尚小时建议单选 1 个维度查漏。" : "";
 
-          let tip = `${m}月：暂无匹配条目（0条）`;
-          if (total > 0) {
-            const lines = [];
-            if (st === "published") {
-              lines.push(`${m}月（已发 ${total} 篇：本申硕${t01} / 高申本${t02}）`);
-              pubM.slice(0, 6).forEach(x => lines.push(`• [已发] ${x.cover_title || x.post_id}`));
-            } else if (st === "missed") {
-              lines.push(`${m}月（漏发 ${total} 篇：本申硕${t01} / 高申本${t02}）`);
-              missM.slice(0, 6).forEach(x => lines.push(`• [漏发] ${x.cover_title || x.post_id}`));
-            } else if (st === "unpublished") {
-              lines.push(`${m}月（未发储备 ${total} 条：本申硕${t01} / 高申本${t02}）`);
-              unpubM.slice(0, 6).forEach(x => lines.push(`• ${x.title_draft}`));
-            } else {
-              lines.push(`${m}月（共 ${total} 条：已发${pubM.length} + 漏发${missM.length} + 未发${unpubM.length}；本申硕${t01} / 高申本${t02}）`);
-              pubM.slice(0, 2).forEach(x => lines.push(`• [已发] ${x.cover_title || x.post_id}`));
+        const titleEl = document.getElementById("seasonCardTitle");
+        const subEl = document.getElementById("seasonCardSub");
+        const calBox = document.getElementById("seasonCalendarBox");
+
+        if (mode === "history") {
+          titleEl.textContent = "月度发文分布（1–12月 · 实际产出复盘）";
+          subEl.textContent = "严格按真实发文 / 生成日期统计，每篇只计入唯一 1 个月，绝不混入未来储备";
+          const pubList = exec === "missed" ? [] : filteredPubHist;
+          const missList = exec === "published" ? [] : filteredMissedHist;
+          document.getElementById("seasonSummary").innerHTML =
+            `蓝色 = 本申硕已发，橙色 = 高申本已发，红色 = 漏发待发 ｜ 当前命中：已发 <b class="mono">${pubList.length}</b> 篇（全库 ${totalPub}）${missList.length ? ` · 漏发 <b class="mono" style="color:var(--rose)">${missList.length}</b> 篇` : ""}${warnNote}`;
+
+          const months = Array.from({ length: 12 }, (_, idx) => {
+            const m = idx + 1;
+            const pubM = pubList.filter(p => Number((p.publish_date || "").slice(5, 7)) === m);
+            const missM = missList.filter(p => Number((p.publish_date || "").slice(5, 7)) === m);
+            const p01 = pubM.filter(x => x.track === "01").length;
+            const p02 = pubM.filter(x => x.track === "02").length;
+            const ms = missM.length;
+            const total = p01 + p02 + ms;
+            let tip = `${m}月：暂无已生成帖子`;
+            if (total > 0) {
+              const lines = [`${m}月（共 ${total} 篇：已发本申硕${p01}/高申本${p02}${ms ? `，漏发${ms}` : ""}）`];
+              pubM.slice(0, 4).forEach(x => lines.push(`• [已发] ${x.cover_title || x.post_id}`));
               missM.slice(0, 2).forEach(x => lines.push(`• [漏发] ${x.cover_title || x.post_id}`));
-              unpubM.slice(0, 3).forEach(x => lines.push(`• [未发] ${x.title_draft}`));
+              if (total > 6) lines.push(`…等共 ${total} 篇`);
+              tip = lines.join("\n");
             }
+            return { label: `${m}月`, s1: p01, s2: p02, s3: ms, total, tip };
+          });
+
+          const maxM = Math.max(1, ...months.map(x => x.total));
+          document.getElementById("seasonBars").innerHTML = months.map(m => {
+            const h1 = Math.round((m.s1 / maxM) * 96);
+            const h2 = Math.round((m.s2 / maxM) * 96);
+            const h3 = Math.round((m.s3 / maxM) * 96);
+            const countStyle = m.total === 0 ? "color:var(--muted);" : "font-weight:700;";
+            return `<div class="month-col" title="${m.tip.replace(/"/g, "&quot;")}"><div class="mono" style="font-size:10.5px;${countStyle}">${m.total}</div><div class="month-stack"><div style="background:#38bdf8;height:${h1}px"></div><div style="background:#f59e0b;height:${h2}px"></div><div style="background:#f43f5e;height:${h3}px"></div></div><div class="mono month-lbl">${m.label}</div></div>`;
+          }).join("");
+
+          calBox.style.display = "none";
+          return;
+        }
+
+        // Planning mode: rolling 12 months from reference date
+        titleEl.textContent = "未来 12 个月滚动储备（断粮预警与各国节点）";
+        subEl.textContent = "从当月起向右滚动排列 12 个月，按选题适用旺季统计，确保未来 2 个月及目标国旺季不低于 5 条";
+        document.getElementById("seasonSummary").innerHTML =
+          `蓝色 = 本申硕储备，橙色 = 高申本储备 ｜ 当前命中未发选题 <b class="mono">${filteredReady.length}</b> 条（同一跨季选题会在其适用月份各出现一次）${warnNote}`;
+
+        const baseDt = parseDate(state.simDate || DATA.reference_date || new Date().toISOString().slice(0, 10));
+        const startY = baseDt.getUTCFullYear();
+        const startM = baseDt.getUTCMonth() + 1;
+        const months = Array.from({ length: 12 }, (_, idx) => {
+          const totalM = (startM - 1) + idx;
+          const y = startY + Math.floor(totalM / 12);
+          const m = (totalM % 12) + 1;
+          const label = (idx === 0 || m === 1) ? `${String(y).slice(-2)}/${m}` : `${m}月`;
+          const unpubM = filteredReady.filter(t => (t.season_months || []).includes(m));
+          const t01 = unpubM.filter(x => x.track === "01").length;
+          const t02 = unpubM.filter(x => x.track === "02").length;
+          const total = t01 + t02;
+          let tip = `${y}年${m}月：暂无可用储备（0条）`;
+          if (total > 0) {
+            const lines = [`${y}年${m}月（可用储备 ${total} 条：本申硕${t01} / 高申本${t02}）`];
+            unpubM.slice(0, 6).forEach(x => lines.push(`• ${x.title_draft}`));
             if (total > 6) lines.push(`…等共 ${total} 条`);
             tip = lines.join("\n");
           }
-          return { month: m, track_01: t01, track_02: t02, total, tip };
+          return { label, s1: t01, s2: t02, total, tip };
         });
 
         const maxM = Math.max(1, ...months.map(x => x.total));
         document.getElementById("seasonBars").innerHTML = months.map(m => {
-          const h1 = Math.round((m.track_01 / maxM) * 96);
-          const h2 = Math.round((m.track_02 / maxM) * 96);
+          const h1 = Math.round((m.s1 / maxM) * 96);
+          const h2 = Math.round((m.s2 / maxM) * 96);
           const countStyle = m.total === 0 ? "color:var(--muted);" : "font-weight:700;";
-          return `<div class="month-col" title="${m.tip.replace(/"/g, "&quot;")}"><div class="mono" style="font-size:10.5px;${countStyle}">${m.total}</div><div class="month-stack"><div style="background:#38bdf8;height:${h1}px"></div><div style="background:#f59e0b;height:${h2}px"></div></div><div class="mono month-lbl">${m.month}月</div></div>`;
+          return `<div class="month-col" title="${m.tip.replace(/"/g, "&quot;")}"><div class="mono" style="font-size:10.5px;${countStyle}">${m.total}</div><div class="month-stack"><div style="background:#38bdf8;height:${h1}px"></div><div style="background:#f59e0b;height:${h2}px"></div></div><div class="mono month-lbl">${m.label}</div></div>`;
         }).join("");
 
-        const calBox = document.getElementById("seasonCalendarBox");
+        calBox.style.display = "flex";
         const calData = DATA.admissions_calendar || {};
         if (!reg) {
-          calBox.innerHTML = `<div class="card-sub">提示：在顶部「筛选」侧边抽屉中选择具体地区后，这里会自动对照展开该国四季官方招生节点，帮你核对旺季月份是否断粮。</div>`;
+          calBox.innerHTML = `<div class="card-sub">提示：在顶部「筛选」侧边抽屉中选择具体地区后，这里会自动对照展开该国四季官方招生节点，帮你核对未来旺季月份是否断粮。</div>`;
           return;
         }
         const keys = REGION_CAL_KEYS[reg] || [];
         calBox.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
             <div style="font-size:12.5px;font-weight:600;color:var(--heading-highlight);">${reg} · 官方四季招生节点对照（来自招生日历）</div>
-            <div class="card-sub">对照上方柱状图：节点越密集的月份，储备尽量保持 ≥ 2–3 条</div>
+            <div class="card-sub">对照上方滚动柱状图：节点越密集的月份，储备尽量保持 ≥ 2–3 条</div>
           </div>
           <div class="season-cal-grid">
             ${CAL_QUARTERS.map(qk => {
@@ -2728,7 +2805,12 @@
         const readyTopics = getReadyTopics();
         const allHist = DATA.history || [];
         const allKws = DATA.keyword_packs || [];
-        const st = state.insight.status || "all";
+        const mode = state.insight.mode || "history";
+        const isHist = mode === "history";
+        const exec = state.insight.histExec || "all";
+
+        document.getElementById("insightModeHistory").classList.toggle("active", isHist);
+        document.getElementById("insightModePlanning").classList.toggle("active", !isHist);
 
         const allPubHist = allHist.filter(p => getEffectivePostStatus(p) === "published");
         const allMissedHist = allHist.filter(p => getEffectivePostStatus(p) === "missed");
@@ -2741,9 +2823,10 @@
 
         renderInsightDrawer(readyTopics, allHist);
         renderInsightToolbar(filteredPubHist, filteredMissedHist, filteredReady, filteredKws, allPubHist.length, allMissedHist.length, readyTopics.length, allKws.length);
-        renderSeasonality(readyTopics, filteredReady, filteredPubHist, filteredMissedHist, allPubHist.length, allMissedHist.length);
+        renderInsightKpis(mode, filteredPubHist, filteredMissedHist, filteredReady, filteredKws);
+        renderSeasonality(mode, filteredReady, filteredPubHist, filteredMissedHist, allPubHist.length, allMissedHist.length);
 
-        // 2. 搜索阶段 × 5类人群 (cross-filtered)
+        // 2. 搜索阶段 × 5类人群 (mode-isolated)
         const visPhases = state.insight.phase ? [state.insight.phase] : PHASE_KEYS;
         let visAuds = AUD_KEYS;
         if (state.insight.audTrack === "track:01") visAuds = AUD_KEYS.filter(a => DATA.config.audience_groups[a].track === "01");
@@ -2768,6 +2851,11 @@
           if (pa[k.search_phase]?.[k.audience_group]) pa[k.search_phase][k.audience_group].keywords++;
         }
 
+        document.getElementById("paCardTitle").textContent = isHist ? "搜索阶段 × 5类人群（历史实发覆盖）" : "搜索阶段 × 5类人群（未发库存 × 聚光机会词）";
+        document.getElementById("paCardSub").textContent = isHist
+          ? "严格统计真实已发与漏发；红底 0 需区分“逻辑零”（如考研党不在 P1/P2）与尚未实发补洞"
+          : "格子为「库 | 词」；专查未来备粮阶段与聚光词包缺口（不混入历史已发帖）";
+
         document.getElementById("phaseAudienceTable").innerHTML =
           `<thead><tr><th>搜索阶段 \\ 目标人群</th>${visAuds.map(a => `<th>${AUD_CN[a]}</th>`).join("")}</tr></thead>` +
           `<tbody>${visPhases.map(ph => `
@@ -2776,25 +2864,24 @@
               ${visAuds.map(aud => {
                 const cell = pa[ph][aud];
                 let cls = "heat-ok", txt = "";
-                if (st === "published") {
-                  cls = cell.published === 0 ? "heat-gap" : (cell.published === 1 ? "heat-low" : "heat-ok");
-                  txt = `已发 ${cell.published}`;
-                } else if (st === "missed") {
-                  cls = cell.missed > 0 ? "heat-gap" : "heat-neutral";
-                  txt = `漏发 ${cell.missed}`;
-                } else if (st === "unpublished") {
-                  cls = (cell.ready === 0 && cell.keywords === 0) ? "heat-gap" : (cell.ready === 0 ? "heat-low" : "heat-ok");
-                  txt = `未发 ${cell.ready} | 词 ${cell.keywords}`;
+                if (isHist) {
+                  if (exec === "missed") {
+                    cls = cell.missed > 0 ? "heat-gap" : "heat-neutral";
+                    txt = `漏发 ${cell.missed}`;
+                  } else {
+                    cls = cell.published === 0 ? "heat-gap" : (cell.published === 1 ? "heat-low" : "heat-ok");
+                    txt = `已发 ${cell.published}${exec === "all" && cell.missed ? ` · 漏 ${cell.missed}` : ""}`;
+                  }
                 } else {
-                  cls = (cell.published === 0 && cell.missed === 0 && cell.ready === 0 && cell.keywords === 0) ? "heat-gap" : (cell.ready === 0 ? "heat-low" : "heat-ok");
-                  txt = `已发 ${cell.published}${cell.missed ? ` · 漏 ${cell.missed}` : ""} | 库 ${cell.ready} | 词 ${cell.keywords}`;
+                  cls = (cell.ready === 0 && cell.keywords === 0) ? "heat-gap" : (cell.ready === 0 ? "heat-low" : "heat-ok");
+                  txt = `库 ${cell.ready} | 词 ${cell.keywords}`;
                 }
                 return `<td><div class="heat-cell ${cls}">${txt}</div></td>`;
               }).join("")}
             </tr>
           `).join("")}</tbody>`;
 
-        // 3. 9个地区 × 3类利润梯队 (cross-filtered)
+        // 3. 9个地区 × 3类利润梯队 (mode-isolated)
         const visRegions = state.insight.region ? [state.insight.region] : DATA.coverage_matrix.regions;
         const rt = {};
         for (const r of visRegions) {
@@ -2820,6 +2907,11 @@
           }
         }
 
+        document.getElementById("rtCardTitle").textContent = isHist ? "9个地区 × 3类利润梯队（历史实发覆盖）" : "9个地区 × 3类利润梯队（货架库存体检）";
+        document.getElementById("rtCardSub").textContent = isHist
+          ? "只显示真实已发与漏发；如马来西亚/新西兰/澳门“名校立人设”为 0 属正常"
+          : "只显示未发可用储备（库）；重点盯「高毛利主粮」哪些国家即将断货";
+
         document.getElementById("heatTable").innerHTML =
           `<thead><tr><th>地区</th>${TIER_KEYS.map(k => `<th>${TIER_CN[k]}</th>`).join("")}<th>合计</th></tr></thead>` +
           `<tbody>${visRegions.map(r => {
@@ -2828,24 +2920,23 @@
               const c = rt[r][k];
               sumPub += c.published; sumMissed += c.missed; sumReady += c.ready;
               let cls = "heat-ok", txt = "";
-              if (st === "published") {
-                cls = c.published === 0 ? "heat-gap" : (c.published === 1 ? "heat-low" : "heat-ok");
-                txt = `已发 ${c.published}`;
-              } else if (st === "missed") {
-                cls = c.missed > 0 ? "heat-gap" : "heat-neutral";
-                txt = `漏发 ${c.missed}`;
-              } else if (st === "unpublished") {
-                cls = c.ready === 0 ? "heat-gap" : (c.ready === 1 ? "heat-low" : "heat-ok");
-                txt = `未发 ${c.ready}`;
+              if (isHist) {
+                if (exec === "missed") {
+                  cls = c.missed > 0 ? "heat-gap" : "heat-neutral";
+                  txt = `漏发 ${c.missed}`;
+                } else {
+                  cls = c.published === 0 ? "heat-gap" : (c.published === 1 ? "heat-low" : "heat-ok");
+                  txt = `已发 ${c.published}${exec === "all" && c.missed ? ` · 漏 ${c.missed}` : ""}`;
+                }
               } else {
-                cls = (c.published === 0 && c.missed === 0 && c.ready === 0) ? "heat-gap" : (c.ready === 0 ? "heat-low" : "heat-ok");
-                txt = `已发 ${c.published}${c.missed ? ` · 漏 ${c.missed}` : ""} | 库 ${c.ready}`;
+                cls = c.ready === 0 ? "heat-gap" : (c.ready === 1 ? "heat-low" : "heat-ok");
+                txt = `库 ${c.ready}`;
               }
               return `<td><div class="heat-cell ${cls}">${txt}</div></td>`;
             }).join("");
-            const totalHtml = st === "published"
-              ? `<b>${sumPub}</b>`
-              : (st === "missed" ? `<b>${sumMissed}</b>` : (st === "unpublished" ? `<b>${sumReady}</b>` : `<b>${sumPub}</b>${sumMissed ? `·漏${sumMissed}` : ""} | ${sumReady}`));
+            const totalHtml = isHist
+              ? (exec === "missed" ? `<b>${sumMissed}</b>` : `<b>${sumPub}</b>${exec === "all" && sumMissed ? `·漏${sumMissed}` : ""}`)
+              : `库 <b>${sumReady}</b>`;
             return `<tr><td style="font-weight:600;text-align:left;">${r}</td>${tds}<td class="mono">${totalHtml}</td></tr>`;
           }).join("")}</tbody>`;
       }
@@ -2964,6 +3055,14 @@
             };
           });
 
+          document.getElementById("insightModeHistory").onclick = () => {
+            state.insight.mode = "history";
+            renderInsightTab();
+          };
+          document.getElementById("insightModePlanning").onclick = () => {
+            state.insight.mode = "planning";
+            renderInsightTab();
+          };
           document.getElementById("openInsightDrawerBtn").onclick = () => setInsightDrawer(true);
           document.getElementById("closeInsightDrawerBtn").onclick = () => setInsightDrawer(false);
           document.getElementById("drawerDoneBtn").onclick = () => setInsightDrawer(false);
@@ -2975,7 +3074,7 @@
             }
           });
           const resetAllInsightFilters = () => {
-            state.insight = { timeframe: "all", status: "all", region: "", audTrack: "", phase: "" };
+            state.insight = { mode: state.insight.mode || "history", timeframe: "all", histExec: "all", region: "", audTrack: "", phase: "" };
             renderInsightTab();
           };
           document.getElementById("drawerResetBtn").onclick = resetAllInsightFilters;
