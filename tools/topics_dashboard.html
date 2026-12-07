@@ -707,6 +707,8 @@
       <div class="sync-bridge-bar" id="pendingMetricsBanner" style="display:none;"></div>
       <!-- P3 满 35 篇提醒条 -->
       <div class="sync-bridge-bar" id="p3MilestoneBanner" style="display:none;"></div>
+      <!-- 满 100 篇历史快照表提醒条 -->
+      <div class="sync-bridge-bar" id="snapshotMilestoneBanner" style="display:none;"></div>
 
       <!-- 今日推荐双帖 -->
       <div class="card">
@@ -1989,6 +1991,7 @@
 
       function renderP3MilestoneReminder() {
         const banner = document.getElementById("p3MilestoneBanner");
+        const snapBanner = document.getElementById("snapshotMilestoneBanner");
         const note = document.getElementById("p3MilestoneNote");
         if (!banner || !note) return;
         const pubPosts = (DATA?.history || []).filter(p => getEffectivePostStatus(p) === "published");
@@ -2009,16 +2012,33 @@
             renderDynamicViews();
             switchToTab("bank");
           };
-          note.style.display = "none";
-          note.textContent = "";
-        } else if (p3Pub === 0) {
-          banner.style.display = "none";
-          banner.innerHTML = "";
-          note.style.display = "block";
-          note.textContent = `P3 决策选中介提醒已设：当前已发 ${pubTotal} / 35 篇（满 35 篇将自动在顶部高亮提醒穿插 P3 信任帖）`;
         } else {
           banner.style.display = "none";
           banner.innerHTML = "";
+        }
+
+        if (snapBanner) {
+          if (pubTotal >= 100) {
+            snapBanner.style.display = "flex";
+            snapBanner.innerHTML = `
+              <div style="font-size:12px;line-height:1.5;">
+                <b>已发满 <span class="mono">${pubTotal}</span> 篇！建议在 D1 新增历史快照表（<span class="mono">post_metric_snapshots</span>）</b>
+                <div class="card-sub" style="margin-top:2px;">样本量已足够画单篇 7 天 / 30 天搜索增长曲线并精准核算聚光 / 薯条投流 ROI。</div>
+              </div>
+            `;
+          } else {
+            snapBanner.style.display = "none";
+            snapBanner.innerHTML = "";
+          }
+        }
+
+        const notes = [];
+        if (p3Pub === 0 && pubTotal < 35) notes.push(`P3 决策选中介 ${pubTotal}/35 篇`);
+        if (pubTotal < 100) notes.push(`历史快照表升级 ${pubTotal}/100 篇`);
+        if (notes.length) {
+          note.style.display = "block";
+          note.textContent = `里程碑自动提醒已设：${notes.join(" ｜ ")}（达标后自动在顶部高亮提醒）`;
+        } else {
           note.style.display = "none";
           note.textContent = "";
         }

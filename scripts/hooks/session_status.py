@@ -124,11 +124,15 @@ def main() -> None:
             p3_note = f" REMINDER: {pub_total} published posts with 0 P3_agency_vet — time to pin & publish P3 trust posts!"
         else:
             p3_note = f" P3_milestone={pub_total}/35."
+    if pub_total >= 100:
+        snap_note = f" REMINDER: {pub_total} published posts reached 100+ — time to add post_metric_snapshots table for 7d/30d search growth curves & ad ROI!"
+    else:
+        snap_note = f" Snapshot_milestone={pub_total}/100."
     msg = (
         f"[Daxi Session Status] Sprint 1 authored: {len(sprint_posts)} posts ({', '.join(sprint_posts)}). "
         f"Awaiting T+48h metrics: {len(awaiting_metrics)} ({', '.join(awaiting_metrics) or 'none'}). "
         f"Facts >=75d old in knowledge/facts_2026.md: {', '.join(stale_facts) or 'none'}."
-        f"{cloud_note}{missed_note}{p3_note}{pool_note}"
+        f"{cloud_note}{missed_note}{p3_note}{snap_note}{pool_note}"
     )
     print(json.dumps({"injectSteps": [{"systemMessage": {"systemMessage": msg}}]}, ensure_ascii=False))
 
