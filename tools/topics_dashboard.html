@@ -360,7 +360,7 @@
     .cluster-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 11px; padding: 11px 13px; display: flex; flex-direction: column; gap: 6px; }
 
     label.field { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; font-weight: 700; color: var(--text-secondary); }
-    input[type="text"], input[type="date"], select, textarea {
+    input[type="text"], input[type="password"], input[type="number"], input[type="date"], select, textarea {
       background: var(--panel-2); color: var(--text); border: 1px solid var(--border-strong); border-radius: 8px; padding: 6px 9px; font-size: 12px; font-family: inherit; width: 100%;
     }
     .filter-bar { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 8px; }
@@ -440,6 +440,24 @@
     .toast { position: fixed; right: 20px; bottom: 20px; background: #065f46; color: #ecfdf5; border: 1px solid #10b981; padding: 9px 14px; border-radius: 10px; font-size: 12px; font-weight: 700; z-index: 99; opacity: 0; pointer-events: none; transition: opacity 0.18s; }
     .toast.show { opacity: 1; }
     details summary { cursor: pointer; font-size: 13px; font-weight: 800; color: var(--heading-highlight); }
+
+    .login-overlay, .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(2, 6, 23, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+      backdrop-filter: blur(6px);
+    }
+    :root[data-theme="light"] .login-overlay, :root[data-theme="light"] .modal-backdrop { background: rgba(15, 23, 42, 0.45); }
+    .login-overlay.open, .modal-backdrop.open { display: flex; }
+    .login-card, .modal-card {
+      width: 100%; max-width: 400px; background: var(--panel); border: 1px solid var(--border-strong);
+      border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+    .modal-card { max-width: 460px; }
+    .login-title { font-size: 17px; font-weight: 900; color: var(--text); }
+    .login-err { font-size: 12px; color: var(--rose); font-weight: 700; min-height: 16px; }
+    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   </style>
 </head>
 <body>
@@ -471,7 +489,8 @@
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
       </button>
-      <a class="btn" href="./dashboard.html">返回模板工坊</a>
+      <button class="btn" id="logoutBtn" type="button" style="display:none;">退出登录</button>
+      <a class="btn" id="workshopLink" href="./dashboard.html">返回模板工坊</a>
     </div>
   </header>
 
@@ -682,7 +701,7 @@
         <div class="card-hdr">
           <div>
             <div class="card-title">聚光关键词词包（建议先选「空白机会词」补进选题库）</div>
-            <div class="card-sub">在聚光后台 → 关键词规划工具导出表格后，运行导入命令即可自动剔除艺术生/博士/低龄并按 P1–P5 归类</div>
+            <div class="card-sub" id="kwCardSub">在聚光后台 → 关键词规划工具导出表格后，运行导入命令即可自动剔除艺术生/博士/低龄并按 P1–P5 归类</div>
           </div>
           <button class="btn sm primary" id="copyJuguangCliBtn">复制聚光CSV导入命令</button>
         </div>
@@ -811,7 +830,7 @@
         <div class="card-hdr">
           <div>
             <div class="card-title">已生成历史帖子清单（发布状态沟通桥）</div>
-            <div class="card-sub">在此切换每篇已生成帖子的「已发 / 未发」状态；标记为「未发」的帖子将自动归入「帖子覆盖数据」的「漏发」统计，并可一键复制同步命令告知 AI</div>
+            <div class="card-sub" id="histCardSub">在此切换每篇已生成帖子的「已发 / 未发」状态；标记为「未发」的帖子将自动归入「帖子覆盖数据」的「漏发」统计，并可一键复制同步命令告知 AI</div>
           </div>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -890,18 +909,191 @@
     </div>
   </aside>
 
+  <!-- 登录弹窗（云端模式） -->
+  <div class="login-overlay" id="loginOverlay">
+    <form class="login-card" id="loginForm">
+      <div>
+        <span class="brand-badge">大熙教育 · 云端工作台</span>
+        <div class="login-title" style="margin-top:8px;">小红书选题与排期系统</div>
+        <div class="card-sub" style="margin-top:4px;">请输入管理员密码以连接云端数据库</div>
+      </div>
+      <label class="field">管理员密码
+        <input type="password" id="loginPassword" placeholder="请输入密码..." autocomplete="current-password" required>
+      </label>
+      <div class="login-err" id="loginError"></div>
+      <button class="btn primary" id="loginSubmitBtn" type="submit" style="justify-content:center;padding:9px 14px;">登录进入工作台</button>
+    </form>
+  </div>
+
+  <!-- 历史帖子数据录入弹窗（云端模式） -->
+  <div class="modal-backdrop" id="metricsModal">
+    <form class="modal-card" id="metricsForm">
+      <div class="card-hdr">
+        <div>
+          <div class="card-title" id="metricsModalTitle">录入数据</div>
+          <div class="card-sub" id="metricsModalSub"></div>
+        </div>
+        <button class="btn sm" id="metricsCancelBtn" type="button">✕ 关闭</button>
+      </div>
+      <div class="modal-grid">
+        <label class="field">曝光量<input type="number" id="mImpressions" min="0" value="0"></label>
+        <label class="field">观看数<input type="number" id="mViews" min="0" value="0"></label>
+        <label class="field">评论数<input type="number" id="mComments" min="0" value="0"></label>
+        <label class="field">收藏数<input type="number" id="mSaves" min="0" value="0"></label>
+        <label class="field">私信线索<input type="number" id="mDmLeads" min="0" value="0"></label>
+        <label class="field">加微人数<input type="number" id="mWechatAdds" min="0" value="0"></label>
+        <label class="field">签约成单<input type="number" id="mSignedDeals" min="0" value="0"></label>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button class="btn sm" id="metricsCloseBtn" type="button">取消</button>
+        <button class="btn sm primary" id="metricsSaveBtn" type="submit">保存至云端数据库</button>
+      </div>
+    </form>
+  </div>
+
+  <input type="file" id="juguangFileInput" accept=".csv,text/csv" style="display:none;">
   <div class="toast" id="toast">已复制</div>
 
-  <script src="./topics_catalog.js"></script>
+  <script src="./topics_catalog.js" onerror="void 0"></script>
   <script>
-    (() => {
-      const DATA = window.DAXI_TOPICS_DATA;
-      if (!DATA) {
+    (async () => {
+      const IS_CLOUD = location.protocol === "http:" || location.protocol === "https:";
+      let DATA = null;
+      let initialized = false;
+      let editingMetricsPostId = null;
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
+      }
+
+      // Theme Toggle (works even on Login screen before bootstrap loads)
+      const THEME_KEY = "daxi_topics_theme";
+      function applyTheme(theme) {
+        const mode = theme === "light" ? "light" : "dark";
+        document.documentElement.dataset.theme = mode;
+        const btn = document.getElementById("themeToggleBtn");
+        if (btn) {
+          btn.setAttribute("aria-checked", mode === "dark" ? "true" : "false");
+          btn.title = mode === "dark" ? "当前夜间模式，点击切换白天模式" : "当前白天模式，点击切换夜间模式";
+        }
+      }
+      applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+      document.getElementById("themeToggleBtn").onclick = () => {
+        const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+        localStorage.setItem(THEME_KEY, next);
+        applyTheme(next);
+      };
+
+      async function apiFetch(path, opts = {}) {
+        const res = await fetch(path, {
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json", ...(opts.headers || {}) },
+          ...opts,
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 401 && path !== "/api/auth/login") {
+          document.getElementById("loginOverlay").classList.add("open");
+          throw new Error("AUTH_REQUIRED");
+        }
+        if (!res.ok) {
+          throw new Error(data.error || `请求失败 (${res.status})`);
+        }
+        return data;
+      }
+
+      if (IS_CLOUD) {
+        document.getElementById("workshopLink").style.display = "none";
+        document.getElementById("logoutBtn").style.display = "inline-flex";
+        document.getElementById("logoutBtn").onclick = async () => {
+          await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
+          document.getElementById("loginPassword").value = "";
+          document.getElementById("loginError").textContent = "";
+          document.getElementById("loginOverlay").classList.add("open");
+        };
+      }
+
+      async function loadInitialData() {
+        if (!IS_CLOUD) {
+          return window.DAXI_TOPICS_DATA || null;
+        }
+        try {
+          return await apiFetch("/api/bootstrap", { method: "GET" });
+        } catch (err) {
+          if (err.message === "AUTH_REQUIRED") {
+            document.getElementById("metaHeader").textContent = "等待登录云端工作台...";
+            document.getElementById("loginOverlay").classList.add("open");
+            return null;
+          }
+          document.getElementById("metaHeader").textContent = `加载云端数据失败：${err.message}`;
+          return null;
+        }
+      }
+
+      document.getElementById("loginForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById("loginError");
+        const pw = document.getElementById("loginPassword").value.trim();
+        errEl.textContent = "";
+        try {
+          await apiFetch("/api/auth/login", { method: "POST", body: JSON.stringify({ password: pw }) });
+          document.getElementById("loginOverlay").classList.remove("open");
+          DATA = await apiFetch("/api/bootstrap", { method: "GET" });
+          bootWithData(DATA);
+        } catch (err) {
+          errEl.textContent = err.message || "登录失败";
+        }
+      };
+
+      DATA = await loadInitialData();
+      if (!DATA && !IS_CLOUD) {
         document.getElementById("metaHeader").textContent = "未找到数据文件，请先运行同步命令。";
         return;
       }
 
-      // Pure Chinese Translation Dictionary (Zero internal code leaked into visible UI)
+      // Hold mutable references rebuilt cleanly whenever bootstrap refreshes
+      let DEFAULT_WEIGHTS = {};
+      let KW_MAP = {};
+      let CLUSTER_MAP = {};
+      const state = {
+        simTrack: "01",
+        simDate: "",
+        weights: {},
+        insight: { timeframe: "all", status: "all", region: "", audTrack: "", phase: "" },
+        histStatus: "all",
+        drawerOpen: false,
+        selectedTopicId: null,
+      };
+
+      function hydrateDataGlobals(freshData) {
+        DATA = freshData;
+        DEFAULT_WEIGHTS = JSON.parse(JSON.stringify(DATA.config.scoring_weights));
+        KW_MAP = {};
+        (DATA.keyword_packs || []).forEach(k => { KW_MAP[k.keyword] = k; });
+        CLUSTER_MAP = {};
+        (DATA.clusters || []).forEach(c => { CLUSTER_MAP[c.id] = c; });
+        if (!state.simDate) state.simDate = DATA.reference_date;
+        if (!Object.keys(state.weights).length) state.weights = JSON.parse(JSON.stringify(DEFAULT_WEIGHTS));
+        if (!state.selectedTopicId || !DATA.topics.some(t => t.id === state.selectedTopicId)) {
+          state.selectedTopicId = DATA.topics[0]?.id || null;
+        }
+      }
+
+      async function refreshFromCloud() {
+        if (!IS_CLOUD) return;
+        const fresh = await apiFetch("/api/bootstrap", { method: "GET" });
+        hydrateDataGlobals(fresh);
+        const readyCnt = getReadyTopics().length;
+        document.getElementById("metaHeader").textContent =
+          `云端实时库 · 基准日：${DATA.reference_date} · 可用选题 ${readyCnt} 条 · 词包 ${(DATA.keyword_packs||[]).length} 个`;
+        renderDynamicViews();
+      }
+
+      const DEFAULT_WEIGHTS_UNUSED = null;
+      const KW_MAP_UNUSED = null;
       const TIER_KEYS = ["tier_a_cash_cow", "tier_b_prestige_halo", "tier_c_reach_trust"];
       const TIER_CN = { tier_a_cash_cow: "高毛利主粮", tier_b_prestige_halo: "名校立人设", tier_c_reach_trust: "破圈信任弹" };
       const TIER_PILL = { tier_a_cash_cow: "pill-tA", tier_b_prestige_halo: "pill-tB", tier_c_reach_trust: "pill-tC" };
@@ -957,29 +1149,6 @@
       };
       const NICHE_CN = { art_portfolio: "艺术生/作品集", phd_research: "博士/申博", k12_junior: "低龄中小学" };
 
-      const DEFAULT_WEIGHTS = JSON.parse(JSON.stringify(DATA.config.scoring_weights));
-      const KW_MAP = {};
-      (DATA.keyword_packs || []).forEach(k => { KW_MAP[k.keyword] = k; });
-      const CLUSTER_MAP = {};
-      (DATA.clusters || []).forEach(c => { CLUSTER_MAP[c.id] = c; });
-
-      const state = {
-        simTrack: "01",
-        simDate: DATA.reference_date,
-        weights: JSON.parse(JSON.stringify(DEFAULT_WEIGHTS)),
-        insight: { timeframe: "all", status: "all", region: "", audTrack: "", phase: "" },
-        histStatus: "all",
-        drawerOpen: false,
-        selectedTopicId: DATA.topics[0]?.id || null,
-      };
-
-      function showToast(msg) {
-        const el = document.getElementById("toast");
-        el.textContent = msg;
-        el.classList.add("show");
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => el.classList.remove("show"), 1800);
-      }
       function copyText(txt, label = "已复制到剪贴板") {
         if (navigator.clipboard?.writeText) {
           navigator.clipboard.writeText(txt).then(() => showToast(label)).catch(() => showToast(label));
@@ -1563,10 +1732,20 @@
           <div style="font-size:12px;color:var(--text-secondary);"><b>切入角度：</b>${sel.angle_hook}</div>
           <div class="card-sub">合集：${clName} · 可跨季复用：${sel.recyclable ? "是" : "否"} · 衍生来源：${sel.parent_post_id || "原创选题"}</div>
           ${sc ? `<div class="comp-details">${sc.components.map(c => `<div><b>${c.label} (${c.points}/${c.max})</b>：${c.detail}</div>`).join("")}</div>` : ""}
-          <div class="code-box">${consumeCmd}</div>
-          <button class="btn sm primary" id="copyConsumeCmdBtn">复制标记已出稿命令</button>
+          ${IS_CLOUD ? "" : `<div class="code-box">${consumeCmd}</div>`}
+          <button class="btn sm primary" id="copyConsumeCmdBtn">${IS_CLOUD ? "标记为已出稿" : "复制标记已出稿命令"}</button>
         `;
-        document.getElementById("copyConsumeCmdBtn").onclick = () => copyText(consumeCmd, "已复制标记命令");
+        document.getElementById("copyConsumeCmdBtn").onclick = async () => {
+          if (!IS_CLOUD) return copyText(consumeCmd, "已复制标记命令");
+          try {
+            await apiFetch(`/api/topics/${encodeURIComponent(sel.id)}/status`, {
+              method: "PATCH",
+              body: JSON.stringify({ status: "consumed", consumed_by: `${formatYYMMDD(state.simDate)}-${sel.track}`, consumed_date: state.simDate }),
+            });
+            await refreshFromCloud();
+            showToast(`已将 ${sel.id} 标记为已出稿并保存至云端`);
+          } catch (err) { showToast(`操作失败：${err.message}`); }
+        };
       }
 
       const REGION_CAL_KEYS = {
@@ -1641,10 +1820,9 @@
         } catch { return {}; }
       }
       let postOverrides = loadPostOverrides();
-      // Prune overrides that already match CSV state
-      (() => {
+      function pruneOverridesWithData() {
         const byId = {};
-        for (const p of (DATA.history || [])) byId[p.post_id] = p.publish_status || "published";
+        for (const p of (DATA?.history || [])) byId[p.post_id] = p.publish_status || "published";
         let changed = false;
         for (const [pid, val] of Object.entries(postOverrides)) {
           if (!byId[pid] || byId[pid] === val) {
@@ -1653,15 +1831,31 @@
           }
         }
         if (changed) localStorage.setItem(OVERRIDES_KEY, JSON.stringify(postOverrides));
-      })();
+      }
 
       function getEffectivePostStatus(post) {
+        if (IS_CLOUD) return post.publish_status || "published";
         return postOverrides[post.post_id] || post.publish_status || "published";
       }
 
-      function setPostOverride(postId, nextStatus) {
+      async function setPostOverride(postId, nextStatus) {
         const post = (DATA.history || []).find(p => p.post_id === postId);
         if (!post) return;
+        if (IS_CLOUD) {
+          try {
+            await apiFetch(`/api/posts/${encodeURIComponent(postId)}/status`, {
+              method: "PATCH",
+              body: JSON.stringify({ publish_status: nextStatus }),
+            });
+            post.publish_status = nextStatus;
+            renderHistoryTab();
+            renderInsightTab();
+            showToast(`${postId} 已更新为「${nextStatus === "missed" ? "未发（计入漏发）" : "已发"}」并存入云库`);
+          } catch (err) {
+            showToast(`保存失败：${err.message}`);
+          }
+          return;
+        }
         const base = post.publish_status || "published";
         if (nextStatus === base) delete postOverrides[postId];
         else postOverrides[postId] = nextStatus;
@@ -2073,7 +2267,7 @@
         document.getElementById("histSummary").innerHTML =
           `当前显示 <b class="mono">${rows.length} / ${allHist.length}</b> 篇 ｜ 已发 <b class="mono" style="color:var(--green)">${viewPub}</b> · 漏发 <b class="mono" style="color:${viewMissed ? "var(--rose)" : "var(--muted)"}">${viewMissed}</b>`;
 
-        const changes = getUnsyncedChanges();
+        const changes = IS_CLOUD ? { published: [], missed: [] } : getUnsyncedChanges();
         const unsyncedCount = changes.published.length + changes.missed.length;
         const syncBar = document.getElementById("syncBridgeBar");
         if (unsyncedCount > 0) {
@@ -2112,9 +2306,9 @@
         tbody.innerHTML = rows.map(p => {
           const eff = getEffectivePostStatus(p);
           const base = p.publish_status || "published";
-          const unsynced = eff !== base;
+          const unsynced = !IS_CLOUD && (eff !== base);
           const metrics = p.impressions > 0
-            ? `曝光 ${p.impressions} · CTR ${p.cover_ctr_pct}%`
+            ? `曝光 ${p.impressions} · CTR ${p.cover_ctr_pct}%${p.dm_leads > 0 ? ` · 私信 ${p.dm_leads}` : ""}`
             : "待录入数据";
           return `
             <tr style="cursor:default;">
@@ -2129,7 +2323,10 @@
                   ${p.primary_keyword ? `<span class="pill pill-kw">${p.primary_keyword}</span>` : ""}
                 </div>
               </td>
-              <td class="mono" style="font-size:11.5px;color:var(--text-secondary);white-space:nowrap;">${metrics}</td>
+              <td class="mono" style="font-size:11.5px;color:var(--text-secondary);white-space:nowrap;">
+                <div>${metrics}</div>
+                ${IS_CLOUD ? `<button type="button" class="btn sm" data-edit-metrics="${p.post_id}" style="margin-top:4px;">录入数据</button>` : ""}
+              </td>
               <td style="white-space:nowrap;">
                 <div style="display:flex;align-items:center;gap:6px;">
                   <div class="pub-toggle">
@@ -2146,6 +2343,25 @@
         tbody.querySelectorAll("[data-toggle-post]").forEach(btn => {
           btn.onclick = () => setPostOverride(btn.dataset.togglePost, btn.dataset.toggleVal);
         });
+        tbody.querySelectorAll("[data-edit-metrics]").forEach(btn => {
+          btn.onclick = () => openMetricsModal(btn.dataset.editMetrics);
+        });
+      }
+
+      function openMetricsModal(postId) {
+        const p = (DATA.history || []).find(x => x.post_id === postId);
+        if (!p) return;
+        editingMetricsPostId = postId;
+        document.getElementById("metricsModalTitle").textContent = `录入数据 · ${p.post_id}`;
+        document.getElementById("metricsModalSub").textContent = p.cover_title || "";
+        document.getElementById("mImpressions").value = Number(p.impressions || 0);
+        document.getElementById("mViews").value = Number(p.views || 0);
+        document.getElementById("mComments").value = Number(p.comments || 0);
+        document.getElementById("mSaves").value = Number(p.saves || 0);
+        document.getElementById("mDmLeads").value = Number(p.dm_leads || 0);
+        document.getElementById("mWechatAdds").value = Number(p.wechat_adds || 0);
+        document.getElementById("mSignedDeals").value = Number(p.signed_deals || 0);
+        document.getElementById("metricsModal").classList.add("open");
       }
 
       function renderInsightTab() {
@@ -2333,127 +2549,224 @@
         AUD_KEYS.filter(a => DATA.config.audience_groups[a].track === "02").forEach(a => addOpt(`aud:${a}`, `↳ ${AUD_CN[a]}`));
       }
 
-      // Populate dropdowns (100% Chinese labels)
-      populateAudTrackSelect(document.getElementById("fAudTrack"));
-      populateAudTrackSelect(document.getElementById("kwAudTrack"));
-      PHASE_KEYS.forEach(p => {
-        for (const id of ["kwPhase", "fPhase", "newPhase"]) {
-          const opt = document.createElement("option");
-          opt.value = p; opt.textContent = PHASE_CN[p];
-          document.getElementById(id).appendChild(opt);
+      function bootWithData(freshData) {
+        hydrateDataGlobals(freshData);
+        pruneOverridesWithData();
+
+        if (!initialized) {
+          initialized = true;
+          populateAudTrackSelect(document.getElementById("fAudTrack"));
+          populateAudTrackSelect(document.getElementById("kwAudTrack"));
+          PHASE_KEYS.forEach(p => {
+            for (const id of ["kwPhase", "fPhase", "newPhase"]) {
+              const opt = document.createElement("option");
+              opt.value = p; opt.textContent = PHASE_CN[p];
+              document.getElementById(id).appendChild(opt);
+            }
+          });
+          AUD_KEYS.forEach(a => {
+            const opt = document.createElement("option");
+            opt.value = a; opt.textContent = AUD_CN[a];
+            document.getElementById("newAud").appendChild(opt);
+          });
+          (DATA.clusters || []).forEach(c => {
+            const opt = document.createElement("option");
+            opt.value = c.id; opt.textContent = `${c.name}（${c.track === "01" ? "本申硕" : "高申本"}）`;
+            document.getElementById("newCluster").appendChild(opt);
+          });
+          DATA.coverage_matrix.regions.forEach(r => {
+            for (const id of ["fRegion", "histRegion"]) {
+              const opt = document.createElement("option");
+              opt.value = r; opt.textContent = r;
+              document.getElementById(id).appendChild(opt);
+            }
+          });
+
+          if (IS_CLOUD) {
+            document.getElementById("copyJuguangCliBtn").textContent = "上传聚光 CSV 导入云库";
+            document.getElementById("copyNewCliBtn").textContent = "写入云端选题库";
+            document.getElementById("copyCapBtn").textContent = "保存到云端灵感箱";
+            document.getElementById("kwCardSub").textContent = "在聚光后台 → 关键词规划工具导出表格后，点击右侧按钮上传 CSV，自动剔除艺术生/博士/低龄并按 P1–P5 归类入云库";
+            document.getElementById("histCardSub").textContent = "在此切换每篇已生成帖子的「已发 / 未发」状态或录入数据；所有改动实时写入云端数据库，AI 下次开聊自动读取";
+            document.getElementById("newCliOutput").style.display = "none";
+          }
+
+          document.getElementById("simDate").value = state.simDate;
+          document.getElementById("simDate").onchange = e => { if (e.target.value) { state.simDate = e.target.value; renderDynamicViews(); } };
+
+          document.querySelectorAll(".tab-btn").forEach(btn => {
+            btn.onclick = () => {
+              document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+              document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+              btn.classList.add("active");
+              document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+              if (btn.dataset.tab !== "insight") setInsightDrawer(false);
+            };
+          });
+
+          document.getElementById("openInsightDrawerBtn").onclick = () => setInsightDrawer(true);
+          document.getElementById("closeInsightDrawerBtn").onclick = () => setInsightDrawer(false);
+          document.getElementById("drawerDoneBtn").onclick = () => setInsightDrawer(false);
+          document.getElementById("insightDrawerBackdrop").onclick = () => setInsightDrawer(false);
+          document.addEventListener("keydown", e => {
+            if (e.key === "Escape") {
+              if (state.drawerOpen) setInsightDrawer(false);
+              document.getElementById("metricsModal").classList.remove("open");
+            }
+          });
+          const resetAllInsightFilters = () => {
+            state.insight = { timeframe: "all", status: "all", region: "", audTrack: "", phase: "" };
+            renderInsightTab();
+          };
+          document.getElementById("drawerResetBtn").onclick = resetAllInsightFilters;
+          document.getElementById("insightQuickResetBtn").onclick = resetAllInsightFilters;
+
+          document.getElementById("metricsCancelBtn").onclick = () => document.getElementById("metricsModal").classList.remove("open");
+          document.getElementById("metricsCloseBtn").onclick = () => document.getElementById("metricsModal").classList.remove("open");
+          document.getElementById("metricsForm").onsubmit = async (e) => {
+            e.preventDefault();
+            if (!editingMetricsPostId || !IS_CLOUD) return;
+            try {
+              await apiFetch(`/api/posts/${encodeURIComponent(editingMetricsPostId)}/metrics`, {
+                method: "PATCH",
+                body: JSON.stringify({
+                  impressions: Number(document.getElementById("mImpressions").value || 0),
+                  views: Number(document.getElementById("mViews").value || 0),
+                  comments: Number(document.getElementById("mComments").value || 0),
+                  saves: Number(document.getElementById("mSaves").value || 0),
+                  dm_leads: Number(document.getElementById("mDmLeads").value || 0),
+                  wechat_adds: Number(document.getElementById("mWechatAdds").value || 0),
+                  signed_deals: Number(document.getElementById("mSignedDeals").value || 0),
+                }),
+              });
+              document.getElementById("metricsModal").classList.remove("open");
+              await refreshFromCloud();
+              showToast(`已保存 ${editingMetricsPostId} 数据至云端数据库`);
+            } catch (err) {
+              showToast(`保存失败：${err.message}`);
+            }
+          };
+
+          document.getElementById("simTrack01").onclick = () => {
+            state.simTrack = "01"; document.getElementById("simTrack01").classList.add("active"); document.getElementById("simTrack02").classList.remove("active"); renderDynamicViews();
+          };
+          document.getElementById("simTrack02").onclick = () => {
+            state.simTrack = "02"; document.getElementById("simTrack02").classList.add("active"); document.getElementById("simTrack01").classList.remove("active"); renderDynamicViews();
+          };
+          document.getElementById("resetWeightsBtn").onclick = () => {
+            state.weights = JSON.parse(JSON.stringify(DEFAULT_WEIGHTS)); initSliders(); renderDynamicViews(); showToast("已恢复默认权重");
+          };
+          document.getElementById("copyWeightsBtn").onclick = () => copyText(JSON.stringify(state.weights, null, 2), "已复制权重配置");
+          document.getElementById("copyPlanCliBtn").onclick = () => copyText(`python3 scripts/topic_pool.py plan --days 10 --start ${addDaysStr(state.simDate, 1)}`, "已复制排期命令");
+
+          document.getElementById("copyJuguangCliBtn").onclick = () => {
+            if (!IS_CLOUD) return copyText("python3 scripts/topic_pool.py import-juguang ~/Downloads/juguang_keywords.csv", "已复制聚光导入命令");
+            document.getElementById("juguangFileInput").click();
+          };
+          document.getElementById("juguangFileInput").onchange = async (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            try {
+              const csvText = await file.text();
+              const res = await apiFetch("/api/keywords/import", {
+                method: "POST",
+                body: JSON.stringify({ csv_text: csvText, track: "auto" }),
+              });
+              await refreshFromCloud();
+              showToast(`已导入 ${res.imported} 个关键词（自动拦截 ${res.dropped} 个排除赛道词）`);
+            } catch (err) {
+              showToast(`导入失败：${err.message}`);
+            } finally {
+              e.target.value = "";
+            }
+          };
+
+          ["kwSearch", "kwAudTrack", "kwPhase", "kwCov"].forEach(id => {
+            document.getElementById(id).addEventListener("input", renderSourcingTab);
+            document.getElementById(id).addEventListener("change", renderSourcingTab);
+          });
+          document.querySelectorAll("[data-hist-status]").forEach(btn => {
+            btn.onclick = () => {
+              document.querySelectorAll("[data-hist-status]").forEach(b => b.classList.remove("primary"));
+              btn.classList.add("primary");
+              state.histStatus = btn.dataset.histStatus;
+              renderHistoryTab();
+            };
+          });
+          document.getElementById("histSearch").addEventListener("input", renderHistoryTab);
+          document.getElementById("histTrack").addEventListener("change", renderHistoryTab);
+          document.getElementById("histRegion").addEventListener("change", renderHistoryTab);
+          ["fSearch", "fAudTrack", "fPhase", "fRegion", "fStatus"].forEach(id => {
+            document.getElementById(id).addEventListener("input", renderDynamicViews);
+            document.getElementById(id).addEventListener("change", renderDynamicViews);
+          });
+          ["newId", "newTrack", "newTier", "newArch", "newPhase", "newAud", "newCluster", "newKw", "newTitle", "newRegions", "newMonths", "newSeg", "newHook"].forEach(id => {
+            document.getElementById(id).addEventListener("input", updateNewTopicHelper);
+            document.getElementById(id).addEventListener("change", updateNewTopicHelper);
+          });
+
+          document.getElementById("copyNewCliBtn").onclick = async () => {
+            if (!IS_CLOUD) return copyText(updateNewTopicHelper(), "已复制新增命令");
+            const payload = {
+              id: document.getElementById("newId").value.trim() || `M-2026-${Date.now().toString().slice(-3)}`,
+              track: document.getElementById("newTrack").value,
+              commercial_tier: document.getElementById("newTier").value,
+              archetype: document.getElementById("newArch").value,
+              search_phase: document.getElementById("newPhase").value,
+              audience_group: document.getElementById("newAud").value,
+              cluster_id: document.getElementById("newCluster").value,
+              primary_keyword: document.getElementById("newKw").value.trim(),
+              title_draft: document.getElementById("newTitle").value.trim(),
+              regions: (document.getElementById("newRegions").value || "").split(/[,，\s]+/).map(x => x.trim()).filter(Boolean),
+              season_months: (document.getElementById("newMonths").value || "12,1,2").split(/[,，\s]+/).map(Number).filter(m => m >= 1 && m <= 12),
+              segment: document.getElementById("newSeg").value.trim() || "custom_seg",
+              angle_hook: document.getElementById("newHook").value.trim() || "待补充",
+            };
+            try {
+              await apiFetch("/api/topics", { method: "POST", body: JSON.stringify(payload) });
+              await refreshFromCloud();
+              document.getElementById("newTitle").value = "";
+              document.getElementById("newHook").value = "";
+              updateNewTopicHelper();
+              showToast(`选题 ${payload.id} 已写入云端库`);
+            } catch (err) {
+              showToast(`新增失败：${err.message}`);
+            }
+          };
+
+          document.getElementById("copyCapBtn").onclick = async () => {
+            const src = document.getElementById("capSource").value;
+            const tr = document.getElementById("capTrack").value;
+            const txt = document.getElementById("capText").value.trim();
+            if (!IS_CLOUD) {
+              return copyText(`python3 scripts/topic_pool.py capture "${(txt || "家长咨询细节").replace(/"/g, '\\"')}" --source ${src} --track ${tr}`, "已复制收集命令");
+            }
+            if (!txt) return showToast("请先填写一句问题或爆文角度");
+            try {
+              const res = await apiFetch("/api/inbox", {
+                method: "POST",
+                body: JSON.stringify({ source: src, track: tr, text: txt }),
+              });
+              document.getElementById("capText").value = "";
+              await refreshFromCloud();
+              showToast(`已保存 ${res.id} 至云端灵感箱`);
+            } catch (err) {
+              showToast(`保存失败：${err.message}`);
+            }
+          };
+
+          initSliders();
         }
-      });
-      AUD_KEYS.forEach(a => {
-        const opt = document.createElement("option");
-        opt.value = a; opt.textContent = AUD_CN[a];
-        document.getElementById("newAud").appendChild(opt);
-      });
-      (DATA.clusters || []).forEach(c => {
-        const opt = document.createElement("option");
-        opt.value = c.id; opt.textContent = `${c.name}（${c.track === "01" ? "本申硕" : "高申本"}）`;
-        document.getElementById("newCluster").appendChild(opt);
-      });
-      DATA.coverage_matrix.regions.forEach(r => {
-        for (const id of ["fRegion", "histRegion"]) {
-          const opt = document.createElement("option");
-          opt.value = r; opt.textContent = r;
-          document.getElementById(id).appendChild(opt);
-        }
-      });
 
-      const readyCountAll = getReadyTopics().length;
-      document.getElementById("metaHeader").textContent = `快照：${DATA.generated_at.replace("T", " ")} · 基准日：${DATA.reference_date} · 可用选题 ${readyCountAll} 条 · 词包 ${(DATA.keyword_packs||[]).length} 个`;
-      document.getElementById("simDate").value = state.simDate;
-      document.getElementById("simDate").onchange = e => { if (e.target.value) { state.simDate = e.target.value; renderDynamicViews(); } };
-
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.onclick = () => {
-          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-          document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-          btn.classList.add("active");
-          document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
-          if (btn.dataset.tab !== "insight") setInsightDrawer(false);
-        };
-      });
-
-      // Side drawer listeners
-      document.getElementById("openInsightDrawerBtn").onclick = () => setInsightDrawer(true);
-      document.getElementById("closeInsightDrawerBtn").onclick = () => setInsightDrawer(false);
-      document.getElementById("drawerDoneBtn").onclick = () => setInsightDrawer(false);
-      document.getElementById("insightDrawerBackdrop").onclick = () => setInsightDrawer(false);
-      document.addEventListener("keydown", e => { if (e.key === "Escape" && state.drawerOpen) setInsightDrawer(false); });
-      const resetAllInsightFilters = () => {
-        state.insight = { timeframe: "all", status: "all", region: "", audTrack: "", phase: "" };
-        renderInsightTab();
-      };
-      document.getElementById("drawerResetBtn").onclick = resetAllInsightFilters;
-      document.getElementById("insightQuickResetBtn").onclick = resetAllInsightFilters;
-
-      document.getElementById("simTrack01").onclick = () => {
-        state.simTrack = "01"; document.getElementById("simTrack01").classList.add("active"); document.getElementById("simTrack02").classList.remove("active"); renderDynamicViews();
-      };
-      document.getElementById("simTrack02").onclick = () => {
-        state.simTrack = "02"; document.getElementById("simTrack02").classList.add("active"); document.getElementById("simTrack01").classList.remove("active"); renderDynamicViews();
-      };
-      document.getElementById("resetWeightsBtn").onclick = () => {
-        state.weights = JSON.parse(JSON.stringify(DEFAULT_WEIGHTS)); initSliders(); renderDynamicViews(); showToast("已恢复默认权重");
-      };
-      document.getElementById("copyWeightsBtn").onclick = () => copyText(JSON.stringify(state.weights, null, 2), "已复制权重配置");
-      document.getElementById("copyPlanCliBtn").onclick = () => copyText(`python3 scripts/topic_pool.py plan --days 10 --start ${addDaysStr(state.simDate, 1)}`, "已复制排期命令");
-      document.getElementById("copyJuguangCliBtn").onclick = () => copyText("python3 scripts/topic_pool.py import-juguang ~/Downloads/juguang_keywords.csv", "已复制聚光导入命令");
-
-      ["kwSearch", "kwAudTrack", "kwPhase", "kwCov"].forEach(id => {
-        document.getElementById(id).addEventListener("input", renderSourcingTab);
-        document.getElementById(id).addEventListener("change", renderSourcingTab);
-      });
-      document.querySelectorAll("[data-hist-status]").forEach(btn => {
-        btn.onclick = () => {
-          document.querySelectorAll("[data-hist-status]").forEach(b => b.classList.remove("primary"));
-          btn.classList.add("primary");
-          state.histStatus = btn.dataset.histStatus;
-          renderHistoryTab();
-        };
-      });
-      document.getElementById("histSearch").addEventListener("input", renderHistoryTab);
-      document.getElementById("histTrack").addEventListener("change", renderHistoryTab);
-      document.getElementById("histRegion").addEventListener("change", renderHistoryTab);
-      ["fSearch", "fAudTrack", "fPhase", "fRegion", "fStatus"].forEach(id => {
-        document.getElementById(id).addEventListener("input", renderDynamicViews);
-        document.getElementById(id).addEventListener("change", renderDynamicViews);
-      });
-      ["newId", "newTrack", "newTier", "newArch", "newPhase", "newAud", "newCluster", "newKw", "newTitle", "newRegions", "newMonths", "newSeg", "newHook"].forEach(id => {
-        document.getElementById(id).addEventListener("input", updateNewTopicHelper);
-        document.getElementById(id).addEventListener("change", updateNewTopicHelper);
-      });
-      document.getElementById("copyNewCliBtn").onclick = () => copyText(updateNewTopicHelper(), "已复制新增命令");
-      document.getElementById("copyCapBtn").onclick = () => {
-        const src = document.getElementById("capSource").value;
-        const tr = document.getElementById("capTrack").value;
-        const txt = document.getElementById("capText").value.trim() || "家长咨询细节";
-        copyText(`python3 scripts/topic_pool.py capture "${txt.replace(/"/g, '\\"')}" --source ${src} --track ${tr}`, "已复制收集命令");
-      };
-
-      // Theme Toggle (Light / Dark with localStorage persistence)
-      const THEME_KEY = "daxi_topics_theme";
-      function applyTheme(theme) {
-        const mode = theme === "light" ? "light" : "dark";
-        document.documentElement.dataset.theme = mode;
-        const btn = document.getElementById("themeToggleBtn");
-        if (btn) {
-          btn.setAttribute("aria-checked", mode === "dark" ? "true" : "false");
-          btn.title = mode === "dark" ? "当前夜间模式，点击切换白天模式" : "当前白天模式，点击切换夜间模式";
-        }
+        const readyCountAll = getReadyTopics().length;
+        document.getElementById("metaHeader").textContent = IS_CLOUD
+          ? `云端实时库 · 基准日：${DATA.reference_date} · 可用选题 ${readyCountAll} 条 · 词包 ${(DATA.keyword_packs||[]).length} 个`
+          : `快照：${DATA.generated_at.replace("T", " ")} · 基准日：${DATA.reference_date} · 可用选题 ${readyCountAll} 条 · 词包 ${(DATA.keyword_packs||[]).length} 个`;
+        updateNewTopicHelper();
+        renderDynamicViews();
       }
-      applyTheme(localStorage.getItem(THEME_KEY) || "dark");
-      document.getElementById("themeToggleBtn").onclick = () => {
-        const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-        localStorage.setItem(THEME_KEY, next);
-        applyTheme(next);
-      };
 
-      initSliders();
-      updateNewTopicHelper();
-      renderDynamicViews();
+      if (DATA) bootWithData(DATA);
     })();
   </script>
 </body>

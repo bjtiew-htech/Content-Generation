@@ -1,0 +1,19 @@
+{
+  "name": "daxi-xhs-ops-cloud",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync:assets": "node ./sync_assets.mjs",
+    "dev": "npm run sync:assets && cf dev",
+    "build": "npm run sync:assets && cf build",
+    "deploy": "npm run sync:assets && cf deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0-rc.9",
+    "@cloudflare/workers-types": "^4.20250401.0",
+    "cf": "^1.0.0-rc.7",
+    "typescript": "^5.8.2",
+    "vite": "^7.3.8"
+  }
+}
