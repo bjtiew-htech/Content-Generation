@@ -481,6 +481,10 @@
     }
     #heatTable { min-width: 500px; }
     #heatTable th, #heatTable td { white-space: nowrap; }
+    .perf-table { min-width: 340px; }
+    .perf-table th, .perf-table td { white-space: nowrap; }
+    .perf-subcard { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .two-col > * { min-width: 0; }
     .heat-cell { border-radius: 6px; padding: 5px 6px; font-family: var(--mono); font-size: 11px; font-weight: 600; white-space: nowrap; }
     .heat-gap { background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }
     .heat-low { background: rgba(245, 158, 11, 0.14); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.35); }
@@ -696,6 +700,37 @@
   <main>
     <!-- TAB 1: 每日排期（每天打开看 1 分钟） -->
     <section class="tab-panel active" id="tab-daily">
+      <!-- T+48h 待录数据提醒条 -->
+      <div class="sync-bridge-bar" id="pendingMetricsBanner" style="display:none;"></div>
+
+      <!-- 今日推荐双帖 -->
+      <div class="card">
+        <div class="card-hdr">
+          <div class="card-title" id="heroCardTitle">今日推荐双帖（已按商业利润、搜索阶段、季节与防连发自动排第一）</div>
+          <button class="btn sm primary" id="copyTodayPairBtn">复制今日双帖出稿指令</button>
+        </div>
+        <div class="hero-grid" id="heroGrid"></div>
+      </div>
+
+      <!-- 未来 5 天排期日历 -->
+      <div class="card">
+        <div class="card-hdr">
+          <div class="card-title">未来 5 天双赛道排期预览（每天自动选最高分且 14 天不撞题）</div>
+          <button class="btn sm" id="copyPlanCliBtn">复制命令行排期指令</button>
+        </div>
+        <div class="plan-grid" id="planGrid"></div>
+      </div>
+
+      <!-- 未来 5 天组合纠偏 -->
+      <div class="card">
+        <div class="card-hdr">
+          <div class="card-title">按未来 5 天推荐排期执行后，内容结构会怎样改善？</div>
+          <div class="card-sub" id="planMeta"></div>
+        </div>
+        <div class="trajectory-grid" id="trajectoryGrid"></div>
+      </div>
+
+      <!-- 系统闭环说明（折叠收纳） -->
       <div class="card">
         <details>
           <summary>30 秒看懂这套选题系统怎么运转（点开查看业务闭环）</summary>
@@ -718,33 +753,6 @@
             </div>
           </div>
         </details>
-      </div>
-
-      <!-- 今日推荐双帖 -->
-      <div class="card">
-        <div class="card-hdr">
-          <div class="card-title" id="heroCardTitle">今日推荐双帖（已按商业利润、搜索阶段、季节与防连发自动排第一）</div>
-          <button class="btn sm primary" id="copyTodayPairBtn">复制今日双帖出稿指令</button>
-        </div>
-        <div class="hero-grid" id="heroGrid"></div>
-      </div>
-
-      <!-- 未来 10 天组合纠偏 -->
-      <div class="card">
-        <div class="card-hdr">
-          <div class="card-title">按未来 10 天推荐排期执行后，内容结构会怎样改善？</div>
-          <div class="card-sub" id="planMeta"></div>
-        </div>
-        <div class="trajectory-grid" id="trajectoryGrid"></div>
-      </div>
-
-      <!-- 未来 10 天排期日历 -->
-      <div class="card">
-        <div class="card-hdr">
-          <div class="card-title">未来 10 天双赛道排期预览（每天自动选最高分且 14 天不撞题）</div>
-          <button class="btn sm" id="copyPlanCliBtn">复制命令行排期指令</button>
-        </div>
-        <div class="plan-grid" id="planGrid"></div>
       </div>
 
       <!-- 折叠高级抽屉：算法黑盒透视与调权重 -->
@@ -996,6 +1004,18 @@
 
       <div class="kpi-strip insight-kpis" id="insightKpis"></div>
 
+      <!-- 0. 体裁与利润梯队效果战报（仅历史复盘模式展示） -->
+      <div class="card" id="perfReportCard">
+        <div class="card-hdr">
+          <div>
+            <div class="card-title">体裁与利润梯队效果战报（已录数据实发帖）</div>
+            <div class="card-sub" id="perfReportSub"></div>
+          </div>
+          <span class="scope-badge" id="perfScopeBadge"></span>
+        </div>
+        <div class="two-col" id="perfReportBody"></div>
+      </div>
+
       <!-- 1. 月度发文分布 / 未来 12 个月滚动储备 -->
       <div class="card">
         <div class="card-hdr">
@@ -1053,6 +1073,7 @@
             <button type="button" class="btn sm primary" data-hist-status="all" id="histBtnAll">全部</button>
             <button type="button" class="btn sm" data-hist-status="published" id="histBtnPub">已发</button>
             <button type="button" class="btn sm" data-hist-status="missed" id="histBtnMissed">漏发</button>
+            <button type="button" class="btn sm" data-hist-status="pending_metrics" id="histBtnPending">待录数据</button>
           </div>
           <div class="card-sub" id="histSummary"></div>
         </div>
@@ -1781,7 +1802,70 @@
         return (DATA.history || []).find(p => p.post_id === prefix || (p.publish_date === dateStr && p.track === tr)) || null;
       }
 
+      function getPendingMetricsPosts(onlyOverdue48h = false) {
+        const refDate = state.simDate || DATA?.reference_date || "";
+        return (DATA?.history || []).filter(p => {
+          if (getEffectivePostStatus(p) !== "published") return false;
+          if (Number(p.impressions || 0) !== 0) return false;
+          if (!onlyOverdue48h) return true;
+          return Boolean(p.publish_date && refDate && diffDays(refDate, p.publish_date) >= 2);
+        });
+      }
+
+      function getPostWinBadges(p) {
+        if (Number(p?.impressions || 0) <= 0) return "";
+        const ctr = Number(p.cover_ctr_pct || 0);
+        const dm = Number(p.dm_leads || 0);
+        const deals = Number(p.signed_deals || 0);
+        const saves = Number(p.saves || 0);
+        const pills = [];
+        if (ctr >= 14) pills.push(`<span class="pill pill-consumed">高CTR封面</span>`);
+        if (dm >= 3 || deals >= 1) pills.push(`<span class="pill pill-tA">高转化私信</span>`);
+        if (ctr >= 14 || dm >= 3 || deals >= 1 || saves >= 10) pills.push(`<span class="pill pill-queued">建议1拆5</span>`);
+        return pills.join("");
+      }
+
+      function switchToTab(tabName) {
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.tab === tabName);
+        });
+        document.querySelectorAll(".tab-panel").forEach(p => {
+          p.classList.toggle("active", p.id === `tab-${tabName}`);
+        });
+        if (tabName !== "insight") setInsightDrawer(false);
+      }
+
+      function openPendingMetricsQueue() {
+        state.histStatus = "pending_metrics";
+        state.pages.hist = 1;
+        renderHistoryTab();
+        switchToTab("history");
+      }
+
+      function renderPendingMetricsBanner() {
+        const banner = document.getElementById("pendingMetricsBanner");
+        if (!banner) return;
+        const overdue = getPendingMetricsPosts(true);
+        const allPending = getPendingMetricsPosts(false);
+        if (!overdue.length) {
+          banner.style.display = "none";
+          banner.innerHTML = "";
+          return;
+        }
+        banner.style.display = "flex";
+        const extraNote = allPending.length > overdue.length ? `（全库待录共 ${allPending.length} 篇）` : "";
+        banner.innerHTML = `
+          <div style="font-size:12px;line-height:1.5;">
+            <b>有 <span class="mono">${overdue.length}</span> 篇已发帖满 48 小时待录数据</b>${extraNote}
+            <div class="card-sub" style="margin-top:2px;">补录曝光、收藏与私信后，系统会自动更新体裁战报并标出「建议1拆5」赢家帖</div>
+          </div>
+          <button type="button" class="btn sm primary" id="jumpPendingMetricsBtn">去补录数据</button>
+        `;
+        document.getElementById("jumpPendingMetricsBtn").onclick = openPendingMetricsQueue;
+      }
+
       function renderDailyTab(res01, res02) {
+        renderPendingMetricsBanner();
         const heroes = [
           { label: "午间 12:30 · 本申硕专栏", tr: "01", item: res01.ranked[0], genPost: findGeneratedPostForDate(state.simDate, "01") },
           { label: "晚间 20:00 · 高申本与家长专栏", tr: "02", item: res02.ranked[0], genPost: findGeneratedPostForDate(state.simDate, "02") },
@@ -1804,7 +1888,7 @@
 
         const pendingHeroes = heroes.filter(h => !h.genPost && h.item);
         const pendingTodayPicks = pendingHeroes.map(h => ({ date: state.simDate, tr: h.tr, item: h.item }));
-        const plan = simulateForwardPlanJS(addDaysStr(state.simDate, 1), 10, state.weights, pendingTodayPicks);
+        const plan = simulateForwardPlanJS(addDaysStr(state.simDate, 1), 5, state.weights, pendingTodayPicks);
 
         document.getElementById("heroGrid").innerHTML = heroes.map(h => {
           if (h.genPost) {
@@ -1815,6 +1899,7 @@
             const metrics = p.impressions > 0
               ? `曝光 ${p.impressions} · CTR ${p.cover_ctr_pct}%${p.dm_leads > 0 ? ` · 私信 ${p.dm_leads}` : ""}`
               : "待录入数据";
+            const winBadges = getPostWinBadges(p);
             const tmrw = plan.schedule[0]?.slots[h.tr];
             const nextNote = tmrw
               ? `明日顺位推荐：[${tmrw.topic_id}] ${tmrw.title_draft}（${tmrw.total_score}分）`
@@ -1829,6 +1914,7 @@
                       <span class="pill ${TIER_PILL[p.commercial_tier] || ""}">${TIER_CN[p.commercial_tier] || ""}</span>
                       <span class="pill pill-phase">${PHASE_CN[p.search_phase] || ""}</span>
                       <span class="pill ${ARCH_PILL[p.archetype] || ""}">${ARCH_CN[p.archetype] || ""}</span>
+                      ${winBadges}
                     </div>
                     <div style="font-size:15.5px;font-weight:600;">${p.cover_title || p.post_id}</div>
                     <div class="card-sub">
@@ -1906,8 +1992,8 @@
           copyText(`使用 daxi-daily-post 生成 ${parts.join(" 和 ")}`, pendingHeroes.length === 1 ? "已复制待出稿指令" : "已复制今日双帖出稿指令");
         };
 
-        // 10-Day Plan + Portfolio Trajectories (already computed above)
-        document.getElementById("planMeta").textContent = `推演周期：${plan.start_date} 起共 10 天（20 篇）`;
+        // 5-Day Plan + Portfolio Trajectories (already computed above)
+        document.getElementById("planMeta").textContent = `推演周期：${plan.start_date} 起共 5 天（10 篇）`;
         document.getElementById("trajectoryGrid").innerHTML = ["01", "02"].map(tr => {
           const bt = plan.before_mix[tr].commercial_tier.shares, at = plan.after_mix[tr].commercial_tier.shares;
           const ba = plan.before_mix[tr].archetype.shares, aa = plan.after_mix[tr].archetype.shares;
@@ -1970,10 +2056,10 @@
           <g transform="translate(${n.x}, 16)">
             <rect width="196" height="122" rx="12" fill="var(--svg-box)" stroke="${n.color}" stroke-opacity="0.7" stroke-width="1.6"/>
             <rect width="196" height="6" rx="3" fill="${n.color}"/>
-            <text x="14" y="34" fill="var(--svg-title)" font-size="13.5" font-weight="800" font-family="Noto Sans SC, sans-serif">${n.title}</text>
-            <text x="14" y="64" fill="var(--svg-sub)" font-size="11.5" font-family="Noto Sans SC, sans-serif">${n.sub}</text>
+            <text x="14" y="34" fill="var(--svg-title)" font-size="13.5" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif">${n.title}</text>
+            <text x="14" y="64" fill="var(--svg-sub)" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif">${n.sub}</text>
             <rect x="12" y="80" width="172" height="28" rx="6" fill="var(--svg-pill)"/>
-            <text x="20" y="98" fill="${n.color}" font-size="11" font-weight="700" font-family="Noto Sans SC, sans-serif">${n.foot}</text>
+            <text x="20" y="98" fill="${n.color}" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif">${n.foot}</text>
           </g>
         `).join("");
         document.getElementById("pipelineSvg").innerHTML = `<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-arrow)"/></marker></defs>${arrows}${boxes}`;
@@ -2212,6 +2298,7 @@
               body: JSON.stringify({ publish_status: nextStatus }),
             });
             post.publish_status = nextStatus;
+            renderPendingMetricsBanner();
             renderHistoryTab();
             renderInsightTab();
             showToast(`${postId} 已更新为「${nextStatus === "missed" ? "未发（计入漏发）" : "已发"}」并存入云库`);
@@ -2224,6 +2311,7 @@
         if (nextStatus === base) delete postOverrides[postId];
         else postOverrides[postId] = nextStatus;
         localStorage.setItem(OVERRIDES_KEY, JSON.stringify(postOverrides));
+        renderPendingMetricsBanner();
         renderHistoryTab();
         renderInsightTab();
       }
@@ -2448,8 +2536,9 @@
         document.getElementById("drawerMatchCount").innerHTML = drawerText;
 
         const badgeText = chips.length ? `已筛选：${chips.map(c => c.label).join(" · ")}` : "";
-        for (const id of ["seasonScopeBadge", "paScopeBadge", "rtScopeBadge"]) {
-          document.getElementById(id).textContent = badgeText;
+        for (const id of ["perfScopeBadge", "seasonScopeBadge", "paScopeBadge", "rtScopeBadge"]) {
+          const bEl = document.getElementById(id);
+          if (bEl) bEl.textContent = badgeText;
         }
       }
 
@@ -2675,11 +2764,16 @@
         const allHist = DATA.history || [];
         const allPubCnt = allHist.filter(p => getEffectivePostStatus(p) === "published").length;
         const allMissCnt = allHist.length - allPubCnt;
+        const pendingCnt = getPendingMetricsPosts(false).length;
         document.getElementById("histBtnAll").textContent = `全部 (${allHist.length})`;
         document.getElementById("histBtnPub").textContent = `已发 (${allPubCnt})`;
         document.getElementById("histBtnMissed").textContent = `漏发 (${allMissCnt})`;
+        document.getElementById("histBtnPending").textContent = `待录数据 (${pendingCnt})`;
 
         const st = state.histStatus || "all";
+        document.querySelectorAll("[data-hist-status]").forEach(btn => {
+          btn.classList.toggle("primary", btn.dataset.histStatus === st);
+        });
         const q = (document.getElementById("histSearch").value || "").trim().toLowerCase();
         const tr = document.getElementById("histTrack").value;
         const reg = document.getElementById("histRegion").value;
@@ -2689,6 +2783,7 @@
             const eff = getEffectivePostStatus(p);
             if (st === "published" && eff !== "published") return false;
             if (st === "missed" && eff !== "missed") return false;
+            if (st === "pending_metrics" && (eff !== "published" || Number(p.impressions || 0) !== 0)) return false;
             if (tr && p.track !== tr) return false;
             if (reg && !(p.regions || []).includes(reg)) return false;
             if (q && !`${p.post_id} ${p.cover_title} ${p.primary_keyword} ${(p.regions || []).join(" ")}`.toLowerCase().includes(q)) return false;
@@ -2723,6 +2818,7 @@
           document.getElementById("revertSyncBridgeBtn").onclick = () => {
             postOverrides = {};
             localStorage.removeItem(OVERRIDES_KEY);
+            renderPendingMetricsBanner();
             renderHistoryTab();
             renderInsightTab();
             showToast("已撤销本地未同步改动");
@@ -2739,13 +2835,16 @@
           return;
         }
         const histPage = paginateItems(rows, "hist");
+        const refDate = state.simDate || DATA.reference_date || "";
         tbody.innerHTML = histPage.slice.map(p => {
           const eff = getEffectivePostStatus(p);
           const base = p.publish_status || "published";
           const unsynced = !IS_CLOUD && (eff !== base);
+          const isOverdue48h = eff === "published" && Number(p.impressions || 0) === 0 && Boolean(p.publish_date && refDate && diffDays(refDate, p.publish_date) >= 2);
           const metrics = p.impressions > 0
             ? `曝光 ${p.impressions} · CTR ${p.cover_ctr_pct}%${p.dm_leads > 0 ? ` · 私信 ${p.dm_leads}` : ""}`
-            : "待录入数据";
+            : `待录入数据${isOverdue48h ? ` <span class="pill pill-expired">满48h待录</span>` : ""}`;
+          const winBadges = getPostWinBadges(p);
           return `
             <tr style="cursor:default;">
               <td class="mono td-id" style="white-space:nowrap;"><b>${p.post_id}</b><div class="card-sub">${p.publish_date}</div></td>
@@ -2757,6 +2856,7 @@
                   <span class="pill ${TIER_PILL[p.commercial_tier]}">${TIER_CN[p.commercial_tier] || ""}</span>
                   <span class="pill pill-phase">${PHASE_CN[p.search_phase] || ""}</span>
                   ${p.primary_keyword ? `<span class="pill pill-kw">${p.primary_keyword}</span>` : ""}
+                  ${winBadges}
                 </div>
               </td>
               <td class="mono td-metrics" style="font-size:11.5px;color:var(--text-secondary);white-space:nowrap;">
@@ -2801,6 +2901,63 @@
         document.getElementById("metricsModal").classList.add("open");
       }
 
+      function buildPerfGroupTable(title, keys, labelMap, pillMap, posts, accessor) {
+        const rows = keys.map(k => {
+          const items = posts.filter(p => accessor(p) === k);
+          const count = items.length;
+          if (!count) {
+            return `<tr><td style="text-align:left;"><span class="pill ${pillMap[k] || ""}">${labelMap[k] || k}</span></td><td class="mono" style="color:var(--muted);">0</td><td class="mono" style="color:var(--muted);">-</td><td class="mono" style="color:var(--muted);">-</td><td class="mono" style="color:var(--muted);">-</td><td class="mono" style="color:var(--muted);">-</td></tr>`;
+          }
+          const avgImp = Math.round(items.reduce((s, p) => s + Number(p.impressions || 0), 0) / count);
+          const avgCtr = (items.reduce((s, p) => s + Number(p.cover_ctr_pct || 0), 0) / count).toFixed(1);
+          const sumSaves = items.reduce((s, p) => s + Number(p.saves || 0), 0);
+          const sumDm = items.reduce((s, p) => s + Number(p.dm_leads || 0), 0);
+          const sumDeals = items.reduce((s, p) => s + Number(p.signed_deals || 0), 0);
+          const ctrColor = Number(avgCtr) >= 14 ? "var(--green)" : "var(--text)";
+          return `<tr><td style="text-align:left;"><span class="pill ${pillMap[k] || ""}">${labelMap[k] || k}</span></td><td class="mono">${count}</td><td class="mono" style="color:var(--sky);font-weight:600;">${avgImp}</td><td class="mono" style="color:${ctrColor};font-weight:600;">${avgCtr}%</td><td class="mono">${sumSaves}</td><td class="mono">${sumDm} / ${sumDeals}</td></tr>`;
+        }).join("");
+        return `
+          <div class="perf-subcard">
+            <div style="font-size:12.5px;font-weight:600;color:var(--heading-highlight);">${title}</div>
+            <div class="heat-scroll">
+              <table class="heat-table perf-table">
+                <thead><tr><th>分类</th><th>篇数</th><th>均曝光</th><th>均CTR</th><th>总收藏</th><th>私信/签约</th></tr></thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderPerfReport(mode, pubPosts) {
+        const card = document.getElementById("perfReportCard");
+        if (!card) return;
+        if (mode !== "history") {
+          card.style.display = "none";
+          return;
+        }
+        card.style.display = "";
+        const measured = pubPosts.filter(p => Number(p.impressions || 0) > 0);
+        const unmeasuredCnt = Math.max(0, pubPosts.length - measured.length);
+        document.getElementById("perfReportSub").textContent =
+          `已录数据 ${measured.length} / ${pubPosts.length} 篇${unmeasuredCnt > 0 ? `（另有 ${unmeasuredCnt} 篇已发帖待录数据）` : ""} ｜ 专注对比内容体裁与利润梯队的真实曝光、点击率与私信回报`;
+
+        const bodyEl = document.getElementById("perfReportBody");
+        if (!measured.length) {
+          bodyEl.innerHTML = `
+            <div style="grid-column:1 / -1;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px dashed var(--border-strong);border-radius:10px;background:var(--surface-soft);">
+              <div class="card-sub">当前筛选范围内暂无已录数据的已发帖</div>
+              <button type="button" class="btn sm primary" id="perfJumpPendingBtn">去补录数据</button>
+            </div>
+          `;
+          document.getElementById("perfJumpPendingBtn").onclick = openPendingMetricsQueue;
+          return;
+        }
+        bodyEl.innerHTML =
+          buildPerfGroupTable("按内容体裁（硬核算账 / 案例复盘 / 买方实话）", ARCH_KEYS, ARCH_CN, ARCH_PILL, measured, p => p.archetype) +
+          buildPerfGroupTable("按利润梯队（主粮 / 立人设 / 破圈弹）", TIER_KEYS, TIER_CN, TIER_PILL, measured, p => p.commercial_tier);
+      }
+
       function renderInsightTab() {
         const readyTopics = getReadyTopics();
         const allHist = DATA.history || [];
@@ -2824,6 +2981,7 @@
         renderInsightDrawer(readyTopics, allHist);
         renderInsightToolbar(filteredPubHist, filteredMissedHist, filteredReady, filteredKws, allPubHist.length, allMissedHist.length, readyTopics.length, allKws.length);
         renderInsightKpis(mode, filteredPubHist, filteredMissedHist, filteredReady, filteredKws);
+        renderPerfReport(mode, filteredPubHist);
         renderSeasonality(mode, filteredReady, filteredPubHist, filteredMissedHist, allPubHist.length, allMissedHist.length);
 
         // 2. 搜索阶段 × 5类人群 (mode-isolated)
@@ -3040,19 +3198,15 @@
             document.getElementById("kwCardSub").textContent = "在聚光后台 → 关键词规划工具导出表格后，点击右侧按钮上传 CSV，自动剔除艺术生/博士/低龄并按 P1–P5 归类入云库";
             document.getElementById("histCardSub").textContent = "在此切换每篇已生成帖子的「已发 / 未发」状态或录入数据；所有改动实时写入云端数据库，AI 下次开聊自动读取";
             document.getElementById("newCliOutput").style.display = "none";
+            document.getElementById("copyPlanCliBtn").style.display = "none";
+            document.getElementById("copyWeightsBtn").style.display = "none";
           }
 
           document.getElementById("simDate").value = state.simDate;
           document.getElementById("simDate").onchange = e => { if (e.target.value) { state.simDate = e.target.value; renderDynamicViews(); } };
 
           document.querySelectorAll(".tab-btn").forEach(btn => {
-            btn.onclick = () => {
-              document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-              document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-              btn.classList.add("active");
-              document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
-              if (btn.dataset.tab !== "insight") setInsightDrawer(false);
-            };
+            btn.onclick = () => switchToTab(btn.dataset.tab);
           });
 
           document.getElementById("insightModeHistory").onclick = () => {
@@ -3116,7 +3270,7 @@
             state.weights = JSON.parse(JSON.stringify(DEFAULT_WEIGHTS)); initSliders(); renderDynamicViews(); showToast("已恢复默认权重");
           };
           document.getElementById("copyWeightsBtn").onclick = () => copyText(JSON.stringify(state.weights, null, 2), "已复制权重配置");
-          document.getElementById("copyPlanCliBtn").onclick = () => copyText(`python3 scripts/topic_pool.py plan --days 10 --start ${addDaysStr(state.simDate, 1)}`, "已复制排期命令");
+          document.getElementById("copyPlanCliBtn").onclick = () => copyText(`python3 scripts/topic_pool.py plan --days 5 --start ${addDaysStr(state.simDate, 1)}`, "已复制排期命令");
 
           document.getElementById("copyJuguangCliBtn").onclick = () => {
             if (!IS_CLOUD) return copyText("python3 scripts/topic_pool.py import-juguang ~/Downloads/juguang_keywords.csv", "已复制聚光导入命令");
