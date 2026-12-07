@@ -231,6 +231,12 @@ export default {
               "exploit", 1, null, "", nowIso()
             )
             .run();
+          const sourceInboxId = String(b.source_inbox_id || "").trim();
+          if (sourceInboxId) {
+            await env.DB.prepare("UPDATE inbox_items SET status = 'promoted', promoted_topic_id = ? WHERE id = ?")
+              .bind(id, sourceInboxId)
+              .run();
+          }
           console.log(JSON.stringify({ event: "topic_upserted", id, via: auth.via }));
           return Response.json({ ok: true, id });
         }

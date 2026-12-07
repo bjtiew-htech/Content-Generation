@@ -832,7 +832,10 @@
 
       <div class="explorer-split">
         <div class="card table-wrap" style="overflow-x:auto;">
-          <div class="card-hdr"><div class="card-title" id="poolCountLabel">选题总表</div></div>
+          <div class="card-hdr">
+            <div class="card-title" id="poolCountLabel">选题总表</div>
+            <button type="button" class="btn sm primary" id="openNewTopicBtn">新增选题</button>
+          </div>
           <table class="data-table mobile-cards pool-table">
             <thead>
               <tr>
@@ -853,7 +856,7 @@
 
         <div style="display:flex;flex-direction:column;gap:14px;">
           <div class="card" id="inspectorCard"></div>
-          <div class="card">
+          <div class="card" id="legacyNewTopicCard">
             <details>
               <summary>新增选题助手（自动拦截超字数与不做的赛道）</summary>
               <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
@@ -951,11 +954,9 @@
         <div class="card">
           <div class="card-hdr">
             <div class="card-title">评论区 / 私信 / 低粉爆文灵感箱</div>
-            <div class="card-sub">遇到家长或学生反复问的问题，先丢进这里</div>
+            <div class="card-sub">遇到家长或学生反复问的问题，先快速丢进这里，再一键转选题</div>
           </div>
-          <div class="radar-grid" id="inboxGrid"></div>
-          <div class="pager-bar" id="inboxPager" style="display:none;"></div>
-          <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;flex-direction:column;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--border);">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
               <select id="capSource">
                 <option value="comment">评论区提问</option>
@@ -969,6 +970,8 @@
               <button class="btn sm primary" id="copyCapBtn">复制收集命令</button>
             </div>
           </div>
+          <div class="radar-grid" id="inboxGrid"></div>
+          <div class="pager-bar" id="inboxPager" style="display:none;"></div>
         </div>
 
         <div class="card">
@@ -1184,6 +1187,72 @@
       <div style="display:flex;justify-content:flex-end;gap:8px;">
         <button class="btn sm" id="metricsCloseBtn" type="button">取消</button>
         <button class="btn sm primary" id="metricsSaveBtn" type="submit">保存至云端数据库</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- 一键转选题 / 新增选题弹窗 -->
+  <div class="modal-backdrop" id="promoteTopicModal">
+    <form class="modal-card" id="promoteForm" style="max-width:520px;">
+      <div class="card-hdr">
+        <div>
+          <div class="card-title" id="promoteModalTitle">新增 / 转入选题库</div>
+          <div class="card-sub" id="promoteModalSub">自动分配编号并拦截超字数与排除赛道</div>
+        </div>
+        <button class="btn sm" id="promoteCancelBtn" type="button">✕ 关闭</button>
+      </div>
+      <div class="form-row-2">
+        <label class="field">编号<input type="text" id="pmId" required></label>
+        <label class="field">赛道
+          <select id="pmTrack"><option value="01">午间 · 本申硕</option><option value="02">晚间 · 高申本</option></select>
+        </label>
+      </div>
+      <div class="form-row-2">
+        <label class="field">初始优先级
+          <select id="pmStatus">
+            <option value="queued">置顶优先（排期靠前）</option>
+            <option value="backlog">待选储备（常规排队）</option>
+          </select>
+        </label>
+        <label class="field">利润梯队
+          <select id="pmTier">
+            <option value="tier_a_cash_cow">高毛利主粮</option>
+            <option value="tier_b_prestige_halo">名校立人设</option>
+            <option value="tier_c_reach_trust">破圈信任弹</option>
+          </select>
+        </label>
+      </div>
+      <div class="form-row-2">
+        <label class="field">内容体裁
+          <select id="pmArch">
+            <option value="tool_list">硬核算账</option>
+            <option value="case_teardown">案例复盘</option>
+            <option value="buyer_truth">买方实话</option>
+          </select>
+        </label>
+        <label class="field">搜索阶段<select id="pmPhase"></select></label>
+      </div>
+      <div class="form-row-2">
+        <label class="field">目标人群<select id="pmAud"></select></label>
+        <label class="field">所属合集<select id="pmCluster"></select></label>
+      </div>
+      <label class="field">标题草案（≤20字且含全角｜，禁带 #）
+        <input type="text" id="pmTitle" placeholder="本申硕算账｜..." required>
+      </label>
+      <div class="card-sub" id="pmTitleCheck"></div>
+      <div class="form-row-2">
+        <label class="field">目标搜索词<input type="text" id="pmKw" placeholder="双非75申澳洲八大"></label>
+        <label class="field">地区（逗号分隔≤2）<input type="text" id="pmRegions" value="英国"></label>
+      </div>
+      <div class="form-row-2">
+        <label class="field">旺季月份<input type="text" id="pmMonths" value="12,1,2"></label>
+        <label class="field">防撞题短标识<input type="text" id="pmSeg" value="custom_segment"></label>
+      </div>
+      <label class="field">核心切入角度<textarea id="pmHook" rows="2" placeholder="讲清读者痛点、核心数字对比或劝退方向..."></textarea></label>
+      <div class="code-box" id="pmCliPreview" style="display:none;"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button class="btn sm" id="promoteCloseBtn" type="button">取消</button>
+        <button class="btn sm primary" id="promoteSubmitBtn" type="submit">写入云端选题库</button>
       </div>
     </form>
   </div>
@@ -2184,8 +2253,25 @@
           <div class="card-sub">合集：${clName} · 可跨季复用：${sel.recyclable ? "是" : "否"} · 衍生来源：${sel.parent_post_id || "原创选题"}</div>
           ${sc ? `<div class="comp-details">${sc.components.map(c => `<div><b>${c.label} (${c.points}/${c.max})</b>：${c.detail}</div>`).join("")}</div>` : ""}
           ${IS_CLOUD ? "" : `<div class="code-box">${consumeCmd}</div>`}
-          <button class="btn sm primary" id="copyConsumeCmdBtn">${IS_CLOUD ? "标记为已出稿" : "复制标记已出稿命令"}</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            ${IS_CLOUD && sel.status !== "consumed" ? `<button type="button" class="btn sm" id="togglePinTopicBtn">${sel.status === "queued" ? "取消置顶" : "置顶优先"}</button>` : ""}
+            <button class="btn sm primary" id="copyConsumeCmdBtn">${IS_CLOUD ? "标记为已出稿" : "复制标记已出稿命令"}</button>
+          </div>
         `;
+        const pinBtn = document.getElementById("togglePinTopicBtn");
+        if (pinBtn) {
+          pinBtn.onclick = async () => {
+            const nextSt = sel.status === "queued" ? "backlog" : "queued";
+            try {
+              await apiFetch(`/api/topics/${encodeURIComponent(sel.id)}/status`, {
+                method: "PATCH",
+                body: JSON.stringify({ status: nextSt }),
+              });
+              await refreshFromCloud();
+              showToast(`${sel.id} 已切换为「${nextSt === "queued" ? "置顶优先" : "待选储备"}」`);
+            } catch (err) { showToast(`操作失败：${err.message}`); }
+          };
+        }
         document.getElementById("copyConsumeCmdBtn").onclick = async () => {
           if (!IS_CLOUD) return copyText(consumeCmd, "已复制标记命令");
           try {
@@ -2695,6 +2781,157 @@
         `;
       }
 
+      let promoteCtx = { source: "evergreen", evidence_tier: "untested", source_inbox_id: "", linked_radar_dates: [], autoIdTouched: false };
+
+      function nextTopicId(track = "01") {
+        const prefix = track === "02" ? "U" : "M";
+        const year = (state.simDate || DATA?.reference_date || "2026-12-01").slice(0, 4);
+        const re = new RegExp(`^${prefix}-${year}-(\\d+)$`);
+        let maxN = 0;
+        for (const t of (DATA?.topics || [])) {
+          const m = String(t.id || "").match(re);
+          if (m) maxN = Math.max(maxN, Number(m[1]));
+        }
+        return `${prefix}-${year}-${String(maxN + 1).padStart(3, "0")}`;
+      }
+
+      function defaultMonthsStr() {
+        const dt = parseDate(state.simDate || DATA?.reference_date || new Date().toISOString().slice(0, 10));
+        const m1 = dt.getUTCMonth() + 1;
+        const m2 = (m1 % 12) + 1;
+        const m3 = (m2 % 12) + 1;
+        return `${m1},${m2},${m3}`;
+      }
+
+      function buildDraftTitle(track, seedText) {
+        const prefix = track === "02" ? "高申本|" : "本申硕|";
+        const fullPrefix = track === "02" ? "高申本｜" : "本申硕｜";
+        let clean = String(seedText || "").replace(/[#＃\r\n]+/g, " ").replace(/\s+/g, " ").trim();
+        if (clean.includes("｜")) {
+          return [...clean].slice(0, 20).join("");
+        }
+        const avail = Math.max(4, 20 - [...prefix].length);
+        const body = clean ? [...clean].slice(0, avail).join("") : "留学避坑与选校真账清单";
+        return `${fullPrefix}${[...body].slice(0, avail).join("")}`;
+      }
+
+      function guessRegionsFromText(text) {
+        const txt = String(text || "");
+        const aliases = [
+          ["英国", ["英国", "英硕", "英本", "伦敦", "G5", "曼大", "王爱曼华", "UCAS"]],
+          ["澳大利亚", ["澳大利亚", "澳洲", "澳八大", "悉尼", "墨尔本", "485"]],
+          ["中国香港", ["中国香港", "香港", "港硕", "港本", "港三", "港五", "IANG", "港八"]],
+          ["香港", ["香港", "港硕", "港本", "港三", "港五", "IANG"]],
+          ["新加坡", ["新加坡", "新二", "NTU", "NUS", "SMU", "MOE"]],
+          ["美国", ["美国", "美硕", "美本", "藤校", "OPT", "H1B"]],
+          ["加拿大", ["加拿大", "多伦多", "UBC", "PGWP"]],
+          ["新西兰", ["新西兰", "奥克兰", "GD"]],
+          ["马来西亚", ["马来西亚", "大马", "马博", "马来亚"]],
+          ["澳门", ["澳门", "澳科大", "澳大"]],
+        ];
+        const valid = new Set(DATA?.coverage_matrix?.regions || []);
+        const found = [];
+        for (const [reg, kws] of aliases) {
+          if (!valid.has(reg)) continue;
+          if (kws.some(kw => txt.toLowerCase().includes(kw.toLowerCase())) && !found.includes(reg)) {
+            found.push(reg);
+          }
+          if (found.length >= 2) break;
+        }
+        return found.length ? found : ["英国"];
+      }
+
+      function slugifySegment(seed, fallbackId) {
+        const ascii = String(seed || "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+        if (ascii.length >= 4) return ascii.slice(0, 32);
+        return `topic_${String(fallbackId || Date.now()).toLowerCase().replace(/[^a-z0-9]+/g, "_")}`;
+      }
+
+      function updatePromoteModalCheck() {
+        const id = document.getElementById("pmId").value.trim() || nextTopicId("01");
+        const tr = document.getElementById("pmTrack").value;
+        const tier = document.getElementById("pmTier").value;
+        const arch = document.getElementById("pmArch").value;
+        const phase = document.getElementById("pmPhase").value;
+        const aud = document.getElementById("pmAud").value;
+        const cl = document.getElementById("pmCluster").value;
+        const kw = document.getElementById("pmKw").value.trim();
+        const title = document.getElementById("pmTitle").value.trim();
+        const regs = document.getElementById("pmRegions").value.trim() || "英国";
+        const months = document.getElementById("pmMonths").value.trim() || defaultMonthsStr();
+        const seg = document.getElementById("pmSeg").value.trim() || slugifySegment(kw, id);
+        const hook = document.getElementById("pmHook").value.trim() || "待补充";
+
+        const len = [...title].length;
+        const nicheHits = findExcludedNicheHits(`${title} ${kw} ${hook}`);
+        const el = document.getElementById("pmTitleCheck");
+        let valid = true;
+        if (nicheHits.length) {
+          el.innerHTML = `<span style="color:var(--rose)">拦截：命中排除赛道（${NICHE_CN[nicheHits[0][0]]} · ${nicheHits[0][1]}），将拒绝入库！</span>`;
+          valid = false;
+        } else if (!title) {
+          el.textContent = "提示：标题 ≤20 字且含 ｜，禁写艺术生/博士/低龄";
+          valid = false;
+        } else if (len > 20 || !title.includes("｜") || title.includes("#") || title.includes("＃")) {
+          el.innerHTML = `<span style="color:var(--rose)">提示：当前 ${len}/20 字，须包含全角｜且不能带 #</span>`;
+          valid = false;
+        } else {
+          el.innerHTML = `<span style="color:var(--green)">合规：标题可用 (${len}/20 字)</span>`;
+        }
+
+        const s = x => String(x || "").replace(/"/g, '\\"');
+        const cmd = `python3 scripts/topic_pool.py add --id "${s(id)}" --track ${tr} --tier ${tier} --archetype ${arch} --phase ${phase} --audience "${s(aud)}" --cluster "${s(cl)}" --keyword "${s(kw)}" --title "${s(title)}" --regions "${s(regs)}" --months "${s(months)}" --segment "${s(seg)}" --hook "${s(hook)}"`;
+        const previewEl = document.getElementById("pmCliPreview");
+        if (IS_CLOUD) {
+          previewEl.style.display = "none";
+        } else {
+          previewEl.style.display = "block";
+          previewEl.textContent = cmd;
+        }
+        return { valid, cmd };
+      }
+
+      function openPromoteModal(preset = {}) {
+        const track = preset.track === "02" ? "02" : "01";
+        const id = preset.id || nextTopicId(track);
+        const defaultAud = AUD_KEYS.find(a => DATA.config.audience_groups[a]?.track === track) || AUD_KEYS[0];
+        const defaultCluster = (DATA.clusters || []).find(c => c.track === track)?.id || (DATA.clusters?.[0]?.id || "");
+        const seedText = preset.title_seed || preset.primary_keyword || preset.angle_hook || "";
+
+        promoteCtx = {
+          source: preset.source || "evergreen",
+          evidence_tier: preset.evidence_tier || (preset.primary_keyword ? "juguang_verified" : "untested"),
+          source_inbox_id: preset.source_inbox_id || "",
+          linked_radar_dates: Array.isArray(preset.linked_radar_dates) ? preset.linked_radar_dates : [],
+          autoIdTouched: false,
+        };
+
+        document.getElementById("promoteModalTitle").textContent = preset.modalTitle || "新增 / 转入选题库";
+        document.getElementById("promoteModalSub").textContent = preset.modalSub || "自动分配编号并拦截超字数与排除赛道";
+        document.getElementById("pmId").value = id;
+        document.getElementById("pmTrack").value = track;
+        document.getElementById("pmStatus").value = preset.status || "queued";
+        document.getElementById("pmTier").value = preset.commercial_tier || "tier_a_cash_cow";
+        document.getElementById("pmArch").value = preset.archetype || "tool_list";
+        document.getElementById("pmPhase").value = preset.search_phase || "P2_selection";
+        document.getElementById("pmAud").value = preset.audience_group || defaultAud;
+        document.getElementById("pmCluster").value = preset.cluster_id || defaultCluster;
+        document.getElementById("pmKw").value = preset.primary_keyword || "";
+        document.getElementById("pmTitle").value = preset.title_draft || buildDraftTitle(track, seedText);
+        document.getElementById("pmRegions").value = (Array.isArray(preset.regions) && preset.regions.length ? preset.regions : guessRegionsFromText(seedText)).slice(0, 2).join(", ");
+        document.getElementById("pmMonths").value = preset.season_months || defaultMonthsStr();
+        document.getElementById("pmSeg").value = preset.segment || slugifySegment(preset.primary_keyword || seedText, id);
+        document.getElementById("pmHook").value = preset.angle_hook || "";
+        document.getElementById("promoteSubmitBtn").textContent = IS_CLOUD ? "写入云端选题库" : "复制新增选题命令";
+
+        updatePromoteModalCheck();
+        document.getElementById("promoteTopicModal").classList.add("open");
+      }
+
+      function closePromoteModal() {
+        document.getElementById("promoteTopicModal").classList.remove("open");
+      }
+
       function renderSourcingTab() {
         const q = document.getElementById("kwSearch").value.trim().toLowerCase();
         const fAudTrack = document.getElementById("kwAudTrack").value;
@@ -2719,23 +2956,68 @@
             <td class="mono td-kw-vol">${k.monthly_search}</td>
             <td class="td-kw-comp">${COMP_CN[k.competition] || "中竞争"}</td>
             <td class="mono td-kw-cpc">¥${k.est_cpc}</td>
-            <td class="td-kw-status">${k.covered ? `<span class="pill pill-consumed">已有选题</span>` : `<span class="pill pill-expired">空白机会词</span>`}</td>
+            <td class="td-kw-status">${k.covered
+              ? `<span class="pill pill-consumed">已有选题</span>`
+              : `<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end;"><span class="pill pill-expired">空白词</span><button type="button" class="btn sm primary" data-promote-kw="${encodeURIComponent(k.keyword)}">转选题</button></div>`}</td>
           </tr>
         `).join("");
         renderPager("kwPager", "kw", kwPage, renderSourcingTab, [10, 20, 50]);
+
+        document.querySelectorAll("#kwTableBody [data-promote-kw]").forEach(btn => {
+          btn.onclick = () => {
+            const kwText = decodeURIComponent(btn.dataset.promoteKw);
+            const kwObj = KW_MAP[kwText];
+            if (!kwObj) return;
+            openPromoteModal({
+              modalTitle: "从聚光机会词转入选题库",
+              modalSub: `机会分 ${kwObj.opp_100} · 月搜 ${kwObj.monthly_search} · 自动匹配赛道与合集`,
+              track: kwObj.track,
+              commercial_tier: kwObj.commercial_tier,
+              search_phase: kwObj.search_phase,
+              audience_group: kwObj.audience_group,
+              cluster_id: kwObj.cluster_id,
+              primary_keyword: kwObj.keyword,
+              regions: kwObj.regions,
+              angle_hook: `围绕聚光搜索词「${kwObj.keyword}」（月搜 ${kwObj.monthly_search}）拆解真实门槛、预算账单与劝退边界。`,
+              source: "search_seo",
+              evidence_tier: "juguang_verified",
+            });
+          };
+        });
 
         const inboxPage = paginateItems(DATA.inbox || [], "inbox");
         document.getElementById("inboxGrid").innerHTML = inboxPage.slice.map(item => `
           <div class="day-card">
             <div class="day-hdr">
               <div class="card-title"><span class="mono">${item.id}</span> · ${INBOX_SRC_CN[item.source] || item.source}</div>
-              <span class="pill ${item.status === "promoted" ? "pill-consumed" : "pill-queued"}">${INBOX_STATUS_CN[item.status] || item.status}${item.promoted_topic_id ? " → " + item.promoted_topic_id : ""}</span>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="pill ${item.status === "promoted" ? "pill-consumed" : "pill-queued"}">${INBOX_STATUS_CN[item.status] || item.status}${item.promoted_topic_id ? " → " + item.promoted_topic_id : ""}</span>
+                ${item.status !== "promoted" ? `<button type="button" class="btn sm primary" data-promote-inbox="${item.id}">转选题</button>` : ""}
+              </div>
             </div>
             <div style="font-size:12.5px;font-weight:700;">${item.text}</div>
             <div class="card-sub">${item.note || ""}</div>
           </div>
         `).join("");
         renderPager("inboxPager", "inbox", inboxPage, renderSourcingTab, [5, 10, 20]);
+
+        document.querySelectorAll("#inboxGrid [data-promote-inbox]").forEach(btn => {
+          btn.onclick = () => {
+            const item = (DATA.inbox || []).find(x => x.id === btn.dataset.promoteInbox);
+            if (!item) return;
+            openPromoteModal({
+              modalTitle: `从灵感箱转入选题库 · ${item.id}`,
+              modalSub: `来源：${INBOX_SRC_CN[item.source] || item.source} · 提交后自动标记该灵感为已转选题`,
+              track: item.track === "02" ? "02" : "01",
+              archetype: item.source === "low_follower_viral" ? "case_teardown" : "buyer_truth",
+              title_seed: item.text,
+              angle_hook: `${item.text}${item.note ? " ｜ " + item.note : ""}`,
+              source: item.source === "low_follower_viral" ? "competitor_hit" : "audience_asked",
+              evidence_tier: item.source === "low_follower_viral" ? "competitor_hit" : "audience_asked",
+              source_inbox_id: item.id,
+            });
+          };
+        });
 
         const cleanMd = s => (s || "")
           .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
@@ -2749,7 +3031,10 @@
           const aTxt = e.a_items.slice(0, 2).map(x => cleanMd(x).slice(0, 68) + "…").join(" ｜ ") || "无";
           return `
             <div class="day-card">
-              <div class="day-hdr"><div class="card-title"><span class="mono">${e.date}</span> 政策雷达</div></div>
+              <div class="day-hdr">
+                <div class="card-title"><span class="mono">${e.date}</span> 政策雷达</div>
+                <button type="button" class="btn sm" data-promote-radar="${e.date}">转选题</button>
+              </div>
               <div style="font-size:12px;font-weight:700;color:var(--heading-highlight);">${cleanMd(e.conclusion)}</div>
               <div class="card-sub"><b>重大插队线索</b>：${sTxt}</div>
               <div class="card-sub"><b>常规更新 (${e.a_items.length})</b>：${aTxt}</div>
@@ -2758,6 +3043,26 @@
           `;
         }).join("");
         renderPager("radarPager", "radar", radarPage, renderSourcingTab, [5, 10, 20]);
+
+        document.querySelectorAll("#radarGrid [data-promote-radar]").forEach(btn => {
+          btn.onclick = () => {
+            const entry = (DATA.radar_entries || []).find(x => x.date === btn.dataset.promoteRadar);
+            if (!entry) return;
+            const rawSummary = cleanMd([...(entry.s_items || []), ...(entry.a_items || [])].slice(0, 2).join("；") || entry.conclusion);
+            openPromoteModal({
+              modalTitle: `从政策雷达转入选题库 · ${entry.date}`,
+              modalSub: "自动关联雷达日期，提交后雷达卡立即显示「已入库」关联标签",
+              track: rawSummary.includes("高") || rawSummary.includes("UCAS") || rawSummary.includes("IB") || rawSummary.includes("DSE") ? "02" : "01",
+              archetype: "buyer_truth",
+              title_seed: rawSummary,
+              angle_hook: rawSummary.slice(0, 140),
+              source: entry.s_items?.length ? "radar_S" : "radar_A",
+              evidence_tier: "radar_confirmed",
+              linked_radar_dates: [entry.date],
+              status: "queued",
+            });
+          };
+        });
       }
 
       function renderHistoryTab() {
@@ -3167,21 +3472,25 @@
           populateAudTrackSelect(document.getElementById("fAudTrack"));
           populateAudTrackSelect(document.getElementById("kwAudTrack"));
           PHASE_KEYS.forEach(p => {
-            for (const id of ["kwPhase", "fPhase", "newPhase"]) {
+            for (const id of ["kwPhase", "fPhase", "newPhase", "pmPhase"]) {
               const opt = document.createElement("option");
               opt.value = p; opt.textContent = PHASE_CN[p];
               document.getElementById(id).appendChild(opt);
             }
           });
           AUD_KEYS.forEach(a => {
-            const opt = document.createElement("option");
-            opt.value = a; opt.textContent = AUD_CN[a];
-            document.getElementById("newAud").appendChild(opt);
+            for (const id of ["newAud", "pmAud"]) {
+              const opt = document.createElement("option");
+              opt.value = a; opt.textContent = AUD_CN[a];
+              document.getElementById(id).appendChild(opt);
+            }
           });
           (DATA.clusters || []).forEach(c => {
-            const opt = document.createElement("option");
-            opt.value = c.id; opt.textContent = `${c.name}（${c.track === "01" ? "本申硕" : "高申本"}）`;
-            document.getElementById("newCluster").appendChild(opt);
+            for (const id of ["newCluster", "pmCluster"]) {
+              const opt = document.createElement("option");
+              opt.value = c.id; opt.textContent = `${c.name}（${c.track === "01" ? "本申硕" : "高申本"}）`;
+              document.getElementById(id).appendChild(opt);
+            }
           });
           DATA.coverage_matrix.regions.forEach(r => {
             for (const id of ["fRegion", "histRegion"]) {
@@ -3198,6 +3507,7 @@
             document.getElementById("kwCardSub").textContent = "在聚光后台 → 关键词规划工具导出表格后，点击右侧按钮上传 CSV，自动剔除艺术生/博士/低龄并按 P1–P5 归类入云库";
             document.getElementById("histCardSub").textContent = "在此切换每篇已生成帖子的「已发 / 未发」状态或录入数据；所有改动实时写入云端数据库，AI 下次开聊自动读取";
             document.getElementById("newCliOutput").style.display = "none";
+            document.getElementById("legacyNewTopicCard").style.display = "none";
             document.getElementById("copyPlanCliBtn").style.display = "none";
             document.getElementById("copyWeightsBtn").style.display = "none";
           }
@@ -3225,6 +3535,89 @@
             if (e.key === "Escape") {
               if (state.drawerOpen) setInsightDrawer(false);
               document.getElementById("metricsModal").classList.remove("open");
+              closePromoteModal();
+            }
+          });
+          document.getElementById("openNewTopicBtn").onclick = () => openPromoteModal({
+            modalTitle: "新增选题入库",
+            modalSub: "自动生成下一个可用编号并同步参与明日打分排序",
+            track: "01",
+            status: "queued",
+          });
+          document.getElementById("promoteCancelBtn").onclick = closePromoteModal;
+          document.getElementById("promoteCloseBtn").onclick = closePromoteModal;
+          document.getElementById("promoteTopicModal").onclick = e => {
+            if (e.target.id === "promoteTopicModal") closePromoteModal();
+          };
+          document.getElementById("pmId").addEventListener("input", () => { promoteCtx.autoIdTouched = true; updatePromoteModalCheck(); });
+          document.getElementById("pmTrack").addEventListener("change", e => {
+            const tr = e.target.value;
+            if (!promoteCtx.autoIdTouched) {
+              document.getElementById("pmId").value = nextTopicId(tr);
+            }
+            const curAud = document.getElementById("pmAud").value;
+            if (DATA.config.audience_groups[curAud]?.track !== tr) {
+              const nextAud = AUD_KEYS.find(a => DATA.config.audience_groups[a]?.track === tr);
+              if (nextAud) document.getElementById("pmAud").value = nextAud;
+            }
+            const curCl = CLUSTER_MAP[document.getElementById("pmCluster").value];
+            if (curCl && curCl.track !== tr) {
+              const nextCl = (DATA.clusters || []).find(c => c.track === tr);
+              if (nextCl) document.getElementById("pmCluster").value = nextCl.id;
+            }
+            updatePromoteModalCheck();
+          });
+          ["pmStatus", "pmTier", "pmArch", "pmPhase", "pmAud", "pmCluster", "pmKw", "pmTitle", "pmRegions", "pmMonths", "pmSeg", "pmHook"].forEach(id => {
+            document.getElementById(id).addEventListener("input", updatePromoteModalCheck);
+            document.getElementById(id).addEventListener("change", updatePromoteModalCheck);
+          });
+          document.getElementById("promoteForm").onsubmit = async (e) => {
+            e.preventDefault();
+            const chk = updatePromoteModalCheck();
+            if (!chk.valid) return showToast("请先修正标红的标题或排除赛道提示");
+            if (!IS_CLOUD) {
+              copyText(chk.cmd, "已复制新增选题命令");
+              closePromoteModal();
+              return;
+            }
+            const tr = document.getElementById("pmTrack").value;
+            const id = document.getElementById("pmId").value.trim() || nextTopicId(tr);
+            const kw = document.getElementById("pmKw").value.trim();
+            const seg = document.getElementById("pmSeg").value.trim() || slugifySegment(kw, id);
+            const payload = {
+              id,
+              track: tr,
+              status: document.getElementById("pmStatus").value || "queued",
+              commercial_tier: document.getElementById("pmTier").value,
+              archetype: document.getElementById("pmArch").value,
+              search_phase: document.getElementById("pmPhase").value,
+              audience_group: document.getElementById("pmAud").value,
+              cluster_id: document.getElementById("pmCluster").value,
+              primary_keyword: kw,
+              title_draft: document.getElementById("pmTitle").value.trim(),
+              regions: (document.getElementById("pmRegions").value || "").split(/[,，\s]+/).map(x => x.trim()).filter(Boolean).slice(0, 2),
+              season_months: (document.getElementById("pmMonths").value || defaultMonthsStr()).split(/[,，\s]+/).map(Number).filter(m => m >= 1 && m <= 12),
+              segment: seg,
+              angle_hook: document.getElementById("pmHook").value.trim() || "待补充",
+              source: promoteCtx.source || "evergreen",
+              evidence_tier: promoteCtx.evidence_tier || (kw ? "juguang_verified" : "untested"),
+              source_inbox_id: promoteCtx.source_inbox_id || "",
+              linked_radar_dates: promoteCtx.linked_radar_dates || [],
+            };
+            try {
+              await apiFetch("/api/topics", { method: "POST", body: JSON.stringify(payload) });
+              closePromoteModal();
+              state.selectedTopicId = id;
+              await refreshFromCloud();
+              showToast(`选题 ${id} 已写入云端库`);
+            } catch (err) {
+              showToast(`写入失败：${err.message}`);
+            }
+          };
+          document.getElementById("capText").addEventListener("keydown", e => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              document.getElementById("copyCapBtn").click();
             }
           });
           const resetAllInsightFilters = () => {
