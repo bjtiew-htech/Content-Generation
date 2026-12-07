@@ -55,20 +55,36 @@ def _strip_leading_h1(md_text: str) -> str:
 def _check_fact_freshness(fs_text: str, ref_date: datetime.date, max_days: int) -> list[str]:
     errs: list[str] = []
     found_table_rows = False
+    date_col_idx: int | None = None
     for line in fs_text.splitlines():
-        if not line.startswith("|") or line.startswith("| 编号") or line.startswith("| :---") or line.startswith("| #"):
+        if not line.startswith("|"):
+            date_col_idx = None
             continue
         cols = [c.strip() for c in line.strip("|").split("|")]
+        if any("核验日期" in c or "日期" == c for c in cols):
+            for idx, c in enumerate(cols):
+                if "核验日期" in c or c == "日期":
+                    date_col_idx = idx
+                    break
+            continue
+        if line.startswith("| 编号") or line.startswith("| #") or all(re.fullmatch(r":?-{2,}:?", c or "-") for c in cols):
+            continue
         if len(cols) >= 3:
             found_table_rows = True
-            for dm in re.finditer(r"\b(20\d{2}-\d{2}-\d{2})\b", cols[2]):
-                try:
-                    dt = datetime.date.fromisoformat(dm.group(1))
-                    age = (ref_date - dt).days
-                    if age > max_days:
-                        errs.append(f"fact row {cols[0]} verification date {dt} is {age}d old (>{max_days}d)")
-                except ValueError:
-                    pass
+            target_cells: list[str] = []
+            if date_col_idx is not None and date_col_idx < len(cols):
+                target_cells = [cols[date_col_idx]]
+            else:
+                target_cells = [cols[-1], cols[2]] if len(cols) > 3 else [cols[2]]
+            for cell in target_cells:
+                for dm in re.finditer(r"\b(20\d{2}-\d{2}-\d{2})\b", cell):
+                    try:
+                        dt = datetime.date.fromisoformat(dm.group(1))
+                        age = (ref_date - dt).days
+                        if age > max_days:
+                            errs.append(f"fact row {cols[0]} verification date {dt} is {age}d old (>{max_days}d)")
+                    except ValueError:
+                        pass
     if not found_table_rows:
         for dm in re.finditer(r"\b(20\d{2}-\d{2}-\d{2})\b", fs_text):
             try:
