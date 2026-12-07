@@ -27,14 +27,14 @@ flowchart LR
 
 | 防线 | 检查 | 防的是什么 |
 | :--- | :--- | :--- |
-| `scripts/preflight_gate.py` | 规则全部来自 `config/rules.json`：标题、正文+标签字数、违禁词、装饰英文、页数页码、Playwright DOM 溢出、**字号下限与单字孤行**、**地区上限**、**A/B 页数差**、**封面图去重**、**QS 排名溯源**、**事实 90 天新鲜度** | 低级错误；图文不一致；主笔自己编数字；隐藏溢出与丑排版 |
+| `scripts/preflight_gate.py` | 规则全部来自 `config/rules.json`：标题、正文+标签字数、违禁词、装饰英文、页数页码、Playwright DOM 溢出、**字号下限与单字孤行**、**地区上限**、**对照页数差（仅A/B期）**、**封面图去重**、**QS 排名溯源**、**事实 90 天新鲜度** | 低级错误；图文不一致；主笔自己编数字；隐藏溢出与丑排版 |
 | `scripts/publish_gate.py` | preflight PASS 且哈希一致；**直接读取 critic 对话的原始记录**，要求 critic 对**当前内容哈希**的最后结论是 APPROVED | 伪造审核结论；审完再偷偷改稿 |
 | `.agents/hooks.json` | `SessionStart` 注入当前进度；`PreToolUse` 硬拦截 `_archive/` 读取；`Stop` 阻止带着 preflight FAIL 结束 | 误读历史垃圾；未修完闸门报错就收工 |
 
 ## 工位细则
-1. **立项**：查 `tracker/posts_master.csv` 防撞题；按 `experiments/` 当期排期确定封面变体；按 `templates/01_brief.md` 填写。
+1. **立项**：查 `tracker/posts_master.csv` 防撞题；按 `config/topic_pool.json` 与排期确定体裁和梯队（封面默认浅底 `Cover_B_Typography`）；按 `templates/01_brief.md` 填写。
 2. **事实核查**：调用 `daxi-intel-researcher`，给它 brief 和 `knowledge/facts_2026.md`。fact sheet 必须是声明表格式（`templates/02_fact_sheet.md`）。核查到的新事实同步回 `knowledge/facts_2026.md`。
-3. **写稿（Content-Only + 自动排版）**：遵守 `config/brand.md` 和 `config/editorial.md`，只写 `text.md` 与 `deck.json`（符合 `templates/deck_schema.json`）；随后运行 `python3 scripts/autofit_deck.py posts/<id> --apply-preset auto` 从 `config/design_presets.json` 自动轮换视觉预设并适配字号留白。
+3. **写稿（Content-Only + 自动排版）**：遵守 `config/brand.md`（含 5 秒低门槛情景收口）和 `config/editorial.md`，只写 `text.md` 与 `deck.json`（符合 `templates/deck_schema.json`）；随后运行 `python3 scripts/autofit_deck.py posts/<id> --apply-preset auto` 从 `config/design_presets.json` 自动轮换 4 套浅底排版预设并适配字号留白。
 4. **preflight**：`python3 scripts/preflight_gate.py posts/<id>`。FAIL 退回第 3 步。PASS 时记下输出的 `content_hash`（同时自动更新 `tools/decks_catalog.js`）。
 5. **独立审核**：按 `templates/critic_request.md` 调用 `daxi-supervisory-critic`（同一天中午 + 晚上两篇合并送审一次）。VETO → 回到第 3 步修改 → 重跑 preflight → 把**新哈希**发给**同一个 critic** 复审。APPROVED → 按 `templates/critic_audit.md` 转录（必须含 `conversation://<critic 对话 id>`）。
 6. **publish + 自动导出与手机同步**：`python3 scripts/publish_gate.py posts/<id>` 显示 ✅ 后，立即运行 `python3 scripts/export_ready.py posts/<id>` 无头导出 `01.jpg..NN.jpg`（1080×1440）并同步 `caption.txt` / `pinned_comment.txt` 至 iCloud `XHS_Ready/<id>/`（`tools/dashboard.html` 仍保留用于桌面按需微调）。发布后用 `scripts/log_metrics.py add` 录入数据并自动同步 `posts_master.csv`。

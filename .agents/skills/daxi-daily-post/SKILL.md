@@ -12,8 +12,8 @@ description: 大熙教育小红书每日出稿编排器。生成当天中午（�
 - `config/brand.md`、`config/editorial.md`（怎么写）
 - `config/rules.json`（机器硬规则，唯一来源 —— 不要在别处抄写数值）
 - `templates/deck_schema.json`（Content-Only `deck.json` 数据结构）
-- `config/design_presets.json`（锁定视觉预设与零触控自动导出配置）
-- `experiments/` 下当期 sprint 文件（今天做哪一对、哪个封面变体）
+- `config/design_presets.json`（锁定浅底高对比视觉预设 `Cover_B_Typography` 与零触控自动导出配置）
+- `experiments/` 下当期实验备注（如有）
 - `tracker/posts_master.csv`（防撞题）、`config/admissions_calendar.json`（当月读者最急什么）、`config/topic_pool.json`（选题池，可用 `python3 scripts/topic_pool.py suggest` 查看透明打分推荐与 40/35/25 纠偏）
 - `radar/radar_log.md`（先看当日早间政策雷达；若当日尚未入库，优先通过 Gmail 插件直读最新一封 `label:"Digest - Elite"` 早报并按 `daxi-policy-radar` 去重评级，断更超 48h 须预警）
 
@@ -25,7 +25,7 @@ description: 大熙教育小红书每日出稿编排器。生成当天中午（�
 ## 步骤（不得跳步，不得调换顺序）
 1. **立项**：先运行 `python3 scripts/cloud_sync.py pull` 同步云端 D1 最新的「已发 / 未发」状态、回流指标、灵感箱与关键词包（若离线或未配置 `cloud/.env.cloud` 则回退本地数据并继续），再核对 `radar/radar_log.md` 当日最新记录（若当日尚未同步，先用 Gmail 插件快速读最新一封 `label:"Digest - Elite"` 早报并做 S/A/B 去重；若 Spark 断更超 48 小时先提醒用户）。若命中尚未处理的 **S 级插队候选**且用户未明确指示跳过或插队，先停下来向用户确认是否顶替对应赛道坑位；常规选题运行 `python3 scripts/topic_pool.py suggest` 从 `config/topic_pool.json` 选取当日 Top 候选（也可打开云端工作台或 `tools/topics_dashboard.html` 可视化核对打分逻辑与未来排期）；若有与今日选题相关的 **A 级微调**，记录并在第 2 步一并交给事实核查员。确认选题后，按 `templates/01_brief.md` 写 `posts/<YYMMDD-XX>/01_brief.md`。
 2. **事实核查**：调用子智能体 `daxi-intel-researcher`（定义在 `.agents/agents/`）。把它的回复**原样**保存为 `02_fact_sheet.md`；新发现的事实同步回 `knowledge/facts_2026.md`。
-3. **写稿（Content-Only + 自动套预设与排版）**：写 `text.md` + `deck.json`（严格符合 `templates/deck_schema.json`，只引用 `02_fact_sheet.md` 里的数字；若为 Case 2 图文封面，提供封面插画/图片配置；**严格遵守下方「排版与信息层级规范（Typography Design）」及「人味与表达节奏规范（Human Voice & Metric Restraint）」**），随后运行 `python3 scripts/autofit_deck.py posts/<id> --apply-preset auto`（若已显式指定封面/主题则省略 `--apply-preset auto` 只跑自动字号适配）。
+3. **写稿（Content-Only + 自动套浅底预设与排版）**：写 `text.md` + `deck.json`（严格符合 `templates/deck_schema.json`，只引用 `02_fact_sheet.md` 里的数字；**封面默认统一锁定 `Cover_B_Typography` 浅底高对比纯排版**，禁暗底/混色底图；**末页与正文结尾给出 5 秒可回的 2–3 选 1 情景自测题 + 同合集连看引导**，严禁诱导留言换奖励；同时严格遵守下方「排版与信息层级规范」及「人味与表达节奏规范」），随后运行 `python3 scripts/autofit_deck.py posts/<id> --apply-preset auto`（自动在 4 套浅底预设间轮换并适配最佳字号留白；仅当 brief 显式特批时才指定特定预设）。
 4. **预检**：`python3 scripts/preflight_gate.py posts/<id>`。FAIL → 回第 3 步。PASS → 记下 `content_hash`（同时会自动刷新 `tools/decks_catalog.js`）。
 5. **独立审核**：按 `templates/critic_request.md` 调用 `daxi-supervisory-critic`（当天两篇合并送审）。
    - VETO → 按返工指令修改 → 重跑 `autofit_deck.py`（如需）与第 4 步 → 把**新哈希**发给**同一个** critic 复审。

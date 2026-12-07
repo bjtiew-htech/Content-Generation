@@ -3,7 +3,7 @@
  * Section 2A:
  *   - has_cover = false -> Text-Only Dry-Goods First Slide (like Attachment 3)
  *   - has_cover = true  -> Minimalist Cover Page replacing Slide 1:
- *       * bg_mode = "bg_color" -> 14 Backgrounds × 6 Color Layouts × 6 Underlines × 6 Fonts
+ *       * bg_mode = "bg_color" -> 16 Backgrounds × 6 Color Layouts × 6 Underlines × 6 Fonts
  *       * bg_mode = "bg_image" -> Full-Bleed Image × 8 Magazine/Sticker Layouts × 6 Fonts (no seal)
  * Section 2B:
  *   - 6 Master Styles matching posts/style_samples/ + 5 Orthogonal Dimensions
@@ -21,6 +21,30 @@
   };
 
   const COVER_BG_COLORS = {
+    ivory_paper: {
+      label: "象牙白纸",
+      bg: "#F8F6F1",
+      bgCss: "#F8F6F1",
+      ink: "#171717",
+      quoteCol: "#D6CFC2",
+      subCol: "#475569",
+      accentText: "#991B1B",
+      cardBg: "#FFFFFF",
+      defaultUnderline: "marker_yellow",
+      isDark: false
+    },
+    ice_slate: {
+      label: "冰灰白纸",
+      bg: "#F1F5F9",
+      bgCss: "#F1F5F9",
+      ink: "#0F172A",
+      quoteCol: "#CBD5E1",
+      subCol: "#334155",
+      accentText: "#1D4ED8",
+      cardBg: "#FFFFFF",
+      defaultUnderline: "sky_blue",
+      isDark: false
+    },
     sage_jennie: {
       label: "豆绿语录 (附件1)",
       bg: "#9CAF96",
@@ -1242,7 +1266,7 @@
       const fontCss = `font-family:${covFont.family};font-weight:${covFont.weight};`;
       const scaledPx = (basePx) => Math.max(44, Math.round(basePx * (covFont.scale || 1) * covScale));
 
-      // ---- Sub-mode A: BG_Color (14 Backgrounds × 6 Color Layouts × 6 Underlines × 6 Fonts) ----
+      // ---- Sub-mode A: BG_Color (16 Backgrounds × 6 Color Layouts × 6 Underlines × 6 Fonts) ----
       if (cov.bg_mode === "bg_color") {
         const bgTheme = COVER_BG_COLORS[cov.bg_color_key] || COVER_BG_COLORS.sage_jennie;
         const ulEntry = COVER_UNDERLINE_COLORS[cov.underline_key] || COVER_UNDERLINE_COLORS.pink_jennie;

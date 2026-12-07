@@ -1,5 +1,6 @@
 {
   "_doc": "Phase 1 零触控自动化视觉预设与导出配置。由 scripts/autofit_deck.py 与 scripts/export_ready.py 读取。",
+  "default_cover_style": "Cover_B_Typography",
   "export": {
     "icloud_ready_dir": "~/Library/Mobile Documents/com~apple~CloudDocs/XHS_Ready",
     "copy_text_md": true,
@@ -99,8 +100,8 @@
       ],
       "Cover_B_Typography": [
         {
-          "id": "masters_B_editorial_obsidian",
-          "label": "本申硕 B1 · 杂志框线曜石金",
+          "id": "masters_B_editorial_ivory",
+          "label": "本申硕 B1 · 杂志框线象牙白",
           "template": {
             "master_style": "custom",
             "cover_mode": "text",
@@ -118,39 +119,14 @@
             "has_image": false,
             "bg_mode": "bg_color",
             "color_layout": "editorial_frame",
-            "bg_color_key": "obsidian_gold",
+            "bg_color_key": "ivory_paper",
             "underline_key": "marker_yellow",
             "font_key": "serif_editorial"
           }
         },
         {
-          "id": "masters_B_quote_sage",
-          "label": "本申硕 B2 · 左上引号豆绿粉",
-          "template": {
-            "master_style": "custom",
-            "cover_mode": "text",
-            "cover_variant": "B3_tier_ladder",
-            "bg_texture": "ruled_paper",
-            "palette": "forest_slate",
-            "card_style": "soft_white",
-            "typo_style": "sans_marker",
-            "chrome_style": "ios_memo",
-            "chrome_density": "minimal",
-            "body_style": "apple_notes"
-          },
-          "cover": {
-            "has_cover": true,
-            "has_image": false,
-            "bg_mode": "bg_color",
-            "color_layout": "quote_left",
-            "bg_color_key": "sage_jennie",
-            "underline_key": "pink_jennie",
-            "font_key": "sans_heavy"
-          }
-        },
-        {
-          "id": "masters_B_poster_midnight",
-          "label": "本申硕 B3 · 沉降大字午夜蓝",
+          "id": "masters_B_poster_ice",
+          "label": "本申硕 B2 · 左下大字冰灰白",
           "template": {
             "master_style": "custom",
             "cover_mode": "text",
@@ -168,7 +144,57 @@
             "has_image": false,
             "bg_mode": "bg_color",
             "color_layout": "bottom_left_poster",
-            "bg_color_key": "midnight_navy",
+            "bg_color_key": "ice_slate",
+            "underline_key": "sky_blue",
+            "font_key": "sans_heavy"
+          }
+        },
+        {
+          "id": "masters_B_quote_oat",
+          "label": "本申硕 B3 · 经典引号燕麦白",
+          "template": {
+            "master_style": "custom",
+            "cover_mode": "text",
+            "cover_variant": "B3_tier_ladder",
+            "bg_texture": "ruled_paper",
+            "palette": "dossier_espresso",
+            "card_style": "soft_white",
+            "typo_style": "sans_marker",
+            "chrome_style": "ios_memo",
+            "chrome_density": "minimal",
+            "body_style": "apple_notes"
+          },
+          "cover": {
+            "has_cover": true,
+            "has_image": false,
+            "bg_mode": "bg_color",
+            "color_layout": "quote_left",
+            "bg_color_key": "warm_oat",
+            "underline_key": "coral_orange",
+            "font_key": "sans_heavy"
+          }
+        },
+        {
+          "id": "masters_B_split_matcha",
+          "label": "本申硕 B4 · 画框内卡浅抹茶",
+          "template": {
+            "master_style": "custom",
+            "cover_mode": "text",
+            "cover_variant": "B2_bento_grid",
+            "bg_texture": "ruled_paper",
+            "palette": "forest_slate",
+            "card_style": "soft_white",
+            "typo_style": "sans_marker",
+            "chrome_style": "ios_memo",
+            "chrome_density": "minimal",
+            "body_style": "apple_notes"
+          },
+          "cover": {
+            "has_cover": true,
+            "has_image": false,
+            "bg_mode": "bg_color",
+            "color_layout": "split_card_inset",
+            "bg_color_key": "matcha_cream",
             "underline_key": "mint_green",
             "font_key": "sans_heavy"
           }
@@ -178,8 +204,8 @@
     "undergrad": {
       "Cover_B_Typography": [
         {
-          "id": "undergrad_B_frame_racing",
-          "label": "高申本 B1 · 康奈尔框线墨绿",
+          "id": "undergrad_B_frame_ivory",
+          "label": "高申本 B1 · 康奈尔框线象牙白",
           "template": {
             "master_style": "custom",
             "cover_mode": "text",
@@ -197,7 +223,7 @@
             "has_image": false,
             "bg_mode": "bg_color",
             "color_layout": "editorial_frame",
-            "bg_color_key": "british_racing",
+            "bg_color_key": "ivory_paper",
             "underline_key": "marker_yellow",
             "font_key": "serif_editorial"
           }
@@ -246,6 +272,31 @@
             "bg_color_key": "warm_oat",
             "underline_key": "coral_orange",
             "font_key": "serif_editorial"
+          }
+        },
+        {
+          "id": "undergrad_B_poster_ice",
+          "label": "高申本 B4 · 沉降大字冰灰白",
+          "template": {
+            "master_style": "custom",
+            "cover_mode": "text",
+            "cover_variant": "B3_tier_ladder",
+            "bg_texture": "blueprint_grid",
+            "palette": "cornell_oxford",
+            "card_style": "left_accent_note",
+            "typo_style": "sans_marker",
+            "chrome_style": "academic_bar",
+            "chrome_density": "minimal",
+            "body_style": "cornell_grid"
+          },
+          "cover": {
+            "has_cover": true,
+            "has_image": false,
+            "bg_mode": "bg_color",
+            "color_layout": "bottom_left_poster",
+            "bg_color_key": "ice_slate",
+            "underline_key": "sky_blue",
+            "font_key": "sans_heavy"
           }
         }
       ],

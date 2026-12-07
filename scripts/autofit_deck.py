@@ -28,7 +28,7 @@ def load_presets() -> dict:
         return json.load(f)
 
 
-def infer_cover_style(post_dir: str, deck: dict) -> str:
+def infer_cover_style(post_dir: str, deck: dict, presets_cfg: dict | None = None) -> str:
     brief_path = os.path.join(post_dir, "01_brief.md")
     if os.path.exists(brief_path):
         txt = open(brief_path, encoding="utf-8").read()
@@ -40,12 +40,12 @@ def infer_cover_style(post_dir: str, deck: dict) -> str:
     cov = deck.get("cover") or {}
     if tpl.get("cover_mode") == "graphical" or cov.get("has_image") is True or cov.get("bg_mode") == "bg_image":
         return "Cover_A_Illustration"
-    return "Cover_B_Typography"
+    return (presets_cfg or {}).get("default_cover_style", "Cover_B_Typography")
 
 
 def pick_auto_preset(post_dir: str, deck: dict, presets_cfg: dict) -> dict:
     track = deck.get("track") or ("undergrad" if os.path.basename(post_dir).endswith("-02") else "masters")
-    cover_style = infer_cover_style(post_dir, deck)
+    cover_style = infer_cover_style(post_dir, deck, presets_cfg)
     bucket = ((presets_cfg.get("presets") or {}).get(track) or {}).get(cover_style) or []
     if not bucket:
         raise ValueError(f"No presets found for track={track}, cover_style={cover_style}")
