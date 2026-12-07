@@ -1,16 +1,16 @@
 {
   "article_id": "261207-hk-mo-sg-my-undergrad-budget",
   "gate": "preflight_article.py (article machine gate #1)",
-  "timestamp": "2026-12-07T10:40:52.425656+00:00",
-  "blog_chars": 5357,
-  "zhihu_chars": 4065,
+  "timestamp": "2026-12-07T10:59:09.846957+00:00",
+  "blog_chars": 10066,
+  "zhihu_chars": 6546,
   "status": "PASS",
-  "content_hash": "d4a8e0875e6402f7",
+  "content_hash": "db09e320db8f22a2",
   "checks": {
     "upstream_deliverables": "PASS",
     "blog_frontmatter": "PASS (section=insights, slug=hk-mo-sg-my-undergrad-budget-2026, status=Draft)",
-    "blog_structure_and_length": "PASS (5357 chars, TL;DR + table + FAQ)",
-    "zhihu_structure_and_diff": "PASS (4065 chars, unique opening, 0 URLs)",
+    "blog_structure_and_length": "PASS (10066 chars, TL;DR + table + FAQ)",
+    "zhihu_structure_and_diff": "PASS (6546 chars, unique opening, 0 URLs)",
     "banned_words_and_brand": "PASS",
     "qs_rank_traceability": "PASS",
     "fact_freshness_90d": "PASS"

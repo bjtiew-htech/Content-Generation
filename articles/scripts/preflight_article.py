@@ -259,6 +259,11 @@ def audit_article(article_dir: str) -> bool:
     for word in bw.get("zhihu_throttle", []):
         if word in zhihu_clean:
             bw_errs.append(f"zhihu.md contains Zhihu throttle word '{word}'")
+    for word in bw.get("cliche_slang", []):
+        if word in blog_clean:
+            bw_errs.append(f"blog.md contains banned cliche/slang '{word}' (use senior advisory prose)")
+        if word in zhihu_clean:
+            bw_errs.append(f"zhihu.md contains banned cliche/slang '{word}' (use senior advisory prose)")
     record("banned_words_and_brand", bw_errs)
 
     # 6. QS 排名溯源

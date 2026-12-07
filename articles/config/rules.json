@@ -19,16 +19,16 @@
     "summary_min_chars": 40,
     "summary_max_chars": 180,
     "slug_pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-    "body_min_chars": 1800,
-    "body_max_chars": 6000,
+    "body_min_chars": 3500,
+    "body_max_chars": 12000,
     "require_tldr": true,
     "require_markdown_table": true,
     "require_faq": true,
     "faq_min_questions": 2
   },
   "zhihu": {
-    "body_min_chars": 1500,
-    "body_max_chars": 5500,
+    "body_min_chars": 3000,
+    "body_max_chars": 10000,
     "require_opening_diff": true,
     "opening_diff_chars": 150,
     "forbid_external_links": true
@@ -66,6 +66,16 @@
       "免费领",
       "点击预约",
       "私戳"
+    ],
+    "cliche_slang": [
+      "说句大实话",
+      "重新洗牌",
+      "闭眼冲",
+      "绝绝子",
+      "直接抄作业",
+      "干货满满",
+      "全是旧账",
+      "大熙实话劝退"
     ]
   },
   "fact_traceability": {
