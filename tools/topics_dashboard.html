@@ -468,7 +468,17 @@
     table.heat-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
     table.heat-table th, table.heat-table td { border: 1px solid var(--border); padding: 6px; text-align: center; }
     table.heat-table th { background: var(--surface-soft); color: var(--text-secondary); font-size: 11px; font-weight: 600; }
-    table.heat-table th:first-child, table.heat-table td:first-child { position: sticky; left: 0; z-index: 2; background: var(--panel); text-align: left; }
+    table.heat-table th:first-child, table.heat-table td:first-child {
+      position: sticky; left: 0; z-index: 2; background: var(--panel); text-align: left;
+      white-space: nowrap; min-width: 74px; padding: 8px 10px;
+      box-shadow: inset -1px 0 0 var(--border), 2px 0 6px rgba(0, 0, 0, 0.16);
+    }
+    :root[data-theme="light"] table.heat-table th:first-child,
+    :root[data-theme="light"] table.heat-table td:first-child {
+      box-shadow: inset -1px 0 0 var(--border), 2px 0 6px rgba(15, 23, 42, 0.08);
+    }
+    #heatTable { min-width: 500px; }
+    #heatTable th, #heatTable td { white-space: nowrap; }
     .heat-cell { border-radius: 6px; padding: 5px 6px; font-family: var(--mono); font-size: 11px; font-weight: 600; white-space: nowrap; }
     .heat-gap { background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }
     .heat-low { background: rgba(245, 158, 11, 0.14); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.35); }
