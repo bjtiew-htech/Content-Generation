@@ -150,7 +150,7 @@ def generate_seed_sql(out_path: str) -> dict:
                     "regions_json, segment, search_phase, audience_group, commercial_tier, "
                     "impressions, views, cover_ctr_pct, interaction_rate_pct, likes, comments, saves, shares, citations, "
                     "avg_view_sec, new_followers, dm_leads, wechat_adds, signed_deals, "
-                    "ad_boost_candidate, status_and_diagnosis, updated_at) VALUES ("
+                    "fan_share_json, ad_boost_candidate, status_and_diagnosis, updated_at) VALUES ("
                     f"{_sql_val(pid)}, {_sql_val(pub)}, {_sql_val(tr)}, {_sql_val(st)}, "
                     f"{_sql_val((row.get('account') or 'daxi_main').strip())}, "
                     f"{_sql_val((row.get('ab_sprint') or '').strip())}, "
@@ -174,6 +174,7 @@ def generate_seed_sql(out_path: str) -> dict:
                     f"{float(row.get('avg_view_sec') or 0.0)}, {int(row.get('new_followers') or 0)}, "
                     f"{int(row.get('dm_leads') or 0)}, "
                     f"{int(row.get('wechat_adds') or 0)}, {int(row.get('signed_deals') or 0)}, "
+                    f"{_sql_val((row.get('fan_share_json') or '{}').strip() or '{}')}, "
                     f"{_sql_val((row.get('ad_boost_candidate') or '').strip())}, "
                     f"{_sql_val((row.get('status_and_diagnosis') or '').strip())}, {_sql_val(ts)});"
                 )
@@ -257,7 +258,22 @@ _INT_SYNC_FIELDS = {
 }
 
 
+def _norm_fan_share_json(val) -> dict:
+    if isinstance(val, dict):
+        return val
+    raw = str(val or "").strip()
+    if not raw:
+        return {}
+    try:
+        parsed = json.loads(raw)
+        return parsed if isinstance(parsed, dict) else {}
+    except Exception:
+        return {}
+
+
 def _field_differs(key: str, old_val, new_val) -> bool:
+    if key == "fan_share_json":
+        return _norm_fan_share_json(old_val) != _norm_fan_share_json(new_val)
     if key in _INT_SYNC_FIELDS:
         return int(float(old_val or 0)) != int(float(new_val or 0))
     if key in {"cover_ctr_pct", "interaction_rate_pct", "avg_view_sec"}:
@@ -282,7 +298,7 @@ def pull_from_cloud(
         fields = list(reader.fieldnames or [])
         rows = list(reader)
     csv_changed = False
-    for extra_col in ("publish_status", "citations"):
+    for extra_col in ("publish_status", "citations", "fan_share_json"):
         if extra_col not in fields:
             fields.append(extra_col)
             csv_changed = True
@@ -301,6 +317,11 @@ def pull_from_cloud(
         ):
             if k in fields and k in cp and _field_differs(k, r.get(k), cp.get(k)):
                 r[k] = cp[k]
+                csv_changed = True
+        if "fan_share_json" in fields and "fan_share" in cp:
+            fan_json = json.dumps(cp.get("fan_share") or {}, ensure_ascii=False, separators=(",", ":"))
+            if _field_differs("fan_share_json", r.get("fan_share_json"), fan_json):
+                r["fan_share_json"] = fan_json
                 csv_changed = True
         updated_posts += 1
 
@@ -383,6 +404,7 @@ def push_post(base_url: str, token: str, post_id: str, publish_status: str, topi
         "citations": int(row.get("citations") or 0),
         "avg_view_sec": float(row.get("avg_view_sec") or 0.0),
         "new_followers": int(row.get("new_followers") or 0),
+        "fan_share": _norm_fan_share_json(row.get("fan_share_json")),
         "dm_leads": int(row.get("dm_leads") or 0),
         "wechat_adds": int(row.get("wechat_adds") or 0),
         "signed_deals": int(row.get("signed_deals") or 0),

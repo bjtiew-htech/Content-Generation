@@ -67,6 +67,7 @@ export async function buildBootstrapPayload(db: D1Database): Promise<Record<stri
     dm_leads: Number(r.dm_leads || 0),
     wechat_adds: Number(r.wechat_adds || 0),
     signed_deals: Number(r.signed_deals || 0),
+    fan_share: parseJson<Record<string, number>>(String(r.fan_share_json || "{}"), {}),
     ad_boost_candidate: String(r.ad_boost_candidate || ""),
   }));
 

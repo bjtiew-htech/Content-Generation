@@ -161,6 +161,7 @@ def load_history() -> list[dict]:
                 "citations": int(row.get("citations") or 0),
                 "avg_view_sec": float(row.get("avg_view_sec") or 0.0),
                 "new_followers": int(row.get("new_followers") or 0),
+                "fan_share": (json.loads(row["fan_share_json"]) if (row.get("fan_share_json") or "").strip() else {}),
                 "dm_leads": int(row.get("dm_leads") or 0),
                 "wechat_adds": int(row.get("wechat_adds") or 0),
                 "signed_deals": int(row.get("signed_deals") or 0),

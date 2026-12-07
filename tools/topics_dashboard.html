@@ -1207,6 +1207,21 @@
         <label class="field">加微人数<input type="number" id="mWechatAdds" min="0" value="0"></label>
         <label class="field">签约成单<input type="number" id="mSignedDeals" min="0" value="0"></label>
       </div>
+      <details id="metricsFanShareDetails" style="border:1px solid var(--border);border-radius:10px;padding:9px 11px;background:var(--surface-soft);">
+        <summary id="metricsFanShareSummary" style="font-size:12px;">展开录入各项「粉丝占比 %」（选填 · 10 项，不含涨粉数）</summary>
+        <div class="modal-grid-3" style="margin-top:9px;">
+          <label class="field">曝光粉丝%<input type="number" id="mFsImpressions" min="0" max="100" step="0.01" placeholder="选填"></label>
+          <label class="field">观看粉丝%<input type="number" id="mFsViews" min="0" max="100" step="0.01" placeholder="选填"></label>
+          <label class="field">点击率粉丝%<input type="number" id="mFsCtr" min="0" max="100" step="0.01" placeholder="选填"></label>
+          <label class="field">互动率粉丝%<input type="number" id="mFsInteractRate" min="0" max="100" step="0.01" placeholder="选填"></label>
+          <label class="field">点赞粉丝%<input type="number" id="mFsLikes" min="0" max="100" step="0.01" placeholder="选填"></label>
+          <label class="field">评论粉丝%<input type="number" id="mFsComments" min="0" max="100" step="0.01" placeholder="选填"></label>
+          <label class="field">收藏粉丝%<input type="number" id="mFsSaves" min="0" max="100" step="0.01" placeholder="选填"></label>
+          <label class="field">被引用粉丝%<input type="number" id="mFsCitations" min="0" max="100" step="0.01" placeholder="选填"></label>
+          <label class="field">分享粉丝%<input type="number" id="mFsShares" min="0" max="100" step="0.01" placeholder="选填"></label>
+          <label class="field">时长粉丝%<input type="number" id="mFsAvgViewSec" min="0" max="100" step="0.01" placeholder="选填"></label>
+        </div>
+      </details>
       <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
         <button class="btn sm" id="metricsCloseBtn" type="button">取消</button>
         <button class="btn sm" id="metricsSaveBtn" type="submit">保存</button>
@@ -1965,6 +1980,9 @@
         if (Number(p.citations || 0) > 0) parts2[0] += ` 引${p.citations}`;
         if (Number(p.avg_view_sec || 0) > 0) parts2.push(`${p.avg_view_sec}s`);
         if (Number(p.new_followers || 0) > 0) parts2.push(`涨粉+${p.new_followers}`);
+        const fs = (p.fan_share && typeof p.fan_share === "object") ? p.fan_share : {};
+        if (fs.views !== undefined) parts2.push(`粉丝观看${fs.views}%`);
+        if (fs.interaction_rate_pct !== undefined) parts2.push(`粉丝互动${fs.interaction_rate_pct}%`);
         if (Number(p.dm_leads || 0) > 0) parts2.push(`私信${p.dm_leads}`);
         return `<div>${line1}</div><div class="card-sub">${parts2.join(" · ")}</div>`;
       }
@@ -3295,6 +3313,19 @@
         }
       }
 
+      const FAN_SHARE_FIELDS = [
+        ["impressions", "mFsImpressions"],
+        ["views", "mFsViews"],
+        ["cover_ctr_pct", "mFsCtr"],
+        ["interaction_rate_pct", "mFsInteractRate"],
+        ["likes", "mFsLikes"],
+        ["comments", "mFsComments"],
+        ["saves", "mFsSaves"],
+        ["citations", "mFsCitations"],
+        ["shares", "mFsShares"],
+        ["avg_view_sec", "mFsAvgViewSec"],
+      ];
+
       function openMetricsModal(postId) {
         const p = (DATA.history || []).find(x => x.post_id === postId);
         if (!p) return;
@@ -3317,6 +3348,26 @@
         document.getElementById("mDmLeads").value = Number(p.dm_leads || 0);
         document.getElementById("mWechatAdds").value = Number(p.wechat_adds || 0);
         document.getElementById("mSignedDeals").value = Number(p.signed_deals || 0);
+
+        const fs = (p.fan_share && typeof p.fan_share === "object") ? p.fan_share : {};
+        let fsCount = 0;
+        for (const [k, elId] of FAN_SHARE_FIELDS) {
+          const inp = document.getElementById(elId);
+          if (fs[k] !== undefined && fs[k] !== null && fs[k] !== "") {
+            inp.value = String(fs[k]);
+            fsCount++;
+          } else {
+            inp.value = "";
+          }
+        }
+        const fsDetails = document.getElementById("metricsFanShareDetails");
+        if (fsDetails) fsDetails.open = false;
+        const fsSummary = document.getElementById("metricsFanShareSummary");
+        if (fsSummary) {
+          fsSummary.textContent = fsCount > 0
+            ? `展开录入各项「粉丝占比 %」（已填 ${fsCount}/10 项 · 不含涨粉数）`
+            : "展开录入各项「粉丝占比 %」（选填 · 10 项，不含涨粉数）";
+        }
         const nextBtn = document.getElementById("metricsSaveNextBtn");
         const hasNext = Boolean(getNextPendingMetricsPostId(postId));
         nextBtn.style.display = IS_CLOUD && hasNext ? "inline-flex" : "none";
@@ -3775,6 +3826,14 @@
                   dm_leads: Number(document.getElementById("mDmLeads").value || 0),
                   wechat_adds: Number(document.getElementById("mWechatAdds").value || 0),
                   signed_deals: Number(document.getElementById("mSignedDeals").value || 0),
+                  fan_share: (() => {
+                    const out = {};
+                    for (const [k, elId] of FAN_SHARE_FIELDS) {
+                      const raw = String(document.getElementById(elId).value || "").trim();
+                      if (raw !== "" && Number.isFinite(Number(raw))) out[k] = Number(raw);
+                    }
+                    return out;
+                  })(),
                 }),
               });
               await refreshFromCloud();

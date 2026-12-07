@@ -19,6 +19,34 @@ function jsonErr(message: string, status = 400): Response {
   return Response.json({ ok: false, error: message }, { status });
 }
 
+const FAN_SHARE_KEYS = [
+  "impressions",
+  "views",
+  "cover_ctr_pct",
+  "interaction_rate_pct",
+  "likes",
+  "comments",
+  "saves",
+  "citations",
+  "shares",
+  "avg_view_sec",
+] as const;
+
+function sanitizeFanShare(raw: unknown): Record<string, number> {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const obj = raw as Record<string, unknown>;
+  const out: Record<string, number> = {};
+  for (const k of FAN_SHARE_KEYS) {
+    const val = obj[k];
+    if (val === undefined || val === null || val === "") continue;
+    const num = Number(val);
+    if (Number.isFinite(num) && num >= 0 && num <= 100) {
+      out[k] = Math.round(num * 100) / 100;
+    }
+  }
+  return out;
+}
+
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
@@ -104,6 +132,7 @@ export default {
             wechat_adds?: number;
             signed_deals?: number;
             ad_boost_candidate?: string;
+            fan_share?: Record<string, unknown>;
           }>();
           const existing = await env.DB.prepare("SELECT post_id, publish_status FROM posts WHERE post_id = ?")
             .bind(postId)
@@ -130,6 +159,7 @@ export default {
           const interaction_rate_pct = hasExplicitIr
             ? Math.round(Number(body.interaction_rate_pct) * 100) / 100
             : (views > 0 ? Math.round((10000 * (likes + comments + saves + shares + citations)) / views) / 100 : 0);
+          const fanShareJson = body.fan_share !== undefined ? JSON.stringify(sanitizeFanShare(body.fan_share)) : null;
           const nextStatus = impressions > 0 ? "published" : existing.publish_status;
 
           await env.DB.prepare(
@@ -138,6 +168,7 @@ export default {
                likes = ?, comments = ?, saves = ?, shares = ?, citations = ?,
                avg_view_sec = ?, new_followers = ?,
                dm_leads = ?, wechat_adds = ?, signed_deals = ?,
+               fan_share_json = COALESCE(?, fan_share_json),
                ad_boost_candidate = COALESCE(?, ad_boost_candidate),
                publish_status = ?, updated_at = ?
              WHERE post_id = ?`
@@ -147,6 +178,7 @@ export default {
               likes, comments, saves, shares, citations,
               avg_view_sec, new_followers,
               dm_leads, wechat_adds, signed_deals,
+              fanShareJson,
               body.ad_boost_candidate ?? null,
               nextStatus, nowIso(), postId
             )
@@ -170,8 +202,8 @@ export default {
                regions_json, segment, search_phase, audience_group, commercial_tier,
                impressions, views, cover_ctr_pct, interaction_rate_pct, likes, comments, saves, shares, citations,
                avg_view_sec, new_followers, dm_leads, wechat_adds, signed_deals,
-               ad_boost_candidate, status_and_diagnosis, updated_at
-             ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+               fan_share_json, ad_boost_candidate, status_and_diagnosis, updated_at
+             ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
              ON CONFLICT(post_id) DO UPDATE SET
                publish_date=excluded.publish_date, track=excluded.track, cover_title=excluded.cover_title,
                archetype=excluded.archetype, cluster_id=excluded.cluster_id, primary_keyword=excluded.primary_keyword,
@@ -192,6 +224,7 @@ export default {
               Number(b.saves || 0), Number(b.shares || 0), Number(b.citations || 0),
               Number(b.avg_view_sec || 0), Number(b.new_followers || 0),
               Number(b.dm_leads || 0), Number(b.wechat_adds || 0), Number(b.signed_deals || 0),
+              JSON.stringify(sanitizeFanShare(b.fan_share)),
               String(b.ad_boost_candidate || ""), String(b.status_and_diagnosis || ""), nowIso()
             )
             .run();
