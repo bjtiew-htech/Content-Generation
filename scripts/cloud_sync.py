@@ -55,7 +55,14 @@ def _sql_json(val) -> str:
     return _sql_val(json.dumps(val, ensure_ascii=False))
 
 
-def _api_request(url: str, token: str, method: str = "GET", payload: dict | None = None) -> dict:
+def _api_request(
+    url: str,
+    token: str,
+    method: str = "GET",
+    payload: dict | None = None,
+    timeout: float = 20.0,
+    raise_on_error: bool = False,
+) -> dict:
     headers = {
         "Authorization": f"Bearer {token}",
         "Accept": "application/json",
@@ -67,9 +74,11 @@ def _api_request(url: str, token: str, method: str = "GET", payload: dict | None
         data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     req = urllib.request.Request(url, data=data, headers=headers, method=method)
     try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
             return json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
+        if raise_on_error:
+            raise
         body = e.read().decode("utf-8", errors="replace")
         sys.exit(f"HTTP {e.code} from {url}: {body}")
 
@@ -238,18 +247,37 @@ def generate_seed_sql(out_path: str) -> dict:
     }
 
 
-def pull_from_cloud(base_url: str, token: str) -> None:
-    url = base_url.rstrip("/") + "/api/bootstrap"
-    data = _api_request(url, token, method="GET")
+_INT_SYNC_FIELDS = {"impressions", "views", "comments", "saves", "dm_leads", "wechat_adds", "signed_deals"}
 
-    # 1. Sync posts back to tracker/posts_master.csv
+
+def _field_differs(key: str, old_val, new_val) -> bool:
+    if key in _INT_SYNC_FIELDS:
+        return int(float(old_val or 0)) != int(float(new_val or 0))
+    if key == "cover_ctr_pct":
+        return round(float(old_val or 0.0), 4) != round(float(new_val or 0.0), 4)
+    return str(old_val or "").strip() != str(new_val or "").strip()
+
+
+def pull_from_cloud(
+    base_url: str,
+    token: str,
+    timeout: float = 20.0,
+    quiet: bool = False,
+    raise_on_error: bool = False,
+) -> dict:
+    url = base_url.rstrip("/") + "/api/bootstrap"
+    data = _api_request(url, token, method="GET", timeout=timeout, raise_on_error=raise_on_error)
+
+    # 1. Sync posts back to tracker/posts_master.csv (diff-aware)
     cloud_by_id = {p["post_id"]: p for p in (data.get("history") or [])}
     with open(MASTER_CSV, "r", encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
         fields = list(reader.fieldnames or [])
         rows = list(reader)
+    csv_changed = False
     if "publish_status" not in fields:
         fields.append("publish_status")
+        csv_changed = True
 
     updated_posts = 0
     for r in rows:
@@ -258,32 +286,53 @@ def pull_from_cloud(base_url: str, token: str) -> None:
         if not cp:
             continue
         for k in ("publish_status", "impressions", "views", "cover_ctr_pct", "comments", "saves", "dm_leads", "wechat_adds", "signed_deals", "ad_boost_candidate"):
-            if k in fields and k in cp:
+            if k in fields and k in cp and _field_differs(k, r.get(k), cp.get(k)):
                 r[k] = cp[k]
+                csv_changed = True
         updated_posts += 1
 
-    with open(MASTER_CSV, "w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fields)
-        writer.writeheader()
-        writer.writerows(rows)
+    if csv_changed:
+        with open(MASTER_CSV, "w", encoding="utf-8", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=fields)
+            writer.writeheader()
+            writer.writerows(rows)
 
-    # 2. Sync topics, keyword_packs, inbox back to config/topic_pool.json
+    # 2. Sync topics, keyword_packs, inbox back to config/topic_pool.json (diff-aware)
     pool = load_pool()
-    if data.get("topics"):
+    pool_changed = False
+    if data.get("topics") and pool.get("topics") != data["topics"]:
         pool["topics"] = data["topics"]
-    if data.get("inbox") is not None:
+        pool_changed = True
+    if data.get("inbox") is not None and pool.get("inbox") != data["inbox"]:
         pool["inbox"] = data["inbox"]
+        pool_changed = True
     if data.get("keyword_packs"):
-        pool["keyword_packs"] = [
+        norm_kws = [
             {k: v for k, v in kw.items() if k not in ("opp_15", "opp_100", "covered")}
             for kw in data["keyword_packs"]
         ]
-    save_pool(pool)
-    out = sync_dashboard_catalog()
-    print(f"[cloud_sync] Pulled cloud state: {updated_posts} posts, {len(pool['topics'])} topics, {len(pool['keyword_packs'])} keywords; synced {out}")
+        if pool.get("keyword_packs") != norm_kws:
+            pool["keyword_packs"] = norm_kws
+            pool_changed = True
+
+    if pool_changed:
+        save_pool(pool)
+    if csv_changed or pool_changed:
+        out = sync_dashboard_catalog()
+    else:
+        out = "unchanged"
+    if not quiet:
+        print(f"[cloud_sync] Pulled cloud state: {updated_posts} posts, {len(pool['topics'])} topics, {len(pool['keyword_packs'])} keywords; synced {out}")
+    return {
+        "updated_posts": updated_posts,
+        "csv_changed": csv_changed,
+        "pool_changed": pool_changed,
+        "topics": len(pool["topics"]),
+        "keywords": len(pool["keyword_packs"]),
+    }
 
 
-def push_post(base_url: str, token: str, post_id: str, publish_status: str) -> None:
+def push_post(base_url: str, token: str, post_id: str, publish_status: str, topic_id: str | None = None) -> None:
     with open(MASTER_CSV, "r", encoding="utf-8", newline="") as f:
         row = next((r for r in csv.DictReader(f) if (r.get("post_id") or "").strip() == post_id), None)
     if not row:
@@ -323,6 +372,18 @@ def push_post(base_url: str, token: str, post_id: str, publish_status: str) -> N
     }
     res = _api_request(base_url.rstrip("/") + "/api/posts", token, method="POST", payload=payload)
     print(f"[cloud_sync] Pushed {post_id} -> {res}")
+    if topic_id:
+        t_res = _api_request(
+            f"{base_url.rstrip('/')}/api/topics/{topic_id}/status",
+            token,
+            method="PATCH",
+            payload={
+                "status": "consumed",
+                "consumed_by": post_id,
+                "consumed_date": row.get("publish_date") or datetime.date.today().isoformat(),
+            },
+        )
+        print(f"[cloud_sync] Marked topic {topic_id} consumed -> {t_res}")
 
 
 def _load_cloud_env() -> dict[str, str]:
@@ -360,6 +421,7 @@ def main() -> None:
     pp.add_argument("--url", default=default_url)
     pp.add_argument("--token", default=default_token)
     pp.add_argument("--status", default="missed", choices=["published", "missed"])
+    pp.add_argument("--topic-id", default="", help="Optional topic ID to mark consumed in cloud D1")
 
     args = ap.parse_args()
     if args.cmd == "generate-seed":
@@ -376,7 +438,7 @@ def main() -> None:
             sys.exit("Missing --url, DAXI_CLOUD_URL env var, or cloud/.env.cloud DAXI_CLOUD_URL")
         if not args.token:
             sys.exit("Missing --token, AI_API_TOKEN env var, or cloud/.env.cloud AI_API_TOKEN")
-        push_post(args.url, args.token, args.post_id, args.status)
+        push_post(args.url, args.token, args.post_id, args.status, args.topic_id or None)
 
 
 if __name__ == "__main__":

@@ -53,12 +53,28 @@ def _topic_pool_summary(today: datetime.date) -> str:
         return ""
 
 
+def _auto_pull_cloud() -> str:
+    try:
+        from cloud_sync import _load_cloud_env, pull_from_cloud
+
+        env = _load_cloud_env()
+        url = os.environ.get("DAXI_CLOUD_URL") or env.get("DAXI_CLOUD_URL", "")
+        token = os.environ.get("AI_API_TOKEN") or env.get("AI_API_TOKEN", "")
+        if not url or not token:
+            return ""
+        res = pull_from_cloud(url, token, timeout=4.0, quiet=True, raise_on_error=True)
+        return " CloudSync: ok(updated)." if (res["csv_changed"] or res["pool_changed"]) else " CloudSync: ok(up-to-date)."
+    except Exception as e:
+        return f" CloudSync: skipped({type(e).__name__})."
+
+
 def main() -> None:
     try:
         json.load(sys.stdin)
     except Exception:
         pass
 
+    cloud_note = _auto_pull_cloud()
     master_path = os.path.join(REPO_ROOT, "tracker", "posts_master.csv")
     kb_path = os.path.join(REPO_ROOT, "knowledge", "facts_2026.md")
 
@@ -99,7 +115,7 @@ def main() -> None:
         f"[Daxi Session Status] Sprint 1 authored: {len(sprint_posts)} posts ({', '.join(sprint_posts)}). "
         f"Awaiting T+48h metrics: {len(awaiting_metrics)} ({', '.join(awaiting_metrics) or 'none'}). "
         f"Facts >=75d old in knowledge/facts_2026.md: {', '.join(stale_facts) or 'none'}."
-        f"{missed_note}{pool_note}"
+        f"{cloud_note}{missed_note}{pool_note}"
     )
     print(json.dumps({"injectSteps": [{"systemMessage": {"systemMessage": msg}}]}, ensure_ascii=False))
 
