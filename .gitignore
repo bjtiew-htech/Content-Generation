@@ -7,12 +7,12 @@ __pycache__/
 _archive/**/vendor/
 
 # Cloudflare Workers 本地密钥与构建产物
-cloud/.dev.vars
-cloud/.cf/
-cloud/.wrangler/
-cloud/dist/
-cloud/public/
-cloud/node_modules/
-cloud/.cloudflare/
+dashboard/.dev.vars
+dashboard/.cf/
+dashboard/.wrangler/
+dashboard/dist/
+dashboard/public/
+dashboard/node_modules/
+dashboard/.cloudflare/
 
-cloud/.env*
+dashboard/.env*

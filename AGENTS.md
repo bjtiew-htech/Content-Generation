@@ -1,10 +1,11 @@
-# 大熙教育 · 小红书出稿仓库
+# 大熙教育 · 内容生产与多渠道发布工作区（Content Generation）
 
-- 每日出稿：使用 skill `daxi-daily-post`（`.agents/skills/daxi-daily-post/SKILL.md`）。
-- 每日早间政策雷达：使用 skill `daxi-policy-radar`（`.agents/skills/daxi-policy-radar/SKILL.md`），优先直读 Gmail `Digest - Elite` 早报并增量去重（断更超 48h 自动预警并兜底轻扫），结果写入 `radar/radar_log.md` 并同步 iCloud `XHS_Ready/_Radar/latest.txt`；仅 S 级经用户确认后插队顶替常规坑位。
-- 选题池与排期：`config/topic_pool.json`（单一选题库）+ `scripts/topic_pool.py`（`suggest` / `plan` / `consume`）+ `tools/topics_dashboard.html`（算法透视与未来 10 天排期面板）。
-- 流程与权责：`config/pipeline.md`。写稿规则：`config/brand.md`、`config/editorial.md`。机器规则唯一来源：`config/rules.json`。
+- 目录分工：`shared/`（事实库、政策雷达、品牌口径、Hooks）、`xhs/`（小红书图文流水线与台账）、`articles/`（知乎与官网 Blog 长文）、`dashboard/`（Cloudflare 云端工作台）。
+- 小红书每日出稿：使用 skill `daxi-daily-post`（`.agents/skills/daxi-daily-post/SKILL.md`）。
+- 每日早间政策雷达：使用 skill `daxi-policy-radar`（`.agents/skills/daxi-policy-radar/SKILL.md`），优先直读 Gmail `Digest - Elite` 早报并增量去重（断更超 48h 自动预警并兜底轻扫），结果写入 `shared/radar/radar_log.md` 并同步 iCloud `XHS_Ready/_Radar/latest.txt`；仅 S 级经用户确认后插队顶替常规坑位。
+- 选题池与排期：`xhs/config/topic_pool.json`（单一选题库）+ `xhs/scripts/topic_pool.py`（`suggest` / `plan` / `consume`）+ `dashboard/ui/topics_dashboard.html`（云端工作台）。
+- 流程与权责：`shared/config/pipeline.md`。品牌口径：`shared/config/brand.md`。小红书写稿规则：`xhs/config/editorial.md`。机器规则唯一来源：`xhs/config/rules.json`。
 - 子智能体：`.agents/agents/daxi-intel-researcher`（事实核查）、`.agents/agents/daxi-supervisory-critic`（独立审核，只读）。
-- 编排器不得自己核事实、不得自己写审核结论；`scripts/publish_gate.py` 不通过的帖子不得发布。
+- 编排器不得自己核事实、不得自己写审核结论；`xhs/scripts/publish_gate.py` 不通过的帖子不得发布。
 - `_archive/` 是历史遗留，不要读取或引用。
 

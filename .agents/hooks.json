@@ -3,7 +3,7 @@
     "SessionStart": [
       {
         "type": "command",
-        "command": "python3 ../scripts/hooks/session_status.py",
+        "command": "python3 ../shared/hooks/session_status.py",
         "timeout": 10
       }
     ]
@@ -15,7 +15,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 ../scripts/hooks/pre_tool_guard.py",
+            "command": "python3 ../shared/hooks/pre_tool_guard.py",
             "timeout": 10
           }
         ]
@@ -26,7 +26,7 @@
     "Stop": [
       {
         "type": "command",
-        "command": "python3 ../scripts/hooks/stop_gate.py",
+        "command": "python3 ../shared/hooks/stop_gate.py",
         "timeout": 15
       }
     ]
