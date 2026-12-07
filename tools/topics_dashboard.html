@@ -525,6 +525,11 @@
     :root[data-theme="light"] .pub-toggle-btn.active-pub { color: #ffffff; }
     .pub-toggle-btn.active-missed { background: var(--rose); color: #ffffff; font-weight: 600; }
     .unsynced-dot { display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 600; background: var(--accent-soft); color: var(--heading-highlight); border: 1px solid var(--accent); }
+    .pager-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+    .pager-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    select.pager-size { width: auto !important; min-height: 30px !important; padding: 3px 8px !important; font-size: 12px !important; }
+    .pager-page { font-family: var(--mono); font-size: 12px; color: var(--text-secondary); padding: 0 4px; }
+    .pager-bar button:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .season-bars { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; align-items: end; min-height: 136px; padding: 12px 0 6px; }
     .month-col { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; min-width: 0; }
@@ -769,11 +774,13 @@
                   <div class="card-sub">满分 100 分 = 词包与证据(35) + 阶段旺季雷达(30) + 利润梯队与合集(20) + 体裁与防连发(15)</div>
                 </div>
                 <div class="rank-list" id="rankList"></div>
+                <div class="pager-bar" id="rankPager" style="display:none;"></div>
               </div>
               <div class="card">
                 <details>
                   <summary id="filteredSummary">已过滤 / 已出稿 / 被拦截选题（0 条）</summary>
                   <div class="rank-list" id="filteredList" style="margin-top:10px;"></div>
+                  <div class="pager-bar" id="filteredPager" style="display:none;margin-top:8px;"></div>
                 </details>
               </div>
             </div>
@@ -829,6 +836,7 @@
             </thead>
             <tbody id="poolTableBody"></tbody>
           </table>
+          <div class="pager-bar" id="poolPager" style="display:none;"></div>
         </div>
 
         <div style="display:flex;flex-direction:column;gap:14px;">
@@ -923,6 +931,7 @@
             <tbody id="kwTableBody"></tbody>
           </table>
         </div>
+        <div class="pager-bar" id="kwPager" style="display:none;"></div>
       </div>
 
       <!-- 一线灵感箱 + 政策雷达 -->
@@ -933,6 +942,7 @@
             <div class="card-sub">遇到家长或学生反复问的问题，先丢进这里</div>
           </div>
           <div class="radar-grid" id="inboxGrid"></div>
+          <div class="pager-bar" id="inboxPager" style="display:none;"></div>
           <div style="display:flex;flex-direction:column;gap:8px;">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
               <select id="capSource">
@@ -955,6 +965,7 @@
             <div class="card-sub">早间早报与官方实锤是否已转化进选题库</div>
           </div>
           <div class="radar-grid" id="radarGrid"></div>
+          <div class="pager-bar" id="radarPager" style="display:none;"></div>
         </div>
       </div>
     </section>
@@ -1057,6 +1068,7 @@
             <tbody id="histTableBody"></tbody>
           </table>
         </div>
+        <div class="pager-bar" id="histPager" style="display:none;"></div>
       </div>
     </section>
   </main>
@@ -1256,7 +1268,66 @@
         histStatus: "all",
         drawerOpen: false,
         selectedTopicId: null,
+        pages: { hist: 1, pool: 1, kw: 1, inbox: 1, radar: 1, rank: 1, filtered: 1 },
+        pageSizes: { hist: 10, pool: 10, kw: 10, inbox: 5, radar: 5, rank: 10, filtered: 10 },
       };
+
+      function paginateItems(items, key) {
+        const size = state.pageSizes[key] || 10;
+        const total = items.length;
+        const totalPages = Math.max(1, Math.ceil(total / size));
+        const page = Math.min(Math.max(1, state.pages[key] || 1), totalPages);
+        state.pages[key] = page;
+        const startIdx = (page - 1) * size;
+        const slice = items.slice(startIdx, startIdx + size);
+        return {
+          slice,
+          page,
+          totalPages,
+          start: total ? startIdx + 1 : 0,
+          end: startIdx + slice.length,
+          total,
+          size,
+        };
+      }
+
+      function renderPager(containerId, key, info, onChange, sizeOptions = [10, 20, 50]) {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        if (!info.total || (info.totalPages <= 1 && info.total <= sizeOptions[0])) {
+          el.style.display = "none";
+          el.innerHTML = "";
+          return;
+        }
+        el.style.display = "flex";
+        const sizeOptsHtml = sizeOptions
+          .map(n => `<option value="${n}" ${n === info.size ? "selected" : ""}>${n}条/页</option>`)
+          .join("");
+        el.innerHTML = `
+          <div>第 <b class="mono">${info.start}–${info.end}</b> / 共 <b class="mono">${info.total}</b> 条</div>
+          <div class="pager-controls">
+            <select class="pager-size" aria-label="每页显示条数">${sizeOptsHtml}</select>
+            <button type="button" class="btn sm" data-page-dir="prev" ${info.page <= 1 ? "disabled" : ""}>上一页</button>
+            <span class="pager-page">${info.page} / ${info.totalPages}</span>
+            <button type="button" class="btn sm" data-page-dir="next" ${info.page >= info.totalPages ? "disabled" : ""}>下一页</button>
+          </div>
+        `;
+        const sel = el.querySelector(".pager-size");
+        if (sel) {
+          sel.onchange = () => {
+            state.pageSizes[key] = Number(sel.value);
+            state.pages[key] = 1;
+            onChange();
+          };
+        }
+        el.querySelectorAll("button[data-page-dir]").forEach(btn => {
+          btn.onclick = () => {
+            state.pages[key] = info.page + (btn.dataset.pageDir === "prev" ? -1 : 1);
+            onChange();
+            el.closest(".card")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          };
+        });
+      }
 
       function hydrateDataGlobals(freshData) {
         DATA = freshData;
@@ -1895,14 +1966,15 @@
 
         const active = state.simTrack === "01" ? res01 : res02;
         document.getElementById("rankListTitle").textContent = `${state.simTrack === "01" ? "午间·本申硕" : "晚间·高申本与家长"} · 全部可用候选排序（${active.ready_count} 条）`;
-        document.getElementById("rankList").innerHTML = active.ranked.map((item, idx) => {
+        const rankPage = paginateItems(active.ranked, "rank");
+        document.getElementById("rankList").innerHTML = rankPage.slice.map((item, idx) => {
           const t = item.topic;
           return `
             <div class="topic-card">
               <div class="topic-top">
                 <div style="display:flex;flex-direction:column;gap:5px;">
                   <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                    <span class="rank-num">#${idx + 1}</span>
+                    <span class="rank-num">#${rankPage.start + idx}</span>
                     <span class="mono" style="font-size:11.5px;color:var(--muted);">${t.id}</span>
                     <span class="pill ${TIER_PILL[t.commercial_tier]}">${TIER_CN[t.commercial_tier]}</span>
                     <span class="pill pill-phase">${PHASE_CN[t.search_phase]}</span>
@@ -1917,11 +1989,14 @@
             </div>
           `;
         }).join("");
+        renderPager("rankPager", "rank", rankPage, () => renderDailyTab(res01, res02), [10, 20, 50]);
 
         document.getElementById("filteredSummary").textContent = `已过滤 / 已出稿 / 被拦截选题（${active.filtered.length} 条）`;
-        document.getElementById("filteredList").innerHTML = active.filtered.length
-          ? active.filtered.map(item => `<div class="topic-card"><div class="topic-top"><div><span class="mono">${item.id}</span> <span class="pill pill-expired">拦截原因：${item.filter_reason_cn}</span><div style="font-size:14px;font-weight:600;margin-top:4px;">${item.topic.title_draft}</div></div></div></div>`).join("")
+        const filtPage = paginateItems(active.filtered, "filtered");
+        document.getElementById("filteredList").innerHTML = filtPage.total
+          ? filtPage.slice.map(item => `<div class="topic-card"><div class="topic-top"><div><span class="mono">${item.id}</span> <span class="pill pill-expired">拦截原因：${item.filter_reason_cn}</span><div style="font-size:14px;font-weight:600;margin-top:4px;">${item.topic.title_draft}</div></div></div></div>`).join("")
           : `<div class="card-sub">当前赛道暂无被过滤的选题。</div>`;
+        renderPager("filteredPager", "filtered", filtPage, () => renderDailyTab(res01, res02), [10, 20, 50]);
       }
 
       function renderBankTab(res01, res02) {
@@ -1969,7 +2044,8 @@
         });
 
         document.getElementById("poolCountLabel").textContent = `选题总表（显示 ${filtered.length} / ${DATA.topics.length} 条）`;
-        document.getElementById("poolTableBody").innerHTML = filtered.map(t => {
+        const poolPage = paginateItems(filtered, "pool");
+        document.getElementById("poolTableBody").innerHTML = poolPage.slice.map(t => {
           const sc = scoreById[t.id];
           return `
             <tr data-tid="${t.id}" class="${t.id === state.selectedTopicId ? "selected" : ""}">
@@ -1984,6 +2060,7 @@
             </tr>
           `;
         }).join("");
+        renderPager("poolPager", "pool", poolPage, () => renderBankTab(res01, res02), [10, 20, 50]);
 
         document.querySelectorAll("#poolTableBody tr").forEach(tr => {
           tr.onclick = () => { state.selectedTopicId = tr.dataset.tid; renderBankTab(res01, res02); };
@@ -2465,7 +2542,8 @@
           if (q && !k.keyword.toLowerCase().includes(q)) return false;
           return true;
         });
-        document.getElementById("kwTableBody").innerHTML = kws.map(k => `
+        const kwPage = paginateItems(kws, "kw");
+        document.getElementById("kwTableBody").innerHTML = kwPage.slice.map(k => `
           <tr>
             <td class="td-kw" style="font-weight:600;">${k.keyword}</td>
             <td class="mono td-kw-score" style="color:var(--accent);font-weight:700;">${k.opp_100}</td>
@@ -2478,8 +2556,10 @@
             <td class="td-kw-status">${k.covered ? `<span class="pill pill-consumed">已有选题</span>` : `<span class="pill pill-expired">空白机会词</span>`}</td>
           </tr>
         `).join("");
+        renderPager("kwPager", "kw", kwPage, renderSourcingTab, [10, 20, 50]);
 
-        document.getElementById("inboxGrid").innerHTML = (DATA.inbox || []).map(item => `
+        const inboxPage = paginateItems(DATA.inbox || [], "inbox");
+        document.getElementById("inboxGrid").innerHTML = inboxPage.slice.map(item => `
           <div class="day-card">
             <div class="day-hdr">
               <div class="card-title"><span class="mono">${item.id}</span> · ${INBOX_SRC_CN[item.source] || item.source}</div>
@@ -2489,6 +2569,7 @@
             <div class="card-sub">${item.note || ""}</div>
           </div>
         `).join("");
+        renderPager("inboxPager", "inbox", inboxPage, renderSourcingTab, [5, 10, 20]);
 
         const cleanMd = s => (s || "")
           .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
@@ -2496,7 +2577,8 @@
           .replace(/\*\*([^*]+)\*\*/g, "$1")
           .replace(/\s+/g, " ")
           .trim();
-        document.getElementById("radarGrid").innerHTML = (DATA.radar_entries || []).map(e => {
+        const radarPage = paginateItems(DATA.radar_entries || [], "radar");
+        document.getElementById("radarGrid").innerHTML = radarPage.slice.map(e => {
           const sTxt = e.s_items.length ? cleanMd(e.s_items.join("；")).slice(0, 140) : "无";
           const aTxt = e.a_items.slice(0, 2).map(x => cleanMd(x).slice(0, 68) + "…").join(" ｜ ") || "无";
           return `
@@ -2509,6 +2591,7 @@
             </div>
           `;
         }).join("");
+        renderPager("radarPager", "radar", radarPage, renderSourcingTab, [5, 10, 20]);
       }
 
       function renderHistoryTab() {
@@ -2574,10 +2657,12 @@
 
         const tbody = document.getElementById("histTableBody");
         if (!rows.length) {
+          renderPager("histPager", "hist", { total: 0, totalPages: 1, page: 1, start: 0, end: 0, slice: [], size: state.pageSizes.hist }, renderHistoryTab, [10, 20, 50]);
           tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:18px;">当前筛选条件下暂无已生成历史帖子</td></tr>`;
           return;
         }
-        tbody.innerHTML = rows.map(p => {
+        const histPage = paginateItems(rows, "hist");
+        tbody.innerHTML = histPage.slice.map(p => {
           const eff = getEffectivePostStatus(p);
           const base = p.publish_status || "published";
           const unsynced = !IS_CLOUD && (eff !== base);
@@ -2613,6 +2698,7 @@
             </tr>
           `;
         }).join("");
+        renderPager("histPager", "hist", histPage, renderHistoryTab, [10, 20, 50]);
 
         tbody.querySelectorAll("[data-toggle-post]").forEach(btn => {
           btn.onclick = () => setPostOverride(btn.dataset.togglePost, btn.dataset.toggleVal);
@@ -2922,10 +3008,10 @@
           };
 
           document.getElementById("simTrack01").onclick = () => {
-            state.simTrack = "01"; document.getElementById("simTrack01").classList.add("active"); document.getElementById("simTrack02").classList.remove("active"); renderDynamicViews();
+            state.simTrack = "01"; state.pages.rank = 1; state.pages.filtered = 1; document.getElementById("simTrack01").classList.add("active"); document.getElementById("simTrack02").classList.remove("active"); renderDynamicViews();
           };
           document.getElementById("simTrack02").onclick = () => {
-            state.simTrack = "02"; document.getElementById("simTrack02").classList.add("active"); document.getElementById("simTrack01").classList.remove("active"); renderDynamicViews();
+            state.simTrack = "02"; state.pages.rank = 1; state.pages.filtered = 1; document.getElementById("simTrack02").classList.add("active"); document.getElementById("simTrack01").classList.remove("active"); renderDynamicViews();
           };
           document.getElementById("resetWeightsBtn").onclick = () => {
             state.weights = JSON.parse(JSON.stringify(DEFAULT_WEIGHTS)); initSliders(); renderDynamicViews(); showToast("已恢复默认权重");
@@ -2956,23 +3042,24 @@
           };
 
           ["kwSearch", "kwAudTrack", "kwPhase", "kwCov"].forEach(id => {
-            document.getElementById(id).addEventListener("input", renderSourcingTab);
-            document.getElementById(id).addEventListener("change", renderSourcingTab);
+            document.getElementById(id).addEventListener("input", () => { state.pages.kw = 1; renderSourcingTab(); });
+            document.getElementById(id).addEventListener("change", () => { state.pages.kw = 1; renderSourcingTab(); });
           });
           document.querySelectorAll("[data-hist-status]").forEach(btn => {
             btn.onclick = () => {
               document.querySelectorAll("[data-hist-status]").forEach(b => b.classList.remove("primary"));
               btn.classList.add("primary");
               state.histStatus = btn.dataset.histStatus;
+              state.pages.hist = 1;
               renderHistoryTab();
             };
           });
-          document.getElementById("histSearch").addEventListener("input", renderHistoryTab);
-          document.getElementById("histTrack").addEventListener("change", renderHistoryTab);
-          document.getElementById("histRegion").addEventListener("change", renderHistoryTab);
+          document.getElementById("histSearch").addEventListener("input", () => { state.pages.hist = 1; renderHistoryTab(); });
+          document.getElementById("histTrack").addEventListener("change", () => { state.pages.hist = 1; renderHistoryTab(); });
+          document.getElementById("histRegion").addEventListener("change", () => { state.pages.hist = 1; renderHistoryTab(); });
           ["fSearch", "fAudTrack", "fPhase", "fRegion", "fStatus"].forEach(id => {
-            document.getElementById(id).addEventListener("input", renderDynamicViews);
-            document.getElementById(id).addEventListener("change", renderDynamicViews);
+            document.getElementById(id).addEventListener("input", () => { state.pages.pool = 1; renderDynamicViews(); });
+            document.getElementById(id).addEventListener("change", () => { state.pages.pool = 1; renderDynamicViews(); });
           });
           ["newId", "newTrack", "newTier", "newArch", "newPhase", "newAud", "newCluster", "newKw", "newTitle", "newRegions", "newMonths", "newSeg", "newHook"].forEach(id => {
             document.getElementById(id).addEventListener("input", updateNewTopicHelper);
