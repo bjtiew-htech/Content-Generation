@@ -1,0 +1,18 @@
+{
+  "source": "deck.json",
+  "index_html_sha256": null,
+  "deck_json_sha256": "ca96f662dbfe3ae6045db47575b2df4e81c1c1b50bf581c46dc67ca0444853bb",
+  "slide_count": 9,
+  "images": {
+    "01.jpg": "2870c9270cc0a9c9dd6e746e0ed3f83c77302b3de1039e0ccf0e070bac4c607f",
+    "02.jpg": "19ea53a9835d4eea949d14ad1080d4d93273cde2353073f75b111c436c5a0153",
+    "03.jpg": "0984a5e729ccdc7232508151953462882902bb61c549a527dc75e82fa92ad86c",
+    "04.jpg": "96287184e3eabf5e8afd918b77d552dfb8e674cf4364126d9a973e06352b6af9",
+    "05.jpg": "81867ffdfee3650ca5fd4c7e66ed796dba2d6a4f7d42e9aaf5ceaeb12f832359",
+    "06.jpg": "19c2afa6b4b6d85c1d74082a6f5a79b66fb8560d1bc9c3b78de5d512ae4053c0",
+    "07.jpg": "14d1c5894f4281941aa562feac039d40f764e33e89d052017799caee33073ffa",
+    "08.jpg": "6494c6985dc02a7139185fda9b7e3ccdc70300c6a1da75b0038ef9f95cebf659",
+    "09.jpg": "f90971633edfc97df57c4942f9d405bbd582e8f398d8c19a60f8f911a976b098"
+  },
+  "rendered_at": "2026-12-07T00:15:21.284306+00:00"
+}

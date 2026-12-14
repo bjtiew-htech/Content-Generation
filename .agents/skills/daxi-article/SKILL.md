@@ -38,6 +38,6 @@ description: 大熙教育官网 Blog（DaxiHub INSIGHTS/TIPS）与知乎长文�
    - 运行 `python3 articles/scripts/publish_article_gate.py articles/posts/<article_id>`，确认显示 `✅ CLEARED`。
    - 运行 `python3 articles/scripts/export_article.py articles/posts/<article_id>`，生成 `notion_payload.json` 与 `zhihu_clean.md`，自动同步至 iCloud `Articles_Ready/<article_id>/` 并更新 `articles/tracker/articles_master.csv`。
 7. **写入 Notion 草稿箱（仅 Draft，绝不直发 Published）**
-   - 通过已登录的 **Notion 插件**，读取 `notion_payload.json` 的 `Section`（`insights` → `DaxiHub` INSIGHTS 库；`tips` → TIPS 库）与 `properties` / `body_markdown`，新建一条状态为 **`Draft`** 的 Notion 页面。
+   - 运行 `python3 articles/scripts/push_notion_draft.py articles/posts/<article_id>`，读取 `notion_payload.json` 的 `Section`（`insights` → `DaxiHub` INSIGHTS 库；`tips` → TIPS 库）与 `properties` / `body_markdown`，通过 Notion 官方 REST API（密钥源自 gitignored 的 `articles/.env.notion`）新建一条状态为 **`Draft`** 的 Notion 页面，并自动将 `notion_page_url` 回填至 `articles/tracker/articles_master.csv`。
+   - 若本地尚未配置 `articles/.env.notion`（参考 `articles/.env.notion.example`），可先提示用户配置，或仅在工具未出现嵌套对象序列化 Bug 时降级尝试 **Notion 插件**。
    - **安全铁律**：严禁修改或覆盖 Notion 中既有页面，严禁把新建条目设为 `Published`（留给用户核对配图后手动发布）。
-   - 将新建的 `notion_page_url` 回填至 `articles/tracker/articles_master.csv`。

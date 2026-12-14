@@ -16,3 +16,7 @@ dashboard/node_modules/
 dashboard/.cloudflare/
 
 dashboard/.env*
+
+# Articles Notion 本地密钥
+articles/.env*
+!articles/.env.notion.example

@@ -19,6 +19,7 @@ import csv
 import datetime
 import json
 import os
+import ssl
 import sys
 import urllib.error
 import urllib.request
@@ -55,6 +56,24 @@ def _sql_json(val) -> str:
     return _sql_val(json.dumps(val, ensure_ascii=False))
 
 
+def _ssl_context() -> ssl.SSLContext:
+    paths = ssl.get_default_verify_paths()
+    if paths.cafile or paths.capath or os.environ.get("SSL_CERT_FILE") or os.environ.get("SSL_CERT_DIR"):
+        return ssl.create_default_context()
+    cafile = None
+    try:
+        import certifi  # type: ignore
+
+        cand = certifi.where()
+        if cand and os.path.exists(cand):
+            cafile = cand
+    except Exception:
+        pass
+    if not cafile and os.path.exists("/etc/ssl/cert.pem"):
+        cafile = "/etc/ssl/cert.pem"
+    return ssl.create_default_context(cafile=cafile) if cafile else ssl.create_default_context()
+
+
 def _api_request(
     url: str,
     token: str,
@@ -74,7 +93,7 @@ def _api_request(
         data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     req = urllib.request.Request(url, data=data, headers=headers, method=method)
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        with urllib.request.urlopen(req, timeout=timeout, context=_ssl_context()) as resp:
             return json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         if raise_on_error:

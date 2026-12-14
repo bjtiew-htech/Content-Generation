@@ -1,0 +1,262 @@
+{
+  "post_id": "261212-02",
+  "track": "undergrad",
+  "template": {
+    "master_style": "custom",
+    "cover_mode": "text",
+    "cover_variant": "B3_tier_ladder",
+    "bg_texture": "blueprint_grid",
+    "palette": "cornell_oxford",
+    "card_style": "left_accent_note",
+    "typo_style": "sans_marker",
+    "chrome_style": "academic_bar",
+    "chrome_density": "minimal",
+    "body_style": "cornell_grid",
+    "typo": {
+      "title_px": 48,
+      "body_px": 24,
+      "spacing_scale": 1.04,
+      "table_px": 21
+    },
+    "preset_id": "undergrad_B_poster_ice"
+  },
+  "cover": {
+    "has_cover": true,
+    "has_image": false,
+    "bg_mode": "bg_color",
+    "color_layout": "bottom_left_poster",
+    "bg_color_key": "ice_slate",
+    "underline_key": "sky_blue",
+    "font_key": "sans_heavy",
+    "topic_lines": [
+      "交 30 万换外籍学籍",
+      "半年刷出 95 分",
+      "就能 <span class=\"hl-1\">直通英美名校</span>？"
+    ],
+    "sub_verdict": "安大略省 OSSD 本身是正规文凭，但“纯线上异步挂靠 + 洗白 9–11 年级成绩 + 免语言直通”正在被英美招生官批量拦截",
+    "masthead": {
+      "badge": "家长防坑实话",
+      "column": "大熙教育 · 高申本与家长专栏",
+      "right_meta": ""
+    },
+    "title_lines": [
+      "OSSD 与高价套路",
+      "英美招生官怎么查",
+      "这 3 种学籍别碰"
+    ],
+    "verdict": {
+      "one_liner_html": "看懂安大略省教育部 BSID 授学分资质、英国罗素线下就读铁律，以及美本 9–12 年级全成绩单核查红线。"
+    },
+    "footer": {
+      "left": "大熙教育 · 高申本与家长专栏",
+      "right": "右滑看验真清单 →"
+    },
+    "typo": {
+      "scale": 1,
+      "line_height": null,
+      "letter_spacing": 0.01
+    }
+  },
+  "slides": [
+    {
+      "id": "xhs-02",
+      "top_left": "01 · 认知纠偏",
+      "top_mid": "",
+      "title_html": "先分清：被英美高校拦截的<br>从来不是 OSSD，而是 <span class=\"hl-yellow\">灰色挂靠</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "💬 说句大实话：做 12 年买方顾问，我见过太多家长花 25–40 万踩进同一套话术里：",
+          "body_html": "机构常跟普高家长说“不用高考、花半年转学籍读纯线上 OSSD，随便拿 90+ 就能免雅思进世界前百”。<br>真相是：<b>安大略省教育部（Ontario Ministry of Education）</b>授权的实体受检学校颁发的 OSSD <b>完全合规</b>，须修满 <b>30 学分</b>（24 级起 17 必修+13 选修）、过 OSSLT 并完成 40 小时义工；真正出事的，是拿非受检虚拟机构“买分、异步刷课、高三洗白成绩单”的灰色套餐。"
+        },
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 先锚定本帖汇率（2026-12-12 雷达校准）",
+          "body_html": "下文英国与美国本科总账统一按 <b>1 GBP = 8.64 CNY</b>、<b>1 USD = 6.68 CNY</b> 折算，覆盖 3–4 年学费与基准生活费。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本与家长专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-03",
+      "top_left": "02 · 英国核查线",
+      "top_mid": "",
+      "title_html": "路径 1：OSSD 申英国罗素名校<br>为什么 <span class=\"hl-yellow\">纯线上和 ENG4U</span> 踩雷最多？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🇬🇧 英国本科硬门槛与 UCAS 21 天防伪核查（1 GBP = 8.64 CNY）",
+          "body_html": "• <b>罗素校只认实体线下 6 门 4U/4M</b>：<br>◦ <b>分数线</b>：UCL（#9）6 门每门 <b>83%+</b>；曼大（#35）/布大（#51）均分 <b>80%–90%+</b>；爱丁堡（#34）限最多计 <b>2 门</b> 4M<br>◦ <b>授课红线</b>：Bristol / Leeds / Manchester / UCL 明确要求<b>线下到校就读</b>，Bristol 与 Leeds <b>明文拒收纯线上远程 OSSD</b><br>• <b>2027 UCAS 核查与 3–4 年总账</b>：<br>◦ <b>Verification 抽查</b>：UCAS 核验学校官方邮箱域名与成绩原件，接通知后 <b>21 天</b>未补全或查实造假即<b>撤回 Offer</b><br>◦ <b>总账参考</b>：非伦敦英格兰 3 年约 <b>97.2万–148.5万</b>，伦敦 G5+KCL 约 <b>119.3万–184.2万+ CNY</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "非英语国家高中生光靠一张机构突击的 <b>ENG4U</b> 根本豁免不了雅思，英国本科常规仍卡雅思 <b>6.5–7.0</b>；拿个人邮箱做推荐人还会直接触发 UCAS 人工审计。<br>⚠️ <b>劝退</b>：高三花高价买“几个月纯线上异步刷 95 分、声称免雅思冲英国 G5/罗素”的挂靠家庭。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本与家长专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-04",
+      "top_left": "03 · 美国核查线",
+      "top_mid": "",
+      "title_html": "路径 2：OSSD 申美国前 50<br>高三洗白成绩与 <span class=\"hl-yellow\">免托福</span> 全是假话",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "amber",
+          "badge": "🇺🇸 美本招生官核查铁律与真实总账（1 USD = 6.68 CNY）",
+          "body_html": "• <b>强制看 9–12 年级完整成绩单</b>：<br>◦ <b>转轨红线</b>：美本必须由学校 Counselor 直发 <b>9–12 年级全成绩</b>，隐瞒原普高 9–11 年级低分属学术欺诈<br>◦ <b>3 年全英免语言</b>：UIUC（=#70）、NYU（=#55）、UC 均须<b>连续 3 个完整学年</b>全英文/英语国家就读才免托福，高三转入必考语言<br>• <b>硬核标化与 4 年总账（2026–27）</b>：<br>◦ <b>不能避开 SAT</b>：Purdue（=#88，4 年 <b>120.2万–147.0万</b>）与 JHU（#24，4 年约 <b>253.8万</b>）均<b>强制提交 SAT/ACT</b><br>◦ <b>时间线错配</b>：UC（4 年 <b>224.3万–253.0万</b>）<b>11/30</b> 已截且无 1 月 RD，UIUC/UW-Mad/NYU 4 年约 <b>166.1万–275.7万</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "机构嘴里“高三换个外籍学籍就能盖掉普高前两年低分、还免 SAT 冲加州前 50”，不仅连 UC 11/30 截止都赶不上，入校核验原件时一旦缺衔接证明立刻取消资格。<br>⚠️ <b>劝退</b>：高一高二底子弱、幻想靠高三花 30 万买套学籍“洗白成绩、拒考托福和 SAT”去申美本前 50 的家长。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本与家长专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-05",
+      "top_left": "04 · 套路拆解",
+      "top_mid": "",
+      "title_html": "签合同前盯死这 <span class=\"hl-yellow\">3 个高危套路</span><br>3 分钟用官网查穿机构话术",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "🛑 一线最常见 3 类灰色操作，中一条立刻转身就走：",
+          "body_html": "• <b>套路 1：拿注册 BSID 冒充受检授学分校</b>：<br>◦ <b>真相</b>：安大略省教育部虽给私校发 <b>BSID 校码</b>，但只有通过定期/突击检查的<b>受检私校（Inspected）</b>才能发有效学分，违规校会被吊销资质<br>• <b>套路 2：线上异步录播课“代写刷 95 分”</b>：<br>◦ <b>真相</b>：无真实线下出勤、期中期末记录与实体校园，英国罗素直接拒录，UCAS 抽查 <b>21 天</b>拿不出原件立刻拉黑<br>• <b>套路 3：高价“名校直通协议”文字游戏</b>：<br>◦ <b>真相</b>：先收 25–40 万打包费，签满免责条款或靠低排名分校充数，出事后退费比例极低且耽误孩子完整高中学制"
+        },
+        {
+          "type": "callout",
+          "accent": "green",
+          "title_html": "💬 大熙 3 步验真动作：",
+          "body_html": "① 登录 <b>ontario.ca</b> 私校名录与吊销清单查对授学分资质；② 确认授课文凭校名、实体校区地址与老师官方学校域名邮箱；③ 确认孩子原普高 9–11 年级成绩如实衔接。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本与家长专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-06",
+      "top_left": "05 · 同分推演",
+      "top_mid": "",
+      "title_html": "同样花钱走 OSSD 路线：<br>为什么 <span class=\"hl-green\">甲稳稳拿英美 Offer</span>，<span class=\"hl-yellow\">乙人财两空</span>？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 我认可家庭甲的走法（高一结束转入正规受检实体校 · 实修 2 年 + 考出雅思 6.5）",
+          "body_html": "甲同学普高高一均分 82，家长在 <b>ontario.ca</b> 核过授学分资质后，高二高三踏实在实体合作校线下上课、修满含专业先修的 6 门 4U/4M 拿到 86%+，同时实考雅思 6.5。<br>申请时如实附带高一普高成绩单并由学校官方邮箱递交，走 UCAS 稳申曼大、利兹等非伦敦罗素（3 年 <b>97万–134万</b>）或美国 Purdue/UIUC。"
+        },
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "🛑 我劝退家庭乙的走法（高三花 32 万买 4 个月异步线上挂靠 · 隐瞒普高成绩拒考语言）",
+          "body_html": "乙同学高一高二均分不到 70，高三上被推销“32 万半年纯线上异步挂靠 OSSD、95 分直通英美前 50 且免雅思”。<br>结果英国罗素卡死线下就读红线直接拒录，美本核验 9–11 年级原校记录与 3 年全英要求双双卡壳，不仅钱难退，还彻底错过普高应届升学窗口。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本与家长专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-07",
+      "top_left": "06 · 速查总表",
+      "top_mid": "",
+      "title_html": "合规 OSSD vs 灰色套路验真对照表<br>给高申本家长的签前硬核检查",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "核查维度",
+            "正规持牌 OSSD 路线",
+            "灰色高价挂靠套路",
+            "家长必做验真动作"
+          ],
+          "rows": [
+            {
+              "tone": "green",
+              "cells": [
+                "<b>学校与 BSID 资质</b>",
+                "安省公立或官网在列<br><b>受检私校</b>，有实体校址",
+                "只吹有 BSID 编号<br>实为虚拟/已吊销资质校",
+                "✅ 上 <b>ontario.ca</b><br>核查受检与吊销名单"
+              ]
+            },
+            {
+              "tone": "normal",
+              "cells": [
+                "<b>授课方式与学制</b>",
+                "线下到校修读 <b>30 学分</b><br>高一/高二规范衔接转轨",
+                "高三 4–6 月纯线上异步<br>承诺刷满 95 分平时成绩",
+                "✅ 拒绝纯远程挂靠<br>保留完整考勤与作业记录"
+              ]
+            },
+            {
+              "tone": "amber",
+              "cells": [
+                "<b>英国/美国语言标化</b>",
+                "照常实考 <b>IELTS 6.5+</b><br>申美按校补 <b>SAT/TOEFL</b>",
+                "吹嘘“有 ENG4U 免雅思”<br>“不用考托福和 SAT”",
+                "⚠️ 对照目标校官网<br>非 3 年全英必考语言"
+              ]
+            },
+            {
+              "tone": "red",
+              "cells": [
+                "<b>成绩单与推荐人</b>",
+                "如实交 <b>9–12</b> 年级成绩<br>推荐人用学校官方邮箱",
+                "声称洗白前两年低分<br>使用个人邮箱递交材料",
+                "🛑 UCAS 核查限 <b>21 天</b><br>严禁隐瞒原校成绩单"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 成本底线提醒：",
+          "body_html": "英国 3 年约 <b>97万–184万+</b>、美国 4 年约 <b>120万–276万 CNY</b>；先拿 25–40 万去买“速成捷径”，往往是把最大风险买在起跑线。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本与家长专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-08",
+      "top_left": "07 · 决策边界",
+      "top_mid": "",
+      "title_html": "OSSD 值不值得读，先核对 <span class=\"hl-yellow\">3 个边界</span><br>比听机构口号更稳",
+      "lead_html": "1. <b>转轨年级还够不够</b>：高一结束转入、踏实修读 2–3 年，时间与成绩逻辑都立得住；高三下才花大钱突击“买分洗白”，几乎必踩英美核查红线。<br>2. <b>授课校是不是实体受检校</b>：英国布大、利兹、曼大等明确看重线下就读，买课前必须亲自在安大略省教育部官网验校。<br>3. <b>目标是英国单看 12 年级还是美国看 4 年总账</b>：英国只看 6 门 4U/4M 均分（80%–90%+），美国则重查 9–12 年级全成绩与 3 年全英授课门槛。",
+      "blocks": [
+        {
+          "type": "cta_box",
+          "prompt_html": "💬 孩子如果正在被推荐读 OSSD，家里目前卡在哪一步？评论打字母就行（5 秒对号入座）：",
+          "pill_text": "【A. 已花高价签了线上项目有点慌 / B. 正对比普高转轨 OSSD 合不合规 / C. 纠结读完申英国还是申美国】",
+          "examples": [
+            "📌 <b>处境 A</b>：「已经交了定金或签了高价协议，想知道怎么查这所 BSID 学校到底合不合规」",
+            "📌 <b>处境 B</b>：「孩子高一高二想转国际课程，犹豫选实体 OSSD 还是常规 A-Level/AP」",
+            "📌 <b>处境 C</b>：「在读合规 OSSD，想对比高三后申英国罗素还是美国前 50 各自缺啥条件」"
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "green",
+          "title_html": "💬 大熙备忘（同合集连看）：",
+          "body_html": "同合集下篇将拆解《家长签留学合同避开5个坑》，建议搭配《UCAS截止时间与志愿避坑》（261209-02）一起 ⭐ 收藏对照。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本与家长专栏",
+      "bottom_right": ""
+    }
+  ]
+}

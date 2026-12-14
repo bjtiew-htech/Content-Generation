@@ -1,0 +1,262 @@
+{
+  "post_id": "261212-01",
+  "track": "masters",
+  "template": {
+    "master_style": "custom",
+    "cover_mode": "text",
+    "cover_variant": "B4_editorial_dossier",
+    "bg_texture": "ruled_paper",
+    "palette": "navy_emerald",
+    "card_style": "soft_white",
+    "typo_style": "sans_marker",
+    "chrome_style": "ios_memo",
+    "chrome_density": "minimal",
+    "body_style": "apple_notes",
+    "typo": {
+      "title_px": 48,
+      "body_px": 24,
+      "spacing_scale": 1.04,
+      "table_px": 21
+    },
+    "preset_id": "masters_B_poster_ice"
+  },
+  "cover": {
+    "has_cover": true,
+    "has_image": false,
+    "bg_mode": "bg_color",
+    "color_layout": "bottom_left_poster",
+    "bg_color_key": "ice_slate",
+    "underline_key": "sky_blue",
+    "font_key": "sans_heavy",
+    "topic_lines": [
+      "12 月考研后转申美研",
+      "2027 秋季窗口",
+      "到底 <span class=\"hl-1\">来不来得及</span>？"
+    ],
+    "sub_verdict": "并不是所有美研都在 12 月关门：这批公立工科与免 G 项目 1–5 月仍开放，但有两类人我劝直接切春季",
+    "masthead": {
+      "badge": "考研双保险复盘",
+      "column": "大熙教育 · 本申硕专栏",
+      "right_meta": ""
+    },
+    "title_lines": [
+      "考研后转申美研",
+      "2027 秋季还能抢吗",
+      "何时该切春季"
+    ],
+    "verdict": {
+      "one_liner_html": "算清 1–5 月未关闭名单、语言送分 2 周周转期，以及放弃秋季直接少掉 2028 暑期 CPT 的真实代价。"
+    },
+    "footer": {
+      "left": "大熙教育 · 本申硕专栏",
+      "right": "右滑看真实时间线 →"
+    },
+    "typo": {
+      "scale": 1,
+      "line_height": null,
+      "letter_spacing": 0.01
+    }
+  },
+  "slides": [
+    {
+      "id": "xhs-02",
+      "top_left": "01 · 认知纠偏",
+      "top_mid": "",
+      "title_html": "12 月考研后才动手，<br>美研 2027 秋季早就 <span class=\"hl-yellow\">全关门了吗</span>？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "💬 说句大实话：每年 12 月底我都帮考研党抢救美研，先拆掉两个极端的误区：",
+          "body_html": "首先，<b>别被“全关门”吓退</b>。12 月 1 日左右截停的只是 Purdue（=#88）MS CS、ASU（#173）优先轮这类早截项目；还有一大批美国主流工程、CS 与商业分析项目开到 <b>2027 年 1 月中至 5–6 月</b>，而且普遍 <b>GRE 可选甚至不审</b>。<br>第二，<b>也别傻等 2 月底考研出分</b>。哪怕项目 4–5 月才截，托福出分加送分就要约 <b>2 周</b>，拖到 3 月才考语言极易撞死 5 月底办 I-20 的安全线。"
+        },
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 先锚定本帖实算汇率（2026-12-11 Spark 报价）",
+          "body_html": "下文美元全包账单统一按 <b>1 USD = 6.68 CNY</b> 折算，覆盖 1.5–2 年全套学费与当地基准生活费。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-03",
+      "top_left": "02 · 抢申27秋",
+      "top_mid": "",
+      "title_html": "路径 1：抢申 <span class=\"hl-green\">2027 秋季</span> 晚截止项目<br>1–5 月还能递哪几档校？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "🇺🇸 公立高性价比 vs 私立强就业（免 G / Optional 主力，1 USD = 6.68 CNY）",
+          "body_html": "• <b>公立主力（43.8万–80.2万 CNY 全包）</b>：<br>◦ <b>UIUC（=#70）</b>：MS ECE 终截 <b>01-15</b>（约 55.1万–80.2万）；On-Campus MCS 截 <b>05-01</b> 且不看 GRE（49.8万–63.8万）<br>◦ <b>Purdue（=#88）</b>：Residential MS ECE 终截 <b>04-01</b>（GRE 可选，43.8万–59.2万）<br>◦ <b>UT Dallas（#597）</b>：CS 与 MSBA 常规截 <b>05-01</b>（MSBA 申奖才要 G，44.8万–66.8万）<br>• <b>私立热门（62.9万–96.0万+ CNY 全包）</b>：<br>◦ <b>USC Viterbi（=#146）</b>：终截 <b>01-15</b>（不看 GRE，82.6万–96.0万+，<b>拒收多邻国 DET</b>）<br>◦ <b>NYU Tandon（=#55）</b>：全日制 MS 终截 <b>02-15</b>（含开春不招的 CS/FE，78.0万–90.1万）<br>◦ <b>NEU / BU / Stevens / Fordham</b>：滚动审理至 <b>03 月中–06-15</b>（62.9万–92.2万+）"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "UIUC MCS 若英语未达托福 <b>103</b> / 雅思 <b>7.5</b> / DET <b>135</b>，只给有限录取加修语言，且 Fall 2027 起转自费涨价；NEU/BU 虽写 6 月截，但 4 月后好校区名额与奖学金基本见底。<br>⚠️ <b>劝退</b>：只考了多邻国却硬塞 USC，或总预算卡 45 万内却只盯纽约/波士顿/洛杉矶私立校的同学。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-04",
+      "top_left": "03 · 出分切春",
+      "top_mid": "",
+      "title_html": "路径 2：先等出分再转 <span class=\"hl-yellow\">2028 春季</span><br>慢了半年，暗坑反而更深",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "amber",
+          "badge": "⏳ 很多同学以为“切春季时间宽裕”，但这 3 笔隐形成本常被漏算：",
+          "body_html": "• <b>核心专业开春大面积锁死</b>：<br>◦ <b>顶校 MSBA 全关</b>：MIT / UCLA / UT Austin / USC 等主流商分仅开秋季<br>◦ <b>热门计算机受限</b>：NYU Tandon 的 MS CS、金融工程与 Urban DS 均不开春季<br>• <b>直接损失 2028 暑期大厂实习</b>：<br>◦ <b>CPT 铁律</b>：按联邦规定校外 CPT 须读满 <b>2 个连续学期</b>（约 9 个月），<b>2028 春季入学首年暑假原则上不可实习</b><br>◦ <b>春季截止极早</b>：ASU 截 <b>08-01</b>、Purdue ECE <b>09-01</b>、UTD <b>10-01</b>、UIUC MCS <b>10-15</b>，只多出半年备考"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "加上昨天（12.11）DOL 刚把 H-1B Level I 现行工资门槛从 17 百分位翻倍抬到 <b>34 百分位</b>（2027-02-09 生效），少一次暑期 CPT 实习转正机会，留美难度陡增。<br>⚠️ <b>劝退</b>：已有六级 500+ 底子明明能抢 27 秋季公立项目，却盲目“等出分后再说”白丢实习资格的同学；以及指望春季捡漏 NYU CS 的转码生。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-05",
+      "top_left": "04 · 极限时间线",
+      "top_mid": "",
+      "title_html": "考研后到明年 5 月：<br>语言送分与 <span class=\"hl-yellow\">I-20 签证</span> 死线怎么卡？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🗓️ 倒推 2027 年 8 月中下旬开学：把周转天数算进日历才不踩空",
+          "body_html": "• <b>阶段 1：12 月底–1 月中先出语言底分</b>：<br>◦ <b>多邻国 DET（急救优选）</b>：<b>48 小时</b>出分、系统入库 <b>2–5 个工作日</b>，适合 UIUC / Purdue / NYU / NEU<br>◦ <b>TOEFL / IELTS</b>：考完到校方匹配需约 <b>2 周</b>（雅思机考 <b>5–10 天</b>），冲 01-15 截死校最晚 12 月底开考<br>• <b>阶段 2：4 月中–5 月底锁死 I-20 与面签</b>：<br>◦ <b>I-20 安全线</b>：须在赴美前至少 <b>2–3 个月</b>办妥（最晚 5 月底–6 月中拿证，开学前 30 天内入境）<br>◦ <b>面签新规提醒</b>：白宫 <b>12-10</b> 签证审查令强化 F-1 背景与社媒核查，4 月后才递网申极易被 Check 卡在开学门外"
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 顾问加急动作：",
+          "body_html": "考研初试一结束立刻把中英文成绩单、在读证明和两封推荐信准备好；别等出分才联系老师签字，寒假高校老师放假最容易掉链子。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-06",
+      "top_left": "05 · 同分推演",
+      "top_mid": "",
+      "title_html": "同为均分 80 上下、考研估分悬了：<br>为什么 <span class=\"hl-green\">甲抢上秋季公立</span>，<span class=\"hl-yellow\">乙两边踩空</span>？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 我力挺学生甲的做法（双非 82、六级 515、预算 60 万 · 考完立刻双线抢 27 秋）",
+          "body_html": "甲同学考完当周立刻准备成绩单与文书，1 月中先考出托福 96 / DET 125 跳过 GRE，主申 NYU Tandon（02-15）、Purdue ECE（04-01）、UIUC MCS（05-01）和 UTD（05-01）。<br>就算 2 月底考研没过线，手里已经握着公立工科 <b>43.8万–63.8万</b> 的秋季 Offer，明年 9 月准时入学、2028 年暑假照常合法做 CPT 实习。"
+        },
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "🛑 我劝退学生乙的做法（二本 79、四级 430、预算 45 万 · 非等 2 月底出分再冲前 30）",
+          "body_html": "乙同学英语基础薄弱，坚持“等 2 月底考研出分确定落榜再学托福，今年秋季一定要去美国前 30 读商科”。<br>现实是 3 月底才考出 75 分托福时，好商科早截、Rolling 校也只剩高学费私立，I-20 压到 6 月才批很容易错过面签。不如先踏实把语言考到 85+，改走 <b>UTD 春季</b> 或换看预算匹配的地区。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-07",
+      "top_left": "06 · 速查总表",
+      "top_mid": "",
+      "title_html": "考研后转申美研决策总览<br>批次窗口 · 门槛特征 · 预算与去向",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "转申窗口",
+            "代表项目与截止",
+            "标化与全包总账 (CNY)",
+            "买方建议"
+          ],
+          "rows": [
+            {
+              "tone": "green",
+              "cells": [
+                "<b>27 秋极速冲刺</b><br>(12月底考出语言)",
+                "UIUC ECE / USC <b>01-15</b><br>NYU Tandon <b>02-15</b>",
+                "免 G 或可选 · USC 拒 DET<br>公立 55–80万 / 私立 78–96万",
+                "✅ 英语底子强优先冲！<br>抢 1–2 月主校最后红利"
+              ]
+            },
+            {
+              "tone": "normal",
+              "cells": [
+                "<b>27 秋春季前补申</b><br>(1–3月考出语言)",
+                "Purdue ECE <b>04-01</b><br>UIUC MCS / UTD <b>05-01</b>",
+                "DET 48h 急救 · GRE 可选<br>公立 <b>43.8万–66.8万</b>",
+                "✅ 性价比高选！<br>4月前交齐保 I-20 签证"
+              ]
+            },
+            {
+              "tone": "amber",
+              "cells": [
+                "<b>27 秋晚班 Rolling</b><br>(3–4月带分滚动)",
+                "Fordham 3月中 / Stevens 04-15<br>BU 06-01 / NEU 06-15",
+                "接收 DET 110–120+<br>私立 <b>62.9万–92.2万+</b>",
+                "⚠️ 仅作保底备选<br>留足 2–3 月办 I-20 与签证"
+              ]
+            },
+            {
+              "tone": "red",
+              "cells": [
+                "<b>止损切 28 春季</b><br>(语言未达标再切)",
+                "ASU 08-01 / Purdue 09-01<br>UTD 10-01 / UIUC 10-15",
+                "顶校 MSBA/NYU CS 不开春<br>首年暑假原则上<b>无 CPT</b>",
+                "🛑 英语差/硬等出分选此路<br>45万以下谨慎硬冲美研"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 成本红线提示（1 USD = 6.68 CNY）：",
+          "body_html": "加上 <b>2027-02-09</b> H-1B Level I 工资门槛翻倍至 34 百分位，低预算家庭（<b>45万内</b>）请优先锁 UTD/Purdue 这类公立校，别被私立高学费拖垮现金流。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-08",
+      "top_left": "07 · 决策边界",
+      "top_mid": "",
+      "title_html": "来不来得及，看清这 <span class=\"hl-yellow\">3 个交叉变量</span><br>比瞎焦虑更有用",
+      "lead_html": "1. <b>语言现在能打几分</b>：六级 500+ 用多邻国 DET（48 小时出分）冲 2–4 月截止校完全来得及；四级擦边还想申 USC/UIUC，盲目硬冲大概率变炮灰。<br>2. <b>愿不愿意接受春季丢暑期 CPT</b>：秋季能合法接 2028 暑期大厂实习；切春季不仅少半年 CPT，而且专业目录收窄。<br>3. <b>总预算能不能兜住 50–80 万</b>：公立全包 44 万起、私立 78–96 万，叠加 H-1B 涨薪门槛，一定要先算好回国或留美退路。",
+      "blocks": [
+        {
+          "type": "cta_box",
+          "prompt_html": "💬 考研后打算转申美研，你目前卡在哪一步？评论区打字母就行（5 秒对号入座）：",
+          "pill_text": "【A. 有六级底子想抢 27 秋最后窗口 / B. 没语言分纠结直接切 28 春 / C. 担心预算和留美门槛划不来】",
+          "examples": [
+            "📌 <b>处境 A</b>：「已有六级 500+/雅思 6.5，想知道 1–4 月还来得及冲哪些免 G 公立校」",
+            "📌 <b>处境 B</b>：「还没考托福或 DET，纠结直接 2 月出分后再转 2028 春季」",
+            "📌 <b>处境 C</b>：「总预算卡在 45–60 万，担心 H-1B 涨薪新政下读美研怎么选才回本」"
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "green",
+          "title_html": "💬 大熙备忘（同合集连看）：",
+          "body_html": "同合集前篇已拆过《考研后美研春季入学清单》（261205-01）与《12月全聚德补申英港怎么翻盘》（261207-01），建议 ⭐ 收藏连看对照两季截止表。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    }
+  ]
+}

@@ -95,7 +95,8 @@
   },
   "export": {
     "icloud_ready_dir": "~/Library/Mobile Documents/com~apple~CloudDocs/Articles_Ready",
-    "notion_mode": "plugin",
+    "notion_mode": "api_script",
+    "notion_env_file": "articles/.env.notion",
     "notion_default_status": "Draft"
   },
   "critic": {

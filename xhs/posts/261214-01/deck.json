@@ -1,0 +1,262 @@
+{
+  "post_id": "261214-01",
+  "track": "masters",
+  "template": {
+    "master_style": "custom",
+    "cover_mode": "text",
+    "cover_variant": "B1_swiss_duel",
+    "bg_texture": "ruled_paper",
+    "palette": "notes_gold",
+    "card_style": "soft_white",
+    "typo_style": "sans_marker",
+    "chrome_style": "ios_memo",
+    "chrome_density": "minimal",
+    "body_style": "apple_notes",
+    "typo": {
+      "title_px": 48,
+      "body_px": 24,
+      "spacing_scale": 1.04,
+      "table_px": 21
+    },
+    "preset_id": "masters_B_editorial_ivory"
+  },
+  "cover": {
+    "has_cover": true,
+    "has_image": false,
+    "bg_mode": "bg_color",
+    "color_layout": "editorial_frame",
+    "bg_color_key": "ivory_paper",
+    "underline_key": "marker_yellow",
+    "font_key": "serif_editorial",
+    "topic_lines": [
+      "同分拿到港前三与新二",
+      "选错一个 <span class=\"hl-1\">少实习还难留</span>",
+      "算清 <span class=\"hl-2\">2027 工签与校招</span> 账"
+    ],
+    "sub_verdict": "新加坡 2027 起 EP 月薪涨到 6,000/6,600 新币且金融移出紧缺榜，香港 IANG 给 24 个月缓冲：同分到底怎么拍板？",
+    "masthead": {
+      "badge": "港新硕同分抉择",
+      "column": "大熙教育 · 本申硕专栏",
+      "right_meta": ""
+    },
+    "title_lines": [
+      "港硕与新硕同分",
+      "学制·工签·总账",
+      "怎么选不后悔"
+    ],
+    "verdict": {
+      "one_liner_html": "一次盘清港前五 vs 新公立学费总账、2027 新加坡 EP 新门槛与香港 24 个月 IANG，还有同分学生的真实取舍。"
+    },
+    "footer": {
+      "left": "大熙教育 · 本申硕专栏",
+      "right": "右滑看对比实账 →"
+    },
+    "typo": {
+      "scale": 1,
+      "line_height": null,
+      "letter_spacing": 0.01
+    }
+  },
+  "slides": [
+    {
+      "id": "xhs-02",
+      "top_left": "01 · 认知纠偏",
+      "top_mid": "",
+      "title_html": "新二 QS 比港三大靠前就无脑冲？<br>先拆掉这 <span class=\"hl-yellow\">2 个高价误区</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "💬 说句大实话：每年发榜季，同分拿到港新 Offer 的同学最常踩两个坑：",
+          "body_html": "误区一是只看排名榜就觉得“NUS（#8）、NTU（#12）稳压港校一头，毕业留新加坡赚钱更快”。现实是<b>新加坡没有无条件开放工签</b>，只给 1 年求职 LTVP，且 <b>2027-01-01</b> 起 EP 最低月薪涨到 6,000/6,600 新币。<br>误区二是以为“新加坡比香港省钱”。算上新加坡自费硕士学费与逐年走高的校外房租，<b>1 年总账其实落到 31.9万–55.4万</b>，一点不比港校便宜。"
+        },
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 先锚定本帖实算汇率（2026-12-14 核校）",
+          "body_html": "下文港币与新币统一按 <b>1 HKD = 0.85 CNY</b>、<b>1 SGD = 5.15 CNY</b> 折算；QS 排名全口径采用 QS WUR 2026。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-03",
+      "top_left": "02 · 香港硕士线",
+      "top_mid": "",
+      "title_html": "路径 1：中国香港授课型硕士<br><span class=\"hl-green\">24 个月 IANG</span> 给缓冲，押金别乱交",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🇭🇰 港前五（#11–#63）1 年制学费、12 个月租房总账与留港工签（1 HKD = 0.85）",
+          "body_html": "• <b>学费与 12 个月校外租房总账</b>：<br>◦ <b>港前三（HKU #11/CUHK #32/HKUST #44）</b>：非纯商总账 <b>27.54万–47.18万</b>，商科热门 <b>41.31万–54.57万</b><br>◦ <b>PolyU（#54）/ CityUHK（#63）</b>：理工总账 <b>29.41万–45.90万</b>，城大热门 <b>43.86万–51.00万</b><br>• <b>无条件 IANG 缓冲与永居口径</b>：<br>◦ <b>24 个月 IANG</b>：毕业 6 个月内初申<b>无雇主要求</b>，续签按 2+3+3 严查学位匹配<br>◦ <b>7 年永居门槛</b>：1 年硕士计入 7 年连续通常居住（年薪 170万 CNY 可批 6 年）"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "港校留位押金 <b>0.43万–5.61万</b>（或学费 50%）多限 <b>2 周内缴清且一律不退不转</b>，同时港前四不认六级。<br>⚠️ <b>劝退</b>：预算死守 25 万以内、不愿承担高额不可退押金，或指望靠 IANG 挂靠凑 7 年永居而不做专业匹配全职工作的同学。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-04",
+      "top_left": "03 · 新加坡硕士线",
+      "top_mid": "",
+      "title_html": "路径 2：新加坡公立硕士<br>2027 起 <span class=\"hl-yellow\">EP 涨薪+金融踢榜</span>，留新变难",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "amber",
+          "badge": "🇸🇬 NUS（#8）/ NTU（#12）/ SMU（=#511）/ SUTD（#519）实算账与 2027 新政",
+          "body_html": "• <b>学制与校外生活费（8.76万–15.45万/年）总账</b>：<br>◦ <b>1 年制总账</b>：NUS/NTU <b>31.93万–55.42万</b>，SMU 非 MBA <b>35.54万–46.32万</b>，SUTD <b>30.10万–43.52万</b><br>◦ <b>1.5 年制总账</b>：NUS/NTU 含 18 个月生活费落到 <b>36.31万–63.14万 CNY</b><br>• <b>1 年求职 LTVP 与 2027-01-01 EP 硬门槛</b>：<br>◦ <b>起薪红线再涨</b>：一般行业涨至 <b>6,000 SGD</b>（3.09万/月），金融业 <b>6,600 SGD</b>（3.40万/月）<br>◦ <b>COMPASS 40 分</b>：6 所公立 C2 拿 20 分，但 2027 C5 紧缺榜<b>全部金融职业已被移出</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "新加坡没有无条件 PSW，1 年 LTVP <b>不可续签</b>，且金融移出 SOL 后商科生既撞 <b>6,600 SGD</b> 高薪线又吃不到紧缺加分。<br>⚠️ <b>劝退</b>：预算低于 32 万却冲新二、英语口语弱还幻想“读 1 年商科轻松拿 EP 留新”的同学。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-05",
+      "top_left": "04 · 时间窗对账",
+      "top_mid": "",
+      "title_html": "1 年制 vs 1.5 年制时间差：<br>谁更耽误 <span class=\"hl-yellow\">秋招与应届生身份</span>？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "🗓️ 入学即秋招的现实压迫 + 两地官方颁证日历（决定三方与校招届别）",
+          "body_html": "• <b>1 年制紧迫度（9 月入学 → 次年 5–6 月完课）</b>：<br>◦ <b>共同痛点</b>：刚入学还没上完核心课就要投内地秋招，<b>没有完整暑期</b>可补实习<br>◦ <b>港校颁证节点</b>：HKU 7 月/11 月、CUHK 11 月；HKUST 设 5 个缺席颁证日、CityU 可赶 <b>6 月 1 日</b><br>• <b>1.5 年制缓冲与跨年风险（部分 NUS/NTU 项目）</b>：<br>◦ <b>本地求职优势</b>：多出 1 个学期可做当地实习，NUS/NTU 支持<b>每月月末滚动授位</b><br>◦ <b>届别夹缝暗坑</b>：12 月或次年 1 月才完课授位，回内地投严卡毕业年份的国企须提前核对 HR 口径"
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 顾问避坑提示：",
+          "body_html": "想拿 1 年制海硕冲内地秋招，大四下至入学前这段空档<b>必须先刷出 1–2 段硬核实习</b>；否则去哪边都来不及靠在读期间补简历。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-06",
+      "top_left": "05 · 同分推演",
+      "top_mid": "",
+      "title_html": "同样双非均分 85：<br><span class=\"hl-green\">甲留退路稳落地</span>，<span class=\"hl-yellow\">乙盲冲留新卡死</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 我力挺学生甲的选法（双非 85 工科 · 雅思 6.5 · 看重秋招容错与低门槛缓冲）",
+          "body_html": "甲同学同时摸到新二冷门偏理论项目与港校工程项目边缘，预算 40 万左右。我劝他不要只为了 QS 往前几位去赌 1 年新硕的紧缺工签。<br>他最终选了<b>香港 1 年制工程</b>（控制总账 35 万内），把大四下集中刷实习抢秋招，同时靠 <b>24 个月无条件 IANG</b> 保住留港求职与大湾区通勤的双保险。"
+        },
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "🛑 我劝退学生乙的冲动（双非 85 泛商科 · 预算紧咬 45 万 · 冲 1 年新硕想留新）",
+          "body_html": "乙同学听说“新加坡工资高能迅速回本”，借钱凑了 45 万去读 1 年制泛商科自费硕士。<br>结果 2027 年新政把金融移出 C5 紧缺榜、EP 月薪线拉到 <b>6,600 SGD</b>，他英文口语又跟不上快节奏面试，1 年 LTVP 到期前没拿到合规 Offer 只能回流，钱花光还没赶上秋招黄金期。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-07",
+      "top_left": "06 · 速查总表",
+      "top_mid": "",
+      "title_html": "港硕 vs 新硕同分对比总表<br>总账 · 工签 · 校招 · 买方结论",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "对比维度",
+            "中国香港硕士",
+            "新加坡公立硕士",
+            "买方取舍建议"
+          ],
+          "rows": [
+            {
+              "tone": "normal",
+              "cells": [
+                "<b>QS 2026 与<br>1 年总账</b>",
+                "港前三 #11/#32/#44<br>非纯商 <b>27.5–47.2万</b><br>商科热 <b>41.3–54.6万</b>",
+                "NUS #8 / NTU #12<br>1 年 <b>31.9–55.4万</b><br>1.5 年 <b>36.3–63.1万</b>",
+                "预算差值不大<br>新加坡房租并不便宜"
+              ]
+            },
+            {
+              "tone": "green",
+              "cells": [
+                "<b>留当地工签<br>与门槛</b>",
+                "<b>24 个月</b> IANG 无雇主<br>续签 2+3+3 查学位匹配<br>7 年可申请 PR",
+                "仅 <b>1 年</b>不可续 LTVP<br>2027 EP <b>6,000/6,600</b><br>金融移出 C5 紧缺榜",
+                "✅ 留当地缓冲香港完胜<br>⚠️ 商科留新难度陡增"
+              ]
+            },
+            {
+              "tone": "amber",
+              "cells": [
+                "<b>语言与押金<br>隐性摩擦</b>",
+                "港前四不收六级<br>押金 0.43–5.61万不退<br>多限 Offer 后 2 周缴",
+                "SUTD/SMU/新二看雅思<br>LTVP 须自行网申<br>1.5 年多花 4.4–7.7万",
+                "港校早轮别盲交保底<br>新校备足 1.5 年现金流"
+              ]
+            },
+            {
+              "tone": "alt",
+              "cells": [
+                "<b>回内地校招<br>时间窗口</b>",
+                "9 月入学 5–6 月完课<br>HKUST/CityU 可年中颁证<br>方便大湾区现场面试",
+                "1 年制同撞秋招<br>1.5 年月末滚动授位<br>跨年须核对国企届别",
+                "回内地优先选 1 年制<br>或提前把实习攒在本科"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 一句话站队（1 HKD = 0.85 / 1 SGD = 5.15）：",
+          "body_html": "<b>回内地/大湾区求稳或留港缓冲</b>选香港；<b>硬科技/AI 理工想冲更高 QS 且真能拿到 6,000+ 新币高薪 Offer</b> 再选新加坡。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-08",
+      "top_left": "07 · 决策边界",
+      "top_mid": "",
+      "title_html": "港新同分拍板前必核对这 <span class=\"hl-yellow\">3 件事</span><br>差一项条件，直接换路线",
+      "lead_html": "1. <b>毕业到底留当地还是回内地</b>：留当地过 <b>6,600 SGD</b> 新门槛与金融踢榜，对普通商科极不友好；香港 24 个月 IANG 容错明显更大。<br>2. <b>手里能否扛住 35–55 万总账与不可退押金</b>：两地名校总花销都在 30–55 万区间，港校保底 Offer 一旦交钱基本锁死沉没成本。<br>3. <b>本科实习有没有攒够</b>：两边 1 年制都是开学即撞秋招，空手去读指望靠开学后再刷实习基本来不及。",
+      "blocks": [
+        {
+          "type": "cta_box",
+          "prompt_html": "💬 港硕和新硕摆在面前，你现在最纠结哪一点？评论区打字母就行（5 秒对号入座）：",
+          "pill_text": "【A. 冲新二高 QS 怕 2027 EP 留不下 / B. 选港前三嫌费贵想算回本 / C. 纠结回内地秋招谁更占优】",
+          "examples": [
+            "📌 <b>处境 A</b>：「均分 85+ 同时够到新二和港前三，想知道 2027 涨薪后普通商科或工科留新到底多难」",
+            "📌 <b>处境 B</b>：「手握港校有条件录取正被催交 2–4 万押金，不确定值不值得等新加坡发榜」",
+            "📌 <b>处境 C</b>：「毕业铁了心回内地进大厂或国企，不知道 1 年港硕和 1.5 年新硕哪个不卡届别」"
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "green",
+          "title_html": "💬 大熙备忘（同合集连看）：",
+          "body_html": "同合集前篇已拆过《港硕毕业留港IANG续签真相》（261210-01）与《双非80-83申新加坡硕士单》（261120-01），建议 ⭐ 收藏连看对照。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    }
+  ]
+}

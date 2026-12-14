@@ -1,0 +1,32 @@
+{
+  "post_id": "261208-02",
+  "mode": "content-only (deck.json)",
+  "gate": "preflight_gate.py (machine gate #1)",
+  "timestamp": "2026-12-08T00:56:47.437787+00:00",
+  "slide_count": 9,
+  "status": "PASS",
+  "content_hash": "debdb7194af40db6",
+  "checks": {
+    "upstream_deliverables": "PASS",
+    "title_length": "PASS (20 chars): 高申本复盘｜美本早申ED被拒RD怎么翻盘",
+    "banned_words": "PASS",
+    "body_plus_hashtags_length": "PASS (841/1000 chars incl. hashtags)",
+    "caption_hashtags_clean": "PASS (0 '#' in title/body/pinned; 9/10 real hashtags)",
+    "zero_decorative_english": "PASS",
+    "slide_count": "PASS (9 slides)",
+    "pagination_consistency": "PASS",
+    "render_freshness_and_dimensions": "PASS (content-only deck.json; JPG export on-demand via tools/dashboard.html)",
+    "chromium_dom_geometry": "PASS",
+    "typography_and_inner_overflow": "PASS",
+    "regions_limit": "PASS (1/2: 美国)",
+    "pair_slide_delta": "PASS (no peer on disk)",
+    "cover_image_uniqueness": "PASS",
+    "graphical_cover_real_asset": "PASS",
+    "text_md_sections": "PASS",
+    "qs_rank_traceability": "PASS",
+    "fact_freshness_90d": "PASS",
+    "cross_region_leak": "PASS",
+    "chrome_brevity": "PASS"
+  },
+  "errors": []
+}

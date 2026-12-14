@@ -1,0 +1,285 @@
+{
+  "post_id": "261208-02",
+  "track": "undergrad",
+  "template": {
+    "master_style": "custom",
+    "cover_mode": "text",
+    "cover_variant": "B3_tier_ladder",
+    "bg_texture": "blueprint_grid",
+    "palette": "cornell_oxford",
+    "card_style": "left_accent_note",
+    "typo_style": "sans_marker",
+    "chrome_style": "academic_bar",
+    "chrome_density": "minimal",
+    "body_style": "cornell_grid",
+    "typo": {
+      "title_px": 48,
+      "body_px": 24,
+      "spacing_scale": 1.04,
+      "table_px": 21
+    },
+    "preset_id": "undergrad_B_poster_ice"
+  },
+  "cover": {
+    "has_cover": true,
+    "has_image": false,
+    "bg_mode": "bg_color",
+    "color_layout": "bottom_left_poster",
+    "bg_color_key": "ice_slate",
+    "underline_key": "sky_blue",
+    "font_key": "sans_heavy",
+    "topic_lines": [
+      "12月ED1放榜后",
+      "Defer <span class=\"hl-1\">LOCI红线</span> 与 <span class=\"hl-2\">ED2突围</span>",
+      "1/1–1/15 RD 梯度重排全复盘"
+    ],
+    "sub_verdict": "国际班/美高必看：别海投同档RD！拆透专用Defer表单、前35 ED2账单与公立兜底线",
+    "masthead": {
+      "badge": "12月ED放榜急救复盘",
+      "column": "大熙教育 · 高申本与家长专栏",
+      "right_meta": ""
+    },
+    "title_lines": [
+      "美本ED被拒/Defer",
+      "ED2绑定与RD翻盘",
+      "14天止损实操清单"
+    ],
+    "verdict": {
+      "one_liner_html": "ED1 失利不等于申请季崩盘！最怕同套文书海投 15 所或乱寄 Love Letter，先分流再重排。"
+    },
+    "footer": {
+      "left": "大熙教育 · 高申本与家长专栏",
+      "right": "右滑看完整拆解 →"
+    },
+    "typo": {
+      "scale": 1.02,
+      "line_height": null,
+      "letter_spacing": 0.01
+    }
+  },
+  "slides": [
+    {
+      "id": "xhs-02",
+      "top_left": "01 · 认知纠偏",
+      "top_mid": "",
+      "title_html": "ED1 被拒别崩盘：<br>先停掉 <span class=\"hl-yellow\">最毁盘</span> 的两个 <span class=\"hl-green\">焦虑动作</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "💬 我每年 12 月中旬最常按住家长停手的两件事",
+          "body_html": "头一件是 ED1 一被拒，家长立刻要求“把同一套文书改个校名，一口气海投 15 所同档 RD”。如果 ED1 已经暴露出选校定位偏高或活动主线与专业脱节，不复盘原因原样加投，只会换来 3 月底的二连全聚德。<br>另一件是孩子一收到 Defer，第二天就急着写 1,000 字“从小的梦校梦”寄过去。此时 12 年级上学期期末成绩单还没出，过早发空洞信只会白白消耗一次官方审核注意力。"
+        },
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 未来 14 天的正确分流：Defer 看新增量，Reject 看梯度重排",
+          "body_html": "距离 <b>1/1–1/15</b> 的 ED2 与常规 RD 截止只剩两到三周，手里每一分精力都要花在刀刃上。<br>按 <b>1 USD = 6.67 CNY</b>（公立沿用 <b>6.66</b>）实算，我们把 Defer 后 LOCI 规则、主流 ED2 绑定账单与 1 月公立保底池一页一页理顺。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本与家长专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-03",
+      "top_left": "02 · Defer与LOCI",
+      "top_mid": "",
+      "title_html": "路径 1：ED1 被 Defer 怎么救？<br>看准 <span class=\"hl-yellow\">专用表单</span>，别乱寄 <span class=\"hl-green\">传统 LOCI</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "✉️ 2026–27 顶校 Defer 更新机制分化（以官网为准）",
+          "body_html": "• <b>允许 Portal 传 LOCI / 实质更新</b>：<br>◦ <b>Cornell / UPenn / Columbia / NYU</b>：走 Portal 传简洁更新，重点写学院专业匹配与新成果<br>◦ <b>Yale / Harvard</b>：Yale REA 限传 <b>1 次</b>简洁更新且禁多余推荐信；Harvard 2/1 前交 Mid-Year<br>• <b>明确禁寄传统 LOCI 或只认专用表单</b>：<br>◦ <b>MIT / Stanford</b>：禁寄传统长信，须填 1 月中下旬 <b>FUN Form</b> 或 <b>Deferral Form</b><br>◦ <b>Georgia Tech / UT Austin</b>：GT 明确 <b>不审 LOCI</b>（填 DSF）；UT Austin <b>一律拒收</b>额外材料"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "LOCI 的黄金窗口是 <b>12 年级上学期 Mid-Year Report 出分后</b>，用“成绩稳在全 A + 1–2 项硬核新奖项/科研进展”说话，而不是空喊忠心。<br>⚠️ <b>劝退</b>：期末成绩明显掉出 A 档、没有任何新成果只想靠抒情信表忠心、或给明确拒收额外材料的学校狂发邮件的家庭。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本与家长专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-04",
+      "top_left": "03 · ED2绑定清单",
+      "top_mid": "",
+      "title_html": "路径 2：1/1–1/5 ED2 绑定突围<br><span class=\"hl-yellow\">全美前 35</span> 截止 · 标化 · <span class=\"hl-green\">4 年账单</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "amber",
+          "badge": "🔒 2026–27 热门前 35 私立 ED2 实账（1 USD = 6.67 CNY）",
+          "body_html": "• <b>1/1–1/2 早截梯队（16–31 名为主）</b>：<br>◦ <b>NYU（QS #55 / 全美 =#31）</b>：<b>01-01</b> 截（2/15 放榜），TO，4 年 <b>269.1万–292.6万</b><br>◦ <b>Vanderbilt（QS #250 / =#16）/ Emory（QS #182 / =#23）</b>：<b>01-01</b> 截，TO，4 年约 <b>260.6万–266.8万</b><br>◦ <b>JHU（QS #24 / =#9）</b>：<b>01-02</b> 截，<b>强制 SAT/ACT</b>，4 年约 <b>253.5万</b><br>• <b>1/4–1/5 梯队</b>：<br>◦ <b>UChicago（QS #13 / =#9）/ WashU（QS #167 / =#16）</b>：<b>01-04</b> 截，TO，4 年 <b>262.3万–272.8万</b><br>◦ <b>Tufts（QS #334 / =#31）/ BU（QS #88 / =#34）</b>：<b>01-04 / 01-05</b> 截，TO，BU 4 年约 <b>262.6万</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "ED2 一样签<b>绑定协议（Binding）</b>：一旦录取必须无条件撤回所有 RD（含公立），毫无奖学金议价权，且 JHU 已恢复 <b>Test-Required</b>。<br>⚠️ <b>劝退</b>：预算低于 <b>240 万</b>指望拿大额奖学金、心有不甘还想赌 3 月底顶校开盲盒、或无合格 SAT/ACT 却盲目冲 JHU ED2 的家庭。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本与家长专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-05",
+      "top_left": "04 · RD梯度与公立",
+      "top_mid": "",
+      "title_html": "路径 3：1/1–1/15 RD 梯度重排<br>别误算 <span class=\"hl-yellow\">已截的 UC</span>，看准 <span class=\"hl-green\">公立兜底线</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🏛️ 1 月 RD 核心截止、Mid-Year 与 4 年 COA（1 USD = 6.66 CNY）",
+          "body_html": "• <b>私立补位代表（强制 Mid-Year）</b>：<br>◦ <b>NYU（01-05）/ USC（01-10）</b>：均 TO；USC 试镜专业已于 <b>12-01</b> 截，4 年 <b>269.1万–292.6万</b><br>• <b>高性价比公立保底梯队（UC 11/30 已截无 1 月 RD）</b>：<br>◦ <b>UIUC（QS =#70 / 全美 =#34）</b>：<b>01-05</b> 截，TO，4 年 <b>165.6万–194.4万</b>（锁 4 年学费）<br>◦ <b>UW-Madison（QS =#110 / =#34）</b>：<b>01-15</b> 截，TO，4 年 <b>173.5万–189万</b><br>◦ <b>Purdue（QS =#88 / #55）</b>：<b>01-15</b> 截，<b>强制 SAT/ACT/CLT</b>，4 年 <b>119.9万–146.5万</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "1 月 RD 最常见失误有三：把 <b>11/30 已截止的 UC</b> 当成备胎、漏看 Purdue <b>强制标化</b>要求、以及拿 ED1 同一套“Why School”模板不换角度海投 15 校。<br>⚠️ <b>劝退</b>：无标化盲投 Purdue、不查各校 Mid-Year 规则，或只投全美前 20 高冷校不挂 2–3 所公立兜底的家庭。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本与家长专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-06",
+      "top_left": "05 · 工签与ROI",
+      "top_mid": "",
+      "title_html": "重排 RD 别只盯综排：<br>同样拿 <span class=\"hl-yellow\">36 个月 OPT</span>，公立省出 <span class=\"hl-green\">120 万+</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "💼 用留美回报与预算反推 ED2 vs 公立 RD",
+          "body_html": "• <b>F-1 本科毕业后同享标准工签窗口</b>：<br>◦ <b>常规 OPT</b>：毕业后享 <b>12 个月</b> Post-Completion OPT（累计失业 <b>≤90 天</b>）<br>◦ <b>STEM 延期</b>：DHS STEM 名单专业可申 <b>+24 个月</b>（合计 <b>36 个月</b>，总失业 ≤150 天，须 E-Verify 雇主+I-983）<br>• <b>4 年成本差直接决定值不值锁 ED2</b>：<br>◦ <b>私立 ED2（如 WashU/NYU/Emory）</b>：4 年总账 <b>260.6万–292.6万</b><br>◦ <b>公立强工科（Purdue/UIUC）</b>：4 年总账 <b>119.9万–194.4万</b>，省下 <b>70万–150万+</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 大熙实话（怎么定这 14 天的止损盘）：",
+          "body_html": "如果冲前 30 文商科、家庭预算 <b>270 万+</b> 毫发无伤，ED2 非常值得押注；但如果本就读 CS/工程准备靠 STEM 留美，UIUC 和 Purdue 的专业口碑与性价比未必输给多花 120 万的 ED2 私立。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本与家长专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-07",
+      "top_left": "06 · 同分推演",
+      "top_mid": "",
+      "title_html": "同样 GPA 3.85、SAT 1500：<br>一个被 Defer、一个被 Reject，怎么 <span class=\"hl-green\">拆出不同翻盘盘</span>？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 我给家庭 A 的方案（ED1 冲前 15 被 Defer · 上学期全 A + 新竞赛奖）",
+          "body_html": "家庭 A 孩子 ED1 冲前 15 获 Defer，说明学术底盘已经被认可，且 12 年级上学期期末保持全 A、刚拿到新竞赛/科研进展，预算约 <b>220 万</b>。<br>我让他们忍住不发早产抒情信，等 Mid-Year 成绩单出分后在 Portal 递交一次硬核 LOCI（避开 GT/UT Austin 等禁寄校），同时不盲锁 270 万级的全额私立 ED2，改用 <b>8 所精细打磨的 RD + UIUC（01-05）/ Purdue（01-15）</b> 兜住底线。"
+        },
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🧭 我给家庭 B 的方案（同 GPA/SAT · 预算 280 万+ · ED1 冲前 20 直接被 Reject）",
+          "body_html": "家庭 B 孩子直接被前 20 拒信刷下，复盘文书发现选校明显高估、缺乏大奖项锚点，但家里全额预算充足（<b>280 万+</b>），且核心诉求就是尽量保进全美前 35 商科/经济圈。<br>我建议果断放弃虚耗，把核心文书彻底按“高匹配落地感”重写一版，直接锁 <b>Emory（01-01）或 NYU/BU（01-01/01-05）ED2</b> 用绑定诚意拉升录率，同时把 RD 下调两档配齐 UW-Madison 与 UIUC 保底。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本与家长专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-08",
+      "top_left": "07 · 速查总表",
+      "top_mid": "",
+      "title_html": "美本 ED1 放榜后 <span class=\"hl-yellow\">四条补救路线</span><br>截止 · 标化 · 4 年总账对照表",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "补救路线",
+            "截止与标化",
+            "4年COA参考",
+            "暗坑与适用人群"
+          ],
+          "rows": [
+            {
+              "tone": "green",
+              "cells": [
+                "ED1 Defer 补救（LOCI）",
+                "等 Mid-Year 后传<br>核对专用表单",
+                "视原 ED1 校定<br>（私立多 <b>260万+</b>）",
+                "MIT/Stanford/GT 禁传统信<br>✅ 成绩全A+有新增量"
+              ]
+            },
+            {
+              "tone": "amber",
+              "cells": [
+                "前35 私立 ED2 绑定",
+                "<b>01-01 至 01-05</b><br>JHU <b>强制标化</b>",
+                "<b>253.5万–292.6万</b><br>（多全额自费）",
+                "录了须撤全 RD 无议价<br>✅ Reject 后保前35"
+              ]
+            },
+            {
+              "tone": "normal",
+              "cells": [
+                "私立 RD（NYU/USC）",
+                "<b>01-05 / 01-10</b><br>TO · 强制 Mid-Year",
+                "<b>269.1万–292.6万</b><br>（1 USD = 6.66）",
+                "USC 试镜 12-01 已截<br>✅ 需重改 Why School"
+              ]
+            },
+            {
+              "tone": "alt",
+              "cells": [
+                "公立兜底（UIUC/Purdue）",
+                "<b>01-05 / 01-15</b><br>Purdue <b>强制标化</b>",
+                "<b>119.9万–194.4万</b><br>（UC 11/30 已截）",
+                "看重专业匹配与 STEM<br>✅ 防 3 月全聚德底线"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 大熙提醒（按 2026-12 汇率 6.66–6.67 实算）：",
+          "body_html": "外部 IB/AP 在 NYU/USC 等校有 <b>32 学分</b>上限；所有公立校和 RD 截止表先逐校核对是否强制 Mid-Year 成绩单与 SAT/ACT，千万别卡在材料不全上。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本与家长专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-09",
+      "top_left": "08 · 决策边界",
+      "top_mid": "",
+      "kicker_html": "⚠️ 同样是 12 月中旬 ED1 失利，为什么有人 3 月稳拿理想录取，有人越补申越被动？",
+      "title_html": "ED2 与 RD 翻盘必看的 <span class=\"hl-yellow\">3 个变量</span><br>差一项条件，梯队全得重排",
+      "lead_html": "1. <b>Defer 还是 Reject + 12 年级上学期成绩</b>：Defer 且期末全 A 有新成果可拼 LOCI；直接 Reject 就要敢承认定位偏高，果断调梯度或上 ED2。<br>2. <b>手里有没有合格 SAT/ACT</b>：JHU ED2（<b>01-02</b>）与 Purdue RD（<b>01-15</b>）均为 <b>Test-Required</b>，没出分绝不能硬塞进名单。<br>3. <b>全额学费承受力</b>：前 35 私立 ED2 4 年实账 <b>253.5万–292.6万</b> 且绑定撤回全部 RD；公立兜底 4 年 <b>119.9万–194.4万</b>，账算清再落子。",
+      "blocks": [
+        {
+          "type": "cta_box",
+          "prompt_html": "💬 你家目前卡在哪一步？评论区直接打字母（5 秒对号入座）：",
+          "pill_text": "【A. ED1 Defer 纠结 LOCI / B. 被拒纠结锁不锁 ED2 / C. 赶 1 月 RD 怕梯度和文书翻车】",
+          "examples": [
+            "📌 <b>处境 A</b>：「ED1 冲前 15 被 Defer + 期末全 A，不知道什么时候按校方表单交更新」",
+            "📌 <b>处境 B</b>：「ED1 被拒 + 预算 270 万+，纠结 1/1–1/5 要不要绑定一所前 35 ED2」",
+            "📌 <b>处境 C</b>：「没赶上 UC 11/30 + 怕 1/5–1/15 RD 选校太高，想配两所稳妥公立兜底」"
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "green",
+          "title_html": "💬 大熙备忘（同合集连看）：",
+          "body_html": "同合集《美本前50直录与加州转学TAG账单》前篇已把美本四年省钱与转学底牌算透，两篇对照看更踏实；建议 ⭐ 收藏。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本与家长专栏",
+      "bottom_right": ""
+    }
+  ]
+}

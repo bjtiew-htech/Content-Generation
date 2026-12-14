@@ -1,0 +1,285 @@
+{
+  "post_id": "261209-01",
+  "track": "masters",
+  "template": {
+    "master_style": "custom",
+    "cover_mode": "text",
+    "cover_variant": "B4_editorial_dossier",
+    "bg_texture": "ruled_paper",
+    "palette": "navy_emerald",
+    "card_style": "soft_white",
+    "typo_style": "sans_marker",
+    "chrome_style": "ios_memo",
+    "chrome_density": "minimal",
+    "body_style": "apple_notes",
+    "typo": {
+      "title_px": 50,
+      "body_px": 25,
+      "spacing_scale": 1.08,
+      "table_px": 21
+    },
+    "preset_id": "masters_B_poster_ice"
+  },
+  "cover": {
+    "has_cover": true,
+    "has_image": false,
+    "bg_mode": "bg_color",
+    "color_layout": "bottom_left_poster",
+    "bg_color_key": "ice_slate",
+    "underline_key": "sky_blue",
+    "font_key": "sans_heavy",
+    "topic_lines": [
+      "12.04 DOL OIG严查启动",
+      "花 <span class=\"hl-1\">44万–153万</span> 读美研",
+      "算清 <span class=\"hl-2\">H1B与OPT</span> 再决定"
+    ],
+    "sub_verdict": "先分清F-1在读稳了≠工签变松：STEM 3次抽签 vs 非STEM 1次机会，回本账差出一倍多",
+    "masthead": {
+      "badge": "12月新政买方实话",
+      "column": "大熙教育 · 本申硕专栏",
+      "right_meta": ""
+    },
+    "title_lines": [
+      "美研H1B严查下",
+      "留美还值不值？",
+      "2026实话拆账"
+    ],
+    "verdict": {
+      "one_liner_html": "别拿“在读身份稳了”安慰自己抽签概率：FY26独立受益人中签约35%，非STEM只有1次机会别硬赌。"
+    },
+    "footer": {
+      "left": "大熙教育 · 本申硕专栏",
+      "right": "右滑看拆解 →"
+    },
+    "typo": {
+      "scale": 1,
+      "line_height": null,
+      "letter_spacing": 0.01
+    }
+  },
+  "slides": [
+    {
+      "id": "xhs-02",
+      "top_left": "01 · 认知纠偏",
+      "top_mid": "",
+      "title_html": "先分清两则 12 月消息：<br><span class=\"hl-green\">在读 D/S 稳了</span> ≠ <span class=\"hl-yellow\">毕业工签松了</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "💬 我这周听得最多的一句误解：“参议院不是没砍 F-1 吗，那留美是不是稳了？”",
+          "body_html": "<b>2026-11-16</b> 联邦法院已撤销 DHS 固定 4 年签规，<b>12-02</b> 参议院又以 <b>46–52</b> 未推进反对决议，目前 <b>F-1 D/S 在读居留制确实维持不变</b>（只要合法在读就不卡死 4 年），但这保住的只是你“安心毕业”的资格。<br>仅仅两天后的 <b>2026-12-04</b>，美国劳工部监察长办公室（DOL OIG）正式宣布针对 <b>H-1B 与 PERM 永久劳工证</b>启动全国欺诈专项审计——真正决定你毕业后能不能留下、多久拿绿卡的雇主担保审查，其实正在同步变严。"
+        },
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 先锚定本帖实算口径（2026-12 汇率：1 USD = 6.67 CNY）",
+          "body_html": "下文所有学费与生活费折算统一按 <b>1 USD = 6.67 CNY</b>；同时明确辟谣：网传 <b>$100,000</b> H-1B 附加费已被联邦法院裁定暂停征收，电子注册费现行仍为 <b>$215/人（约 0.14万 CNY）</b>。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-03",
+      "top_left": "02 · 抽签与审计",
+      "top_mid": "",
+      "title_html": "读完美研 ≠ 稳拿工签：<br><span class=\"hl-yellow\">约35%中签率</span> + <span class=\"hl-green\">PERM 审1年</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "⚖️ USCIS 抽签规则与 DOL OIG 审计下的真实关卡",
+          "body_html": "• <b>H-1B 抽签总量与中签率</b>：<br>◦ <b>年度配额</b>：法定总计 <b>85,000</b>（含美硕豁免池 <b>20,000</b>），沿用一人一抽<br>◦ <b>FY26 完整战况</b>：去重后有效注册 <b>343,981</b> 份，约 <b>339,000</b> 人竞争、抽中 <b>118,660</b> 人（<b>≈35.0%</b>）<br>◦ <b>FY27 薪资加权</b>：2026 年 3 月抽签起按 OEWS 薪资等级（Level I–IV）加权，低薪岗位更吃亏<br>• <b>DOL OIG 审计与 PERM 绿卡拉长</b>：<br>◦ <b>专项审计</b>：12-04 起重点抽查 H-1B 与 PERM 招聘流程、薪资及公平竞争合规<br>◦ <b>审理排队</b>：DOL FLAG 显示 PERM 常规审核平均已达 <b>300–360 天（10–12 个月）</b>，未含前置 PWD"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（劝退画像）：",
+          "body_html": "一人一抽确实挤掉了多号作弊，但即使有美硕池，抽签本质仍是约 3 抽 1；再叠加 PERM 慢、OIG 审计加码，中小公司越来越不愿早早担保应届生。<br>⚠️ <b>劝退</b>：误以为“有 20,000 美硕池就稳拿 H-1B”，或指望先去低薪小公司混两年再慢慢办 PERM 的同学。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-04",
+      "top_left": "03 · STEM算账",
+      "top_mid": "",
+      "title_html": "路径 1：真 STEM 36 个月 OPT<br>公立 <span class=\"hl-green\">44–67万</span> vs 私立 <span class=\"hl-yellow\">64–93万</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "💻 2026–27 理工/STEM 硕士 1.5–2 年含生活费估算总账（1 USD = 6.67）",
+          "body_html": "• <b>公立性价比档（含当地生活费估算，3 次抽签窗口）</b>：<br>◦ <b>Purdue（=#88）MS ECE</b>：总账 <b>43.67万–59.12万</b>（纯学费+国际生费 30.33万–40.44万）<br>◦ <b>UIUC（=#70）MCS</b>：1.5 年总账 <b>49.69万–63.70万</b>（Fall 2027 转自筹，减免缩水）<br>◦ <b>UTD（#597）CS / MSBA&AI</b>：总账 <b>44.69万–66.70万</b>（BA 约 51.36万–56.70万）<br>• <b>私立热门档（大城市高生活费估算）</b>：<br>◦ <b>NEU（#384）CS</b>：总账 <b>64.37万–74.37万</b>（Align 44 学分纯学费即 56.41万）<br>◦ <b>NYU Tandon（=#55）/ USC（=#146）</b>：总账 <b>77.89万–89.90万</b> / <b>82.54万–93.21万</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "36 个月 OPT（≤150 天失业）硬绑定雇主入驻 <b>E-Verify</b> 并签 <b>Form I-983</b>；而且千万别望文生义，很多交叉学科未必拿到 STEM CIP Code。<br>⚠️ <b>劝退</b>：借钱/卖房凑 80–93 万私立预算、却不愿刷技术面试题、指望靠名校 title 在美“躺拿高薪”的人。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-05",
+      "top_left": "04 · 非STEM红线",
+      "top_mid": "",
+      "title_html": "路径 2：非 STEM 12 个月 OPT<br>仅有 <span class=\"hl-yellow\">1 次抽签</span>，百万总账易倒挂",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "amber",
+          "badge": "📉 典型非 STEM 公管/传媒/泛文社科 2026–27 官方账单与起薪落差",
+          "body_html": "• <b>签证窗口硬伤</b>：<br>◦ <b>12 个月普通 OPT</b>：累计失业上限 <b>≤90 天</b>，实操通常只赶得上翌年 3 月 <b>1 次</b>抽签<br>◦ <b>薪资加权挤压</b>：非 STEM 初级岗多在 OEWS Level I–II，FY27 新规下中签更难<br>• <b>官方高昂总账 vs 首发起薪参照（税前）</b>：<br>◦ <b>Columbia SIPA（=#38）</b>：1 年官方 COA <b>76.75万</b>，2 年约 <b>153.50万</b>；2025 届总体中位起薪仅 <b>46.02万（$69k）</b><br>◦ <b>USC Annenberg（=#146）</b>：1 年总账 <b>69.48万–74.82万</b>，2 年 <b>78.20万–88.88万</b>（无 STEM 延长）<br>◦ <b>NYU Steinhardt（=#55）</b>：每学分 <b>$2,363（1.58万）</b>，18 学分/学年纯学分费即 <b>28.37万</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "同样预算如果冲 2 年非 STEM，抽签只有 1 次、薪资倒挂明显；除非家里不靠留美回本或已铺好国内/跨国退路，否则这笔账极难算平。<br>⚠️ <b>劝退</b>：全家透支 80–150 万积蓄、且默认“必须靠留美工资回本”的纯文社科/非 STEM 传统商科申请人。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-06",
+      "top_left": "05 · 回本与底线",
+      "top_mid": "",
+      "title_html": "到底还值不值得去美研？<br>看清 <span class=\"hl-green\">起薪税前账</span> 与 <span class=\"hl-yellow\">3 条硬底线</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "💵 官方起薪参照（NACE 调研 & SIPA 报告，均为税前总薪资）",
+          "body_html": "• <b>NACE 硕士应届起薪参照</b>：<br>◦ <b>Class of 2026 雇主预测</b>：CS <b>$94,212（62.84万）</b>、工程 <b>$92,873（61.95万）</b>、商科 <b>$86,563（57.74万）</b><br>◦ <b>Class of 2025 实际起薪均值</b>：CIS 类 <b>$111,306（74.24万）</b>、工程 <b>$102,925（68.65万）</b>、商科 <b>$92,829（61.92万）</b><br>• <b>顾问替你泼一盆清醒冷水</b>：<br>◦ <b>税前 ≠ 净到手</b>：扣除联邦与州税及美国高房租生活费，真正能攒回国内回本的净储蓄要打大折扣"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 2026–27 申美研必须守住的 3 条买方底线：",
+          "body_html": "1）<b>能走公立 44–64 万 STEM，绝不借贷硬冲 90 万+</b>；2）<b>校外 CPT 须读满 1 完整学年（2 学期）</b>，别轻信入学即可打工；3）永远按“万一 1–3 抽不中直接回国”做最坏压力测试，如果回国后不肉疼，美研就值。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-07",
+      "top_left": "06 · 同分推演",
+      "top_mid": "",
+      "title_html": "同为本科均分 85：<br>同样预算，为什么我劝退乙、力挺甲？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 我力挺学生甲的方案（CS 本科均分 85 · 预算 60 万上限 · 目标留美 3 年）",
+          "body_html": "甲同学家里能出 <b>60 万</b>、不背债，想拿满 3 次 H-1B 抽签机会并尽量早回本。我让他直接跳过东西海岸高生活费私立，主申 <b>Purdue（=#88）/ UIUC（=#70）/ UTD（#597）</b>等真 STEM 理工项目（总账 <b>43.67万–66.70万</b>）：<br>保留 <b>36 个月</b> OPT 配合刷题进 E-Verify 科技/工程岗（NACE 起薪均值 <b>68.65万–74.24万</b>），就算 3 抽未中，公立投入低、回国技术履历一样硬。"
+        },
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "🛑 我劝退学生乙的方案（同均分 85 · 凑 85 万积蓄冲 2 年纯非 STEM 赌留美）",
+          "body_html": "乙同学把家里 <b>85 万</b>压箱底积蓄全押进 2 年制美东非 STEM 泛管理/公管项目（仅够读完，甚至哥大 SIPA 2 年账单高达 <b>153.50万</b>），指望“靠名校牌子毕业稳留美挣回来”。<br>我当场按住了：非 STEM 只有 <b>12 个月</b> 1 次抽签，FY27 薪资加权也不占优，一旦没中即刻离境，回来面临高成本与慢回本双重反噬。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-08",
+      "top_left": "07 · 速查总表",
+      "top_mid": "",
+      "title_html": "美研留美价值 <span class=\"hl-yellow\">4 类路径</span> 总账<br>OPT 窗口 · 起薪 · 买方结论一图看清",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "路径分类",
+            "参考总账 (CNY)",
+            "OPT 与抽签次数",
+            "起薪锚点与建议"
+          ],
+          "rows": [
+            {
+              "tone": "green",
+              "cells": [
+                "公立 STEM 理工/BA<br>(Purdue/UIUC/UTD)",
+                "<b>43.67万–66.70万</b><br>(1.5–2年含生活费)",
+                "<b>36个月</b> (E-Verify)<br>约 <b>2–3次</b> 抽签",
+                "NACE预测 <b>62–63万</b><br>✅ 性价比最优"
+              ]
+            },
+            {
+              "tone": "normal",
+              "cells": [
+                "私立 STEM 理工<br>(NEU/NYU/USC)",
+                "<b>64.37万–93.21万</b><br>(含纽约/LA生活费)",
+                "<b>36个月</b> (E-Verify)<br>约 <b>2–3次</b> 抽签",
+                "重刷题+E-Verify<br>⚠️ 不借债可上"
+              ]
+            },
+            {
+              "tone": "amber",
+              "cells": [
+                "1年制非 STEM<br>(如 USC 压缩硕)",
+                "<b>69.48万–74.82万</b><br>(学费约50.81万)",
+                "<b>12个月</b> (≤90天失业)<br>仅 <b>1次</b> 抽签",
+                "NACE商科 <b>57.7万</b><br>⚠️ 备好国内退路"
+              ]
+            },
+            {
+              "tone": "red",
+              "cells": [
+                "2年制高学费非 STEM<br>(如 SIPA/2yr传媒)",
+                "<b>78.20万–153.50万</b><br>(SIPA约76.75万/年)",
+                "<b>12个月</b> (≤90天失业)<br>仅 <b>1次</b> 抽签",
+                "SIPA中位 <b>46.02万</b><br>🛑 别赌留美回本"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 大熙补充核对（2026-12-09 官方数据）：",
+          "body_html": "FY26 H-1B 独立受益人综合中签率 <b>≈35.0%</b>；DOL FLAG 常规 PERM 审理已达 <b>300–360 天</b>，且 12-04 启动 OIG 审计；上述起薪均为<b>税前总薪资</b>。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-09",
+      "top_left": "08 · 决策边界",
+      "top_mid": "",
+      "kicker_html": "⚠️ 同样 12 月新政后冲美研，为什么有人 50 万公立稳拿 3 年 OPT，有人花 120 万一年被迫离境？",
+      "title_html": "判断留美值不值的 <span class=\"hl-yellow\">3 个分叉口</span><br>差一项前提，算出的账完全相反",
+      "lead_html": "1. <b>学位代码是不是真 STEM</b>：不要只看中文翻译名，去学院官网确认是否标明 DHS <b>STEM Eligible</b>，直接决定你是 <b>3 次</b> 还是 <b>1 次</b> 抽签。<br>2. <b>预算红线与最坏打算</b>：公立 STEM（<b>43.7万–66.7万</b>）容错高；高学费非 STEM 若不靠留美挣回本且国内有出路才值得读。<br>3. <b>目标行业雇主合规意愿</b>：面对 FY27 薪资加权与 12-04 DOL OIG 审计，选 E-Verify 且愿意早担保 PERM 的中大厂尤为关键。",
+      "blocks": [
+        {
+          "type": "cta_box",
+          "prompt_html": "💬 你申美研最卡哪一步？评论区直接打字母（5 秒对号入座）：",
+          "pill_text": "【A. 走STEM拼3年OPT / B. 选非STEM担心只有1年OPT / C. 纠结50–90万转地区】",
+          "examples": [
+            "📌 <b>处境 A</b>：「理工/数据背景均分84，预算60万内想冲公立真STEM性价比项目」",
+            "📌 <b>处境 B</b>：「商科/传媒均分86，想申美研但不确定项目有没有STEM与国内接盘价值」",
+            "📌 <b>处境 C</b>：「预算70万左右，纠结硬冲美国1年抽签还是改联申新/港/澳」"
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "green",
+          "title_html": "💬 大熙备忘（同合集连看）：",
+          "body_html": "同合集《美加硕士留学与工签实战》前篇已把《考研后美研春季入学清单》（UIUC/Purdue/NYU 截点与 CPT 限制）全部算清；建议 ⭐ 收藏对照。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    }
+  ]
+}

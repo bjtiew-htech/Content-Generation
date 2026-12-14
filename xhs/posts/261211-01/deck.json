@@ -1,0 +1,284 @@
+{
+  "post_id": "261211-01",
+  "track": "masters",
+  "template": {
+    "master_style": "custom",
+    "cover_mode": "text",
+    "cover_variant": "B2_bento_grid",
+    "bg_texture": "ruled_paper",
+    "palette": "forest_slate",
+    "card_style": "soft_white",
+    "typo_style": "sans_marker",
+    "chrome_style": "ios_memo",
+    "chrome_density": "minimal",
+    "body_style": "apple_notes",
+    "typo": {
+      "title_px": 52,
+      "body_px": 26,
+      "spacing_scale": 1.12,
+      "table_px": 21
+    },
+    "preset_id": "masters_B_split_matcha"
+  },
+  "cover": {
+    "has_cover": true,
+    "has_image": false,
+    "bg_mode": "bg_color",
+    "color_layout": "split_card_inset",
+    "bg_color_key": "matcha_cream",
+    "underline_key": "mint_green",
+    "font_key": "sans_heavy",
+    "topic_lines": [
+      "英澳硕士服务拆账",
+      "花 <span class=\"hl-1\">0元</span> 还是 <span class=\"hl-2\">3万</span>",
+      "先看清这 4 道暗坑"
+    ],
+    "sub_verdict": "DIY 怕漏 List 与打包 CoE，全包怕保底文字游戏与双头收费：12 年买方顾问一次拆穿",
+    "masthead": {
+      "badge": "P3 选校与机构避坑",
+      "column": "大熙教育 · 本申硕专栏",
+      "right_meta": ""
+    },
+    "title_lines": [
+      "DIY 半DIY 与全包",
+      "申英澳硕士",
+      "到底怎么选不花冤枉钱"
+    ],
+    "verdict": {
+      "one_liner_html": "服务方式没有高低贵贱，只看你能不能兜住 List 卡校、分轮死线与 2026 澳洲签证新规。"
+    },
+    "footer": {
+      "left": "大熙教育 · 本申硕专栏",
+      "right": "右滑看拆账对比 →"
+    },
+    "typo": {
+      "scale": 1,
+      "line_height": null,
+      "letter_spacing": 0.01
+    }
+  },
+  "slides": [
+    {
+      "id": "xhs-02",
+      "top_left": "01 · 认知纠偏",
+      "top_mid": "",
+      "title_html": "2026 申英澳别再信两句老话：<br><span class=\"hl-green\">DIY 省几万</span> vs <span class=\"hl-yellow\">全包稳躺赢</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "💬 我每年帮被机构拒单或自己申砸的同学兜底时，最常听到这两种极端心态：",
+          "body_html": "一种觉得“网申不就是自己填表传成绩单，省下两万服务费它不香吗”；另一种则觉得“只要交了全包费，哪怕双非 79 也能稳坐等名校 Offer”。<br>说句实在话，2026 年的英澳申请已经变成高精度的规则匹配：英国动辄卡约 <b>200 校名单</b>与 <b>4 轮截止</b>，澳洲刚在 <b>2026-11-28</b> 落地境内续签加收 <b>A$1,500</b> 附加费。买服务的本质不是交智商税，而是用合理的钱，买断<b>试错风险和几十上百小时的时间成本</b>。"
+        },
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 先锚定本帖实算汇率（2026-12-11 Spark 参考口径）",
+          "body_html": "下文涉及官方网申费与押金折算统一按 <b>1 GBP = 8.62 CNY</b>、<b>1 AUD = 4.34 CNY</b>（澳硕 1.5–2 年宏观总账沿用 4.40 基准区间；市场服务费无全国统一定价，只列公开行业参考区间）。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-03",
+      "top_left": "02 · 纯DIY路径",
+      "top_mid": "",
+      "title_html": "路径 1：纯 DIY 自己申（以英国为例）<br>服务费 <span class=\"hl-green\">0 元</span>，真正花钱和卡壳在哪？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🧾 英国官方网申费实账与时间投入（1 GBP = 8.62 CNY）",
+          "body_html": "• <b>英国校方直收网申费（不可省）</b>：<br>◦ <b>常规免申校</b>：谢菲、利兹、南安多数常规授课型 <b>£0</b><br>◦ <b>指定商科收费</b>：曼大、爱丁堡、布大商科 <b>£60</b>（<b>517 CNY</b>）<br>◦ <b>华威与伦敦校</b>：华威商科 <b>£75</b>，UCL <b>£90–160</b>，LSE <b>£95</b><br>• <b>隐性时间与规则账</b>：<br>◦ <b>自查工作量</b>：核对专业课、写 PS、盯推荐信常耗 <b>数十至上百小时</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "纯 DIY 最致命的不是填表，而是<b>“看错规则不自知”</b>：比如双非盲申曼大商科或利兹约 <b>200 校</b>传媒名单被秒拒、或漏看 <b>14 天</b>押金冷静期。<br>⚠️ <b>劝退</b>：备考/在职腾不出整块时间啃英文官网的同学，以及均分恰好卡在双非 List 边界的申请人。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-04",
+      "top_left": "03 · 半DIY路径",
+      "top_mid": "",
+      "title_html": "路径 2：半 DIY（单项文书 / 定校）<br><span class=\"hl-yellow\">1,500–8,000 元</span>，切忌买成三不管",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "amber",
+          "badge": "✂️ 半 DIY 行业公开参考价与真实适用边界",
+          "body_html": "• <b>常见单项参考区间（无全国统一定价）</b>：<br>◦ <b>文书精修</b>：行业公开参考约 <b>1,500–5,000 CNY/篇</b>（主改逻辑与英文表达，防通用套话）<br>◦ <b>定校+文书+核查组合</b>：参考约 <b>3,000–8,000 CNY</b>（网申填报与签证通常仍由学生自己跑）<br>• <b>真正适合谁用半 DIY</b>：<br>◦ <b>高自驱人群</b>：背景明晰且英文顺手，只需顾问核名单与改文书"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "半 DIY 最大暗坑是<b>“低价引流 + 权责割裂”</b>：低价单常拿 AI 套模板洗稿，加一所学校就加价；更麻烦的是换无条件录取、抢语言班与办签证没人兜底。<br>⚠️ <b>劝退</b>：连成绩单认证、催推荐信和后续入学确认函与签证都不想自己盯的新手，以及指望花两千改文书逆天改命的低分跨申党。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-05",
+      "top_left": "04 · 英国全包线",
+      "top_mid": "",
+      "title_html": "路径 3：英国硕全包（<span class=\"hl-yellow\">1万–5万</span>）<br>看懂 <span class=\"hl-green\">G5 零返佣</span> 才不会被套路",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🇬🇧 英国全包定价逻辑与核心规则（1 GBP = 8.62 CNY）",
+          "body_html": "• <b>为什么英国全包价差这么大</b>：<br>◦ <b>G5 零返佣</b>：校方不给佣金，行业定制参考 <b>2.5万–5万 CNY</b><br>◦ <b>非 G5 常规校</b>：行业参考 <b>1万–2.5万 CNY</b>（部分校含校方返佣）<br>• <b>英硕全包真正值钱的 3 件事</b>：<br>◦ <b>卡名单与轮次</b>：避开利兹 <b>200 校</b>名单，抢曼大 CPM 早轮卡位<br>◦ <b>押金与签证线</b>：盯紧 <b>14 天</b>冷静期，衔接 <b>1.48万</b> 学生签死线"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "小心两种英国合同套路：一是用“零中介费”引流却把 G5 剔除只申高返佣校；二是保底塞低排名校“录了就算履约”，全拒退费还要扣高额启动费且扣着网申邮箱不给看。<br>⚠️ <b>劝退</b>：迷信“不花钱也能免费精申 G5”的低价党，以及签合同不写明<b>自持网申邮箱密码与具体退费金额</b>的盲签党。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-06",
+      "top_left": "05 · 澳洲全包线",
+      "top_mid": "",
+      "title_html": "路径 4：澳洲硕全包（为什么常免服务费？）<br>小心被塞 <span class=\"hl-yellow\">2 年制高学费坑</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "🇦🇺 澳洲官方返佣机制与 2026-11-28 签证新政实操",
+          "body_html": "• <b>“免中介费申澳八大”的真实底层逻辑</b>：<br>◦ <b>官方网申费</b>：墨大 <b>A$154</b>、莫纳什 <b>A$125</b>、其余六校 <b>A$150</b>（<b>651 CNY</b>）<br>◦ <b>代理返佣制</b>：澳校常付代理 <b>10%–20%</b> 佣金，授权通道常可免网申费<br>◦ <b>市场参考价</b>：全包约 <b>1.2万–3万 CNY</b>，或合作校走 <b>0 服务费</b><br>• <b>澳硕申请最核心的技术把关点</b>：<br>◦ <b>算法分流</b>：先分清算术分（USYD/UNSW）与加权分（Melbourne/UQ 等）<br>◦ <b>Packaged CoE</b>：配语言班境外一次打包，避开境内 <b>6,510 CNY</b> 附加费"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "澳洲最狠的套路不是收你几千块服务费，而是顾问<b>既向你收 2–3 万全包又拿校方返佣（双头收费）</b>，或为了多拿佣金把本可 <b>1.5 年（48.4–63.6万）</b>读完的回国党硬推去 <b>2 年制（多烧 16万–24万）</b>。<br>⚠️ <b>劝退</b>：压根不打算留澳拿 485 工签（或超 <b>35 岁</b>/雅思不够 6.5）却被销售话术硬推 2 年制高学费项目的学生。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-07",
+      "top_left": "06 · 同分推演",
+      "top_mid": "",
+      "title_html": "同为均分 80、雅思 6.5：<br>为什么甲省钱顺利上岸，乙多花冤枉钱？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 我建议甲同学的方案（211 商科均分 80 · 有大块复习时间 · 只申非 G5 英澳匹配校）",
+          "body_html": "甲同学本科在英澳名单内、目标清晰且每天能挤出 2 小时自己跑网申，我直接劝退她买 3 万高价全包——改为走<b>半 DIY（约 4,000–6,000 CNY 做定校复核+PS 精修）</b>配合澳洲八大官方代理通道免去 <b>A$150</b> 网申费。<br>省下近两万服务费的同时，用对加权/算术算法精准投出南安/格拉与 UNSW，稳稳拿下 3 封 Offer。"
+        },
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "🛑 我拦下的乙同学方案（双非均分 80 · 备考跨申忙碌 · 盲签低价全包或硬纯 DIY）",
+          "body_html": "乙同学一边全职实习一边跨专业申工程管理与澳八大，起初想纯 DIY 省钱，结果把加权分看成算术分白交几千块网申费，差点错过曼大 Stage 2 死线；转头又险些签了“不退费且暗含保底水校”的 9,800 全包。<br>我让他换签<b>写死目标院校、自持邮箱且不绑 2 年水项目</b>的透明服务方案，才稳住时间线与退费底线。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-08",
+      "top_left": "07 · 速查总表",
+      "top_mid": "",
+      "title_html": "申英澳硕士 <span class=\"hl-yellow\">3 种方式</span> 总账<br>市场花销 · 核心暗坑 · 买方结论",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "服务模式",
+            "参考花费 (CNY)",
+            "最高发暗坑",
+            "买方结论"
+          ],
+          "rows": [
+            {
+              "tone": "normal",
+              "cells": [
+                "纯 DIY<br>(全程自己跑)",
+                "<b>0 元服务费</b><br>只付 £0–160 / A$125–154",
+                "错看名单/均分算法<br>漏打包 CoE 多花 6,510 CNY",
+                "✅ 仅适合时间充裕<br>背景明晰的高自驱党"
+              ]
+            },
+            {
+              "tone": "green",
+              "cells": [
+                "半 DIY<br>(定校/文书单项)",
+                "<b>1,500–8,000</b><br>(行业公开参考区间)",
+                "AI 套模板低价引流<br>换 Uncon 与签证没人管",
+                "✅ 211/985 性价比高<br>须自跑网申与后续节点"
+              ]
+            },
+            {
+              "tone": "amber",
+              "cells": [
+                "英国全包<br>(G5 vs 常规)",
+                "常规 <b>1万–2.5万</b><br>G5 <b>2.5万–5万</b>",
+                "保底水校文字游戏<br>扣押邮箱账号不让看信",
+                "⚠️ 必写死目标校清单<br>与全拒退费净额"
+              ]
+            },
+            {
+              "tone": "alt",
+              "cells": [
+                "澳洲全包<br>(含代理免申道)",
+                "常规 <b>1.2万–3万</b><br>或合作校 <b>0 服务费</b>",
+                "双头收费 + 硬推 2 年制<br>(多烧 16万–24万学费)",
+                "⚠️ 回国选 1.5 年制<br>配语言须办 Packaged CoE"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 签合同前必问的 3 句话（防坑自保）：",
+          "body_html": "① <b>“网申账号和邮箱密码归我吗？”</b> ② <b>“保底校不签我不想去的学校，全拒退多少钱？”</b> ③ <b>“澳洲校方给的返佣和我的服务费是怎么算的，选 1.5 年还是 2 年依据是什么？”</b>"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-09",
+      "top_left": "08 · 决策边界",
+      "top_mid": "",
+      "title_html": "选 DIY 还是找全包的 <span class=\"hl-yellow\">3 个分叉口</span><br>对照这三条，别花冤枉钱",
+      "lead_html": "1. <b>背景是否在院校名单边缘</b>：双非卡 78–83 分或跨专业，自己查不透 Tier 1A/1B 与算术/加权规则，强行纯 DIY 试错成本极高。<br>2. <b>每周还能挤出多少时间</b>：备考、实习、毕设压身时，漏掉一个补件或 14 天押金冷静期损失远超服务费。<br>3. <b>合同透明度底线</b>：愿意找全包就死磕“自持邮箱、写明学校清单、不硬塞 2 年高学费水项目”。",
+      "blocks": [
+        {
+          "type": "cta_box",
+          "prompt_html": "💬 你申英澳硕士打算走哪种方式？评论区直接打字母（5 秒对号入座）：",
+          "pill_text": "【A. 纯 DIY 自己申 / B. 半 DIY 找人改文书定校 / C. 找全包但怕合同被坑】",
+          "examples": [
+            "📌 <b>处境 A</b>：「985/211 均分够线、英语顺手，想确认哪些学校官网不收网申费」",
+            "📌 <b>处境 B</b>：「双非 80 上下想自己跑网申，但担心选校 List 和文书逻辑踩坑」",
+            "📌 <b>处境 C</b>：「没时间盯着换 Uncon 和澳洲 Package CoE，想看懂全包合同红线」"
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "green",
+          "title_html": "💬 大熙备忘（同合集连看）：",
+          "body_html": "同合集前篇已拆过《双非78-83申英国好录清单》（261031-01）与《双非75-80申澳洲八大清单》（261109-01），建议 ⭐ 收藏连看先摸清院校门槛。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "post_id": "261209-02",
+  "track": "undergrad",
+  "template": {
+    "master_style": "custom",
+    "cover_mode": "text",
+    "cover_variant": "B2_bento_grid",
+    "bg_texture": "blueprint_grid",
+    "palette": "burgundy_gold",
+    "card_style": "left_accent_note",
+    "typo_style": "sans_marker",
+    "chrome_style": "academic_bar",
+    "chrome_density": "minimal",
+    "body_style": "cornell_grid",
+    "typo": {
+      "title_px": 50,
+      "body_px": 25,
+      "spacing_scale": 1.08,
+      "table_px": 21
+    },
+    "preset_id": "undergrad_B_bento_burgundy"
+  },
+  "cover": {
+    "has_cover": false,
+    "has_image": false,
+    "bg_mode": "bg_color",
+    "color_layout": "editorial_frame",
+    "bg_color_key": "warm_oat",
+    "underline_key": "coral_orange",
+    "font_key": "serif_editorial",
+    "topic_lines": [
+      "1.13 UCAS 主轮截止前",
+      "家长必避 <span class=\"hl-1\">3 个致命坑</span>",
+      "别白白浪费 <span class=\"hl-2\">5 个志愿</span>"
+    ],
+    "sub_verdict": "重考/中文一票否决 + 12月笔试早于UCAS截 + 3年账单已涨，交表前逐条自查再点提交",
+    "masthead": {
+      "badge": "2027 UCAS 避坑实话",
+      "column": "大熙教育 · 高申本专栏",
+      "right_meta": ""
+    },
+    "title_lines": [
+      "UCAS 截止前",
+      "家长务必避开",
+      "这 3 个填报坑"
+    ],
+    "verdict": {
+      "one_liner_html": "交表 14 天后锁死志愿！用一份 4000 字符 PS 搞清楚中文、重考、笔试和保底线，再按 2冲2稳1保底交表。"
+    },
+    "footer": {
+      "left": "大熙教育 · 高申本专栏",
+      "right": "右滑看 3 大避坑 →"
+    },
+    "typo": {
+      "scale": 1,
+      "line_height": null,
+      "letter_spacing": 0.01
+    }
+  },
+  "slides": [
+    {
+      "id": "xhs-02",
+      "top_left": "01 · 认知纠偏",
+      "top_mid": "",
+      "title_html": "别拿 UCAS 当高考平行志愿：<br><span class=\"hl-yellow\">交表 14 天后锁死</span>，Extra <span class=\"hl-green\">只能单报 1 所</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "💬 我每年 12 月拦下最多的家长念头：“反正是 5 个名额，全填 G5 和爱丁堡冲一冲嘛”",
+          "body_html": "2027 入学季牛剑与医牙兽已于 <b>2026-10-15</b> 截止，剩余院校的主轮平等考虑死线是 <b>2027-01-13 18:00（英国时间）</b>。很多家长以为交表后还能慢慢改，其实 UCAS 从发欢迎邮件起只有 <b>14 天</b>免费换校冷却期（每志愿限换 1 次、不可回退）。<br>如果 5 个志愿全被拒、最后去走 <b>UCAS Extra（2027-02-25 至 07-01）</b>，系统每次只允许单报 <b>1 所</b>且顶校热门专业基本没位置；等到 <b>07-02 Clearing</b> 补录，选择面只会更窄。"
+        },
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 先锚定今年新规与汇率（2026-12 汇率：1 GBP = 8.69 CNY）",
+          "body_html": "全英 5 个志愿共用 <b>同一份 3 问结构化 PS（共 4,000 字符、每问 ≥350 字符）</b>；且 2026-11-30 起 UKVI 存款已涨，后面我按 <b>1 GBP = 8.69 CNY</b> 逐个把 3 个真坑摊开。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-03",
+      "top_left": "02 · 坑一重考中文",
+      "top_mid": "",
+      "title_html": "坑一：迷信注水预估分<br>忽略 <span class=\"hl-yellow\">中文不算数</span> 与 <span class=\"hl-green\">重考拒收</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🚨 2026–27 英国头校不留情面的硬红线（UCAS 必须如实申报全部已考记录）",
+          "body_html": "• <b>母语中文 A-Level 排除口径</b>：<br>◦ <b>LSE（#56）/ UCL（#9）</b>：明确区分母语与外语学习，中文常被排除或仅作第 4 科补充<br>◦ <b>Imperial（#2）/ Edinburgh（#34）</b>：理工硬卡数学/理化；爱丁堡中文通道面向非母语者<br>• <b>重考（Resits）明确拒收与劣势校</b>：<br>◦ <b>UCL（#9）</b>：经济、数学、法律及部分工程明确<b>拒重考</b>；CS/工程重考劣势明显<br>◦ <b>KCL（#31）/ Imperial / 爱丁堡</b>：KCL 法律、Imperial 医学、爱丁堡医/兽医明确<b>拒重考</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "学校开个漂亮 <b>3A*</b> 预估分并不难，难在实考底子；而且 UCAS 隐瞒过往重考成绩属于申请欺诈，一经查实直接撤回资格。<br>⚠️ <b>劝退</b>：靠母语中文凑满 3 门硬冲 G5/爱丁堡、或数学/法律重考过还硬把 UCL/KCL 对应专业塞进 5 志愿的家庭。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-04",
+      "top_left": "03 · 坑二笔试文书",
+      "top_mid": "",
+      "title_html": "坑二：只看 1.13 死线<br>漏掉 <span class=\"hl-yellow\">12月笔试</span> & <span class=\"hl-green\">1份PS混申</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "amber",
+          "badge": "⏰ 笔试早于 UCAS 截止 2–3 周！没考/预约错直接缺件秒拒",
+          "body_html": "• <b>TMUA / ESAT 1 月场（海外费 £133 ≈ 1,156 CNY）</b>：<br>◦ <b>预约死线</b>：1 月场预约早在 <b>2026-12-21 18:00（GMT）</b>就截止！<br>◦ <b>考试与适用校</b>：TMUA（<b>01-04 至 08</b>）涵盖 Imperial/LSE/Warwick/Durham/UCL；ESAT（<b>01-06</b>）涵盖 Imperial/UCL 理工<br>• <b>LNAT 法律笔试与 1 份 PS 冲突</b>：<br>◦ <b>LNAT 死线</b>：UCL/KCL/LSE 须在 <b>2026-12-31</b> 前完考；Bristol/Durham 为 <b>01-13</b><br>◦ <b>1 份 PS 通投</b>：经济、纯商、CS 混在同批 5 个志愿，4,000 字符必定顾此失彼"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "去年和今年都有孩子预估分 <b>A*AA</b>、甚至 <b>A*A*A</b>，结果家长一直盯到 1 月才提交 UCAS，却不知道 12 月就把笔试预约门关了。<br>⚠️ <b>劝退</b>：只盯着 1.13 日历不提前抢 12 月底前笔试考位的家长，以及让孩子同时跨“金融+CS+法律”乱凑 5 志愿的方案。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-05",
+      "top_left": "04 · 坑三账单保底",
+      "top_mid": "",
+      "title_html": "坑三：按旧账估 100 万<br>忽略 <span class=\"hl-yellow\">3年实耗</span> & <span class=\"hl-green\">工签缩至18月</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "💷 按 1 GBP = 8.69 CNY & 2026-11-30 UKVI 新存款门槛重算",
+          "body_html": "• <b>UKVI 存款涨价与本科 3/4 年总账</b>：<br>◦ <b>2026-11-30 新标</b>：伦敦法定生活费 <b>£1,570/月</b>（9 个月 12.28万），非伦敦 <b>£1,203/月</b>（9.41万）<br>◦ <b>伦敦 G5+KCL（3 年）</b>：学费+生活费+签证含 IHS <b>120.0万–185.3万+ CNY</b><br>◦ <b>非伦敦（曼/布/华 3 年）</b>：基准 <b>97.8万–134.5万</b>（商经/CS 实测 <b>104.1万–149.4万</b>）；爱丁堡 4 年 <b>138.5万–191.2万</b><br>• <b>2027-01-01 毕业生工签缩水</b>：<br>◦ <b>18 个月新政</b>：由 2 年缩短为 <b>18 个月</b>，续签+成人 IHS 合计 <b>£2,489.50（2.16万 CNY）</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "UCL/LSE/爱丁堡在读期间虽有学费锁定政策，但首年英镑基数和伦敦房租已经彻底改写了“100 万读英本”的旧账。<br>⚠️ <b>劝退</b>：没核清 135–185 万现金流、5 个志愿里还不肯留 1–2 所非伦敦（如曼大/布大商管）当 Firm/Insurance 保底的家庭。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-06",
+      "top_left": "05 · 5志愿梯队",
+      "top_mid": "",
+      "title_html": "5 个志愿到底怎么排才稳？<br>按 <span class=\"hl-green\">2冲 + 2稳 + 1保底</span> 锁定梯度",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "🧭 主流 8 校 2026/27 商科 / 经济 / CS 典型门槛与学费参照",
+          "body_html": "• <b>第 1–2 志愿（冲刺档 · 极吃笔试/首考）</b>：<br>◦ <b>Imperial（#2）/ LSE（#56）</b>：A*A*A*–A*AA（IB 37–40），学费 31.02万–37.80万/年，重 TMUA/ESAT<br>◦ <b>UCL（#9）</b>：经济/法律 A*AA、CS A*A*A（IB 38–40），学费 27.63万–40.58万/年<br>• <b>第 3–4 志愿（核心匹配档）</b>：<br>◦ <b>KCL（#31）/ 爱丁堡（#34）/ 华威（#74）</b>：A*AA–AAA（IB 35–40），学费 24.33万–33.46万/年<br>• <b>第 5 志愿（稳保底档 · 严控非伦敦 3 年预算）</b>：<br>◦ <b>曼大（#35）/ 布里斯托（#51）</b>：商管 AAB–AAA、经济/CS A*AA（IB 34–40），学费 24.33万–34.50万/年"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（最后提醒）：",
+          "body_html": "哪怕 5 个全拿，最终也只能选 <b>1 Firm + 1 Insurance</b>；一定要确保“第 5 志愿”成绩门槛比自己实考稳底低 1–2 档，别让 Insurance 形同虚设。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-07",
+      "top_left": "06 · 同分推演",
+      "top_mid": "",
+      "title_html": "同样预估 A*AA、预算 135 万：<br>两种排志愿方式，<span class=\"hl-green\">3 月放榜冰火两重天</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "🛑 家庭甲的做法（同为经济方向 · 依赖中文当第 3 科 + 未考 TMUA 全冲伦敦）",
+          "body_html": "甲同学数学 <b>A*</b>、高数 <b>A</b>、母语中文 <b>A</b>，没有报 12 月 TMUA，却一口气填了 <b>LSE + UCL + Imperial EFDS + KCL + 爱丁堡</b>，还顺手混填了一个 CS。<br>结果中文不被 4 校计入核心 3 科、缺 TMUA 且 PS 主题分裂，5 志愿几乎全军覆没，3 月只能进 <b>UCAS Extra</b> 每次单等 1 所普通专业。"
+        },
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 我给家庭乙的方案（同实考/预估 A*AA · 把中文作第 4 科 + 统一经济主线）",
+          "body_html": "乙同学把数学/经济/物理三门硬课拉稳，12-21 前抢好 <b>TMUA</b>，1 份 PS 专注量化经济主线，按 <b>2冲（UCL+华威经济）+ 2稳（KCL+曼大经济）+ 1保底（布里斯托经济/商管，最低可落 AAB–AAA）</b>：<br>即使伦敦总账超 135 万上限或最终大考掉 1 个 A，也有非伦敦 <b>104万–149万</b>档稳接 Firm/Insurance。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-08",
+      "top_left": "07 · 速查总表",
+      "top_mid": "",
+      "title_html": "UCAS 2027-01-13 交表前<br><span class=\"hl-yellow\">3 大高危坑</span> 与买方对照表",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "避坑维度",
+            "高危误区做法",
+            "2027 官方红线",
+            "买方实操对策"
+          ],
+          "rows": [
+            {
+              "tone": "red",
+              "cells": [
+                "中文与重考",
+                "中文顶核心3科<br>隐瞒重考冲UCL/KCL",
+                "LSE/UCL/IC/爱不认核心<br>UCL数经法&KCL法拒重考",
+                "中文仅作第4科<br>重考严避拒收专业"
+              ]
+            },
+            {
+              "tone": "amber",
+              "cells": [
+                "笔试与PS",
+                "等1月交表才看笔试<br>经济+商+CS混填",
+                "TMUA/ESAT <b>12-21</b>截约<br>LNAT <b>12-31</b> / 1份PS4千字",
+                "先抢12月笔试窗口<br>5志愿收拢1条专业线"
+              ]
+            },
+            {
+              "tone": "normal",
+              "cells": [
+                "账单与保底",
+                "旧账估100万读完<br>5志愿全填G5/伦敦",
+                "伦敦3年 <b>120–185万+</b><br>2027 PSW缩为 <b>18个月</b>",
+                "留1–2所非伦敦保底<br>按104–149万校核预算"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 大熙提醒（记住这三个关键日期）：",
+          "body_html": "<b>2026-12-21 18:00 GMT</b>（TMUA/ESAT 1月场预约截）→ <b>2026-12-31</b>（UCL/KCL/LSE LNAT 最晚完考）→ <b>2027-01-13 18:00 UK</b>（UCAS 平等考虑截止）→ <b>14 天内</b>仅此 1 次免费换校窗口。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-09",
+      "top_left": "08 · 决策边界",
+      "top_mid": "",
+      "kicker_html": "⚠️ 同样 A*AA 的国际班孩子，为什么有的 1 月拿到稳妥预录取组合，有的交完表两周才发现全踩雷？",
+      "title_html": "交表前必核的 <span class=\"hl-yellow\">3 个分叉变量</span><br>差一项条件，5 志愿排法全变",
+      "lead_html": "1. <b>重考记录与母语中文位置</b>：有核心科重考就直接避开 UCL 经济/数学/法律与 KCL 法律，中文只放在第 4 科位置。<br>2. <b>入学笔试与 1 份 PS 主线</b>：考了 TMUA/ESAT/LNAT 再把对应顶校放进冲刺档；5 个志愿用同一份 3 问 PS 讲透同 1 学科兴趣。<br>3. <b>3 年英格兰 vs 4 年爱丁堡现金流</b>：伦敦 3 年 <b>120.0万–185.3万+</b>，非伦敦 3 年 <b>97.8万–149.4万</b>，爱丁堡 4 年 <b>138.5万–191.2万</b>。",
+      "blocks": [
+        {
+          "type": "cta_box",
+          "prompt_html": "💬 你家孩子现在卡在 UCAS 哪一步？评论区打字母（5 秒对号入座）：",
+          "pill_text": "【A. 5志愿怎么2冲2稳1保底 / B. 不确定中文重考或笔试限制 / C. 纠结伦敦vs非伦敦爱丁堡账单】",
+          "examples": [
+            "📌 <b>处境 A</b>：「A-Level 预估 AAA，目标商科/经济，想挑1所稳妥非伦敦保底校」",
+            "📌 <b>处境 B</b>：「数学有过重考、报了中文，不知道 UCL/KCL/华威哪些还能报」",
+            "📌 <b>处境 C</b>：「家庭预算 120–140 万左右，纠结全填伦敦还是混排曼大/布大/爱丁堡」"
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "green",
+          "title_html": "💬 大熙备忘（同合集连看）：",
+          "body_html": "同合集《国际班/美高/IB/AP 升本规划》前篇已把《A-Level英港联申选校清单》（港大/港科/港中文 Non-JUPAS 截点与押金）算清；建议 ⭐ 收藏对照。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    }
+  ]
+}

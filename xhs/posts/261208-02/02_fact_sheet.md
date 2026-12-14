@@ -1,0 +1,39 @@
+# 02_fact_sheet.md — 261208-02
+
+- **核查员对话**：[daxi-intel-researcher](conversation://ea5d630f-8fab-4454-a5ac-42507026a773)
+- **核验日期**：2026-12-08
+
+## 声明表（主笔只能引用这里的数字）
+> 排名一律写作 `#N` 或 `=#N`；金额写原币 + 人民币折算 + 汇率。
+
+| 编号 | 声明 | 数值 | 来源 URL | 核验日期 |
+| :--- | :--- | :--- | :--- | :--- |
+| F01 | 2026年12月美元兑人民币参考汇率 | `1 USD = 6.66 CNY`（`2026-12-03` 复用基准）；`1 USD = 6.67 CNY`（`2026-12-07` Spark 报 `6.6664`，新核查 ED2 账单按 `6.67` 折算） | 复用 `facts_2026.md`（`FX-2026-12`）及编排器提供 Spark `2026-12-07` 报价 | 2026-12-07 |
+| F02 | 复用美本代表校 QS WUR 2026 排名（美国） | MIT `#1`、UCB `=#17`、JHU `#24`、Columbia `=#38`、UCLA `=#46`、NYU `=#55`、UCSD `#66`、UT Austin `#68`、UIUC `=#70`、Purdue `=#88`、BU `=#88`、UW-Madison `=#110`、UCD `=#114`、USC `=#146`、UCSB `=#179`、UCI `=#293` | QS WUR 2026（复用 `facts_2026.md` `QS-US`） | 2026-12-03 |
+| F03 | 复用美本代表校 U.S. News 2027 全美综合排名 | UCB `#20`、UCLA `#20`、USC `#27`、UCSD `#29`、NYU `=#31`、UCD `=#34`、UCI `=#34`、UIUC `=#34`、UW-Madison `=#34`、UCSB `#44`、Purdue `#55` | U.S. News 2027（复用 `facts_2026.md` `QS-US`） | 2026-12-03 |
+| F04 | 补全 ED2 代表校 QS WUR 2026 排名 | UChicago `#13`、WashU `#167`、Emory `#182`、Vanderbilt `#250`、Tufts `#334`（JHU `#24`、NYU `=#55`、BU `=#88` 见 F02） | https://www.topuniversities.com/ | 2026-12-08 |
+| F05 | 补全 ED2 代表校 U.S. News 2027 全美综合排名 | JHU `=#9`、UChicago `=#9`、Vanderbilt `=#16`、WashU `=#16`、Emory `=#23`、Tufts `=#31`、BU `=#34`（NYU `=#31` 见 F03） | https://www.usnews.com/best-colleges | 2026-12-08 |
+| F06 | NYU 2026–27 申请截止、标化、Mid-Year 与账单 | ED2 截止 `2027-01-01`（`2027-02-15` 放榜），RD 截止 `2027-01-05`；Test-Optional（延续至 2027–28 周期，支持 AP/IB 替代）；RD 强制提交 Mid-Year Report；COA 与 USC 并列 `$100,998–$103,162/年`（4 年 `269.1万–292.6万 CNY`，按 `1 USD = 6.66 CNY`，外部 IB/AP 学分上限 `32 学分`） | https://www.nyu.edu/ （账单复用 `facts_2026.md` `US-本科账单与门槛`） | 2026-12-08 |
+| F07 | UChicago 2026–27 ED2 截止、标化与官方 COA | ED2 截止 `2027-01-04`；Test-Optional / "No Harm"（提交仅在加分时纳入考量）；2026–27 COA `$98,301–$100,456/年`（含学费+杂费 `$73,266`、食宿 `$20,835`、间接费 `$4,200`；折合 `65.57万–67.00万 CNY/年`，基准 4 年约 `262.3万–268.0万 CNY`，按 `1 USD = 6.67 CNY`） | https://www.uchicago.edu/ | 2026-12-08 |
+| F08 | Johns Hopkins（JHU）2026–27 ED2 截止、标化与官方 COA | ED2 截止 `2027-01-02`；**Test-Required（强制提交 SAT 或 ACT）**；2026–27 COA 约 `$95,000/年`（含学费+杂费 `$68,670`、食宿 `$22,390`、间接费 `$3,940`；折合 `63.37万 CNY/年`，基准 4 年约 `253.5万 CNY`，按 `1 USD = 6.67 CNY`） | https://www.jhu.edu/ | 2026-12-08 |
+| F09 | Vanderbilt 2026–27 ED2 截止、标化与官方 COA | ED2 截止 `2027-01-01`；Test-Optional（最后一个可选周期，Fall 2029 起恢复强制标化）；2026–27 COA 约 `$99,994/年`（含学费+杂费 `$73,206`、食宿 `$23,690`、间接费 `$3,098`；直接账单 `$96,896`；折合 `66.70万 CNY/年`，基准 4 年约 `266.8万 CNY`，按 `1 USD = 6.67 CNY`） | https://www.vanderbilt.edu/ | 2026-12-08 |
+| F10 | WashU（圣路易斯华盛顿）2026–27 ED2 截止、标化与官方 COA | ED2 截止 `2027-01-04`；Test-Optional；2026–27 COA 约 `$102,260/年`（含学费+杂费 `$72,722`、食宿 `$24,272`、间接费 `$5,266`；折合 `68.21万 CNY/年`，基准 4 年约 `272.8万 CNY`，按 `1 USD = 6.67 CNY`） | https://washu.edu/ | 2026-12-08 |
+| F11 | Emory 2026–27 ED2 截止、标化与官方 COA | ED2 截止 `2027-01-01`；Test-Optional（延续覆盖 Fall 2027 入学）；2026–27 COA 约 `$97,660/年`（含学费+杂费 `$71,448`、食宿 `$22,406`、间接费 `$3,806`；直接账单约 `$93,128`；折合 `65.14万 CNY/年`，基准 4 年约 `260.6万 CNY`，按 `1 USD = 6.67 CNY`） | https://www.emory.edu/ | 2026-12-08 |
+| F12 | Boston University（BU）2026–27 ED2 截止、标化与官方 COA | ED2 截止 `2027-01-05`（`2027-02-08` 放榜）；Test-Optional（延续至 Fall 2028 及 Spring 2029）；2026–27 COA 约 `$98,419/年`（含学费+杂费 `$74,594`、食宿 `$20,740`、间接费 `$3,085`；折合 `65.65万 CNY/年`，基准 4 年约 `262.6万 CNY`，按 `1 USD = 6.67 CNY`） | https://www.bu.edu/ | 2026-12-08 |
+| F13 | Tufts 2026–27 ED2 截止、标化与 COA | ED2 截止 `2027-01-04`；Test-Optional；2026–27 官方完整 COA 明细本次**未能核实** | https://www.tufts.edu/ | 2026-12-08 |
+| F14 | ED1/EA/REA Defer 后 LOCI 与额外材料官方政策分类 | **允许 Portal 提交更新/LOCI**：Cornell（Portal "Optional Supplemental Materials" 传 LOCI，聚焦学院专业匹配）、UPenn（Portal 传简短实质更新，2 月中旬交 Mid-Year）、Columbia（Portal 传重大新成果）、NYU（Portal 传更新/意向）、Yale（REA 限传 **1 次**简洁 Portal 更新，禁多余推荐信）、Harvard（SCEA 仅在 Portal 传重大更新，2 月 1 日前交 Mid-Year）。**明确禁寄传统 LOCI / 仅限专用表单或完全拒收**：MIT（明确禁寄传统 LOCI，须填 1 月中下旬开放的 **FUN Form**）、Stanford（明确禁寄传统开放式 LOCI，须填 Portal **Stanford Deferral Form**）、Georgia Tech（明确 **LOCI 不予审阅**，须填 **Deferred Supplemental Form / DSF**）、UT Austin（明确 **LOCI 与额外推荐信一律不接收不审阅**） | https://admissions.cornell.edu/ / https://mitadmissions.org/ / https://admission.gatech.edu/ | 2026-12-08 |
+| F15 | 1/1–1/15 美本公立代表校 RD 截止、Mid-Year、标化与 4 年总账 | **UC 系统**：Fall 申请 `11/30` 已截止、**无 1 月 RD 通道**，全系统 Test-Blind，2026–27 NRST `$39,270` + 基础学费 `$16,974`，6 所主力 COA `$83,931–$94,674/年`（4 年 `223.6万–252.2万 CNY`，`1 USD = 6.66 CNY`）；**UIUC**：RD `2027-01-05`（材料 `2027-01-11`），Test-Optional，常规 RD 默认不强制 Mid-Year（仅 Portal 点名时补交），COA `$62,146–$72,976/年`（4 年 `165.6万–194.4万 CNY`）；**Purdue**：RD `2027-01-15`，**Test-Required（强制提交 SAT/ACT/CLT，仅极端不可考情形申豁免）**，以自报成绩为主（Defer 或补查再交 Mid-Year），基础学费冻涨 `$28,794`（26–27 理工商新生差额 `+$2,000/年`），COA `$45,000–$55,000/年`（4 年 `119.9万–146.5万 CNY`）；**UW-Madison**：RD `2027-01-15`，Test-Optional（延续至 2027–28），EA Defer 转 RD 强制 Mid-Year（常规 RD 随高中报告补交），COA `$65,120–$68,000/年`（4 年 `173.5万–189万 CNY`） | https://admissions.illinois.edu/ / https://admissions.purdue.edu/ / https://admissions.wisc.edu/ （账单复用 `facts_2026.md` `US-本科账单与门槛`） | 2026-12-08 |
+| F16 | USC 2026–27 RD 截止、Mid-Year、标化与 4 年总账 | RD 常规截止 `2027-01-10`（注：表演艺术/戏剧/音乐等需试镜/作品集专业已于 `2026-12-01` 截止）；Test-Optional（Fall 2027 不交不扣分）；**强制要求 Mid-Year Report**；COA 与 NYU 并列 `$100,998–$103,162/年`（4 年 `269.1万–292.6万 CNY`，`1 USD = 6.66 CNY`，外部 IB/AP 学分上限 `32 学分`） | https://admission.usc.edu/ （账单复用 `facts_2026.md` `US-本科账单与门槛`） | 2026-12-08 |
+| F17 | 复用美本毕业后 F-1 OPT / STEM OPT 与 CPT 规则 | 常规 Post-Completion OPT `12 个月`（累计失业 `≤90 天`）；DHS STEM 名单专业可申 `+24 个月` 延期（合计 `36 个月`，总失业 `≤150 天`，雇主须入驻 E-Verify 并签 Form I-983）；校外 CPT 须全日制读满 1 个完整学年（约 9 个月） | 复用 `facts_2026.md` `US-OPT` | 2026-12-03 |
+
+## 暗坑与劝退画像
+| 路径 | 隐藏暗坑 | ⚠️劝退谁 |
+| :--- | :--- | :--- |
+| **路径 1：ED1 Defer 后补救与 LOCI** | ① 放榜第二天立刻发空洞“表忠心长信”，此时 12 年级上学期 Mid-Year 成绩与新奖项均未出炉，白白消耗审核关注度；② 无视学校专用机制直接群发邮件或寄传统 LOCI——MIT 必须等 1 月中下旬用 **FUN Form**，Stanford 须填 **Stanford Deferral Form**，Georgia Tech 明确 **LOCI 不予审阅**（须填 DSF），UT Austin 一律拒收额外材料；③ Yale 限提交 1 次简洁更新，重复刷屏反成减分项。 | ⚠️ 12 年级上学期成绩下滑（掉出 A 档）、没有任何新奖项/科研/活动增量只想靠抒情文书表忠心、或给明确拒收额外材料的院校狂发邮件的申请者。 |
+| **路径 2：ED2 绑定突围（1/1–1/5）** | ① 绑定协议（Binding）：一旦录取必须无条件撤回所有 RD/EA（含公立校），彻底丧失多校奖学金议价权；② 隐形标化陷阱：JHU（`1/2` 截）虽开 ED2 但已恢复 **Test-Required（强制 SAT/ACT）**，非全额预算家庭或无高分标化容易踩空；③ 账单硬门槛：主流前 35 私立 ED2 校 2026–27 官方 COA 普遍达 `$95,000–$103,162/年`，叠加每年约 3%–4% 涨幅，4 年实操总账普遍在 `253.5万–292.6万 CNY`（对国际生奖学金极有限，部分院校对国际生 Need-Aware）。 | ⚠️ 预算低于 `240万 CNY` 指望靠前 35 私立拿大额奖学金、心有不甘还想赌 3 月底名校 RD、或手头没有合格 SAT/ACT 却盲目冲 JHU ED2 的家庭。 |
+| **路径 3：1/1–1/15 RD 梯度重排与公立兜底** | ① 错算时间窗口：UC 系统已于 `11/30` 截止且**无 1 月 RD**，USC 表演艺术/音乐/戏剧等试镜专业已于 `2026-12-01` 截止；② 漏看标化硬要求：Purdue（`1/15` 截）**强制要求 SAT/ACT/CLT**，无标化盲投直接材料不全；③ Mid-Year 隐形门槛：NYU（`1/5`）、USC（`1/10`）、UW-Madison（EA Defer 转 RD）均强依赖 12 年级上学期成绩单；④ 未按专业匹配成本，4 年公立总账从 Purdue `119.9万–146.5万` 到 UIUC/UW-Madison `165.6万–194.4万` 跨度极大，拿同一套 ED1 顶校文书不改校名与匹配逻辑海投 15 所极易全军覆没。 | ⚠️ 无 SAT/ACT 硬投 Purdue、拿 ED1 同一套“Why School”模板不改校名海投 15+ 所 RD、或把已经截止的 UC 当成 1 月 RD 保底的家庭。 |
+
+## 与 knowledge/facts_2026.md 的差异
+- **汇率微调（未超 14 天 TTL，仅作增量同步说明）**：`facts_2026.md`（`FX-2026-12` / `US-本科账单与门槛`，`2026-12-03` 核验）使用 `1 USD = 6.66 CNY`；`2026-12-07` Spark 报 `1 USD = 6.6664 CNY`（可按 `6.67` 折算，涨幅约 `+0.15%`）。本表复用既有公立/NYU/USC 账单保留 `2026-12-03` 原值（`6.66`），新增 ED2 私立校（UChicago/JHU/Vanderbilt/WashU/Emory/BU）按 `6.67` 折算；建议编排器后续统一刷新 `FX-2026-12` 美元锚点至 `6.67`（或维持 `6.66`/`6.67` 标注）。
+- **新增美本前 50 排名与 ED2 数据（建议增量补入 `QS-US` 与 `US-本科账单与门槛`）**：`facts_2026.md` 原缺失 UChicago（QS `#13` / U.S. News `#9`）、WashU（`#167` / `=#16`）、Emory（`#182` / `=#23`）、Vanderbilt（`#250` / `=#16`）、Tufts（`#334` / `=#31`）以及 JHU（`=#9`）、BU（`=#34`）的 U.S. News 2027 排名与 2026–27 官方 ED2 截止/标化/COA，本次已核实补全（仅 Tufts 官方完整 COA 明细未能核实）。
+- **新增 ED1 Defer LOCI 政策与 1/1–1/15 RD Mid-Year 规则**：建议作为美本本科增量条款补入 `facts_2026.md`（含 MIT FUN Form / Stanford Deferral Form / Georgia Tech DSF / UT Austin 拒收额外材料，及 USC 常规 RD `1/10` vs 试镜专业 `12/01` 区分）。

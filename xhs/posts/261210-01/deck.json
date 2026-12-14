@@ -1,0 +1,285 @@
+{
+  "post_id": "261210-01",
+  "track": "masters",
+  "template": {
+    "master_style": "custom",
+    "cover_mode": "text",
+    "cover_variant": "B3_tier_ladder",
+    "bg_texture": "ruled_paper",
+    "palette": "dossier_espresso",
+    "card_style": "soft_white",
+    "typo_style": "sans_marker",
+    "chrome_style": "ios_memo",
+    "chrome_density": "minimal",
+    "body_style": "apple_notes",
+    "typo": {
+      "title_px": 48,
+      "body_px": 24,
+      "spacing_scale": 1.04,
+      "table_px": 21
+    },
+    "preset_id": "masters_B_quote_oat"
+  },
+  "cover": {
+    "has_cover": true,
+    "has_image": false,
+    "bg_mode": "bg_color",
+    "color_layout": "quote_left",
+    "bg_color_key": "warm_oat",
+    "underline_key": "coral_orange",
+    "font_key": "sans_heavy",
+    "topic_lines": [
+      "12.02 立法会刚官宣",
+      "花 <span class=\"hl-1\">25万–55万</span> 读港硕",
+      "算清 <span class=\"hl-2\">IANG续签</span> 再决定"
+    ],
+    "sub_verdict": "24个月免雇主初签稳了 ≠ 续签随便过：严查学位匹配与纳税，这3类人我直接劝退",
+    "masthead": {
+      "badge": "2027港硕留港算账",
+      "column": "大熙教育 · 本申硕专栏",
+      "right_meta": ""
+    },
+    "title_lines": [
+      "港硕毕业留港",
+      "IANG 续签真相",
+      "与 2027 真实总账"
+    ],
+    "verdict": {
+      "one_liner_html": "2025年仍有约700宗IANG续签未批！先分清“24个月好拿”和“3+3续签难”，再掏25–55万读1年。"
+    },
+    "footer": {
+      "left": "大熙教育 · 本申硕专栏",
+      "right": "右滑看全账单 →"
+    },
+    "typo": {
+      "scale": 1,
+      "line_height": null,
+      "letter_spacing": 0.01
+    }
+  },
+  "slides": [
+    {
+      "id": "xhs-02",
+      "top_left": "01 · 认知纠偏",
+      "top_mid": "",
+      "title_html": "先拆 12 月港府新信号：<br><span class=\"hl-green\">24 个月初申稳了</span> ≠ <span class=\"hl-yellow\">续签松了</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "💬 我这周听得最多的一句误解：“听说港府说不改 IANG，那留港岂不是稳稳躺拿永居？”",
+          "body_html": "<b>2026-12-02</b> 港府书面答复立法会确实明确：应届港硕的 <b>24 个月</b>无雇主初申条件暂不收紧、也不缩短逗留期限。但同一份官方数据里还藏着另一句关键数字——2025 年 IANG 续签申请近 <b>12,300 宗</b>，批核约 <b>11,600 宗</b>，仍有约 <b>700 宗</b>卡住未过。<br>说句实在话，初申 2 年本来就是给你找工作的缓冲期；真正决定你能不能走完 <b>6 年</b>续签拿到 7 年 PR 的，是续签时严查的<b>岗位学位匹配度、真实雇佣与纳税/MPF 记录</b>。"
+        },
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 先锁死本帖实算口径（2026-12-10 汇率：1 HKD = 0.85 CNY）",
+          "body_html": "港八大授课型硕士（TPg）通常不提供校内宿位，必须全额校外租房；下文统一按 <b>1 HKD = 0.85 CNY</b> 及 <b>12 个月校外合租至中等独居生活费（10.71万–15.30万 CNY）</b>计入真实总账。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-03",
+      "top_left": "02 · 港前三算账",
+      "top_mid": "",
+      "title_html": "路径 1：港前三（HKU/CUHK/UST）<br>非商 <span class=\"hl-green\">28–47万</span> vs 商科 <span class=\"hl-yellow\">41–55万</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🏛️ 26/27–27/28 港前三（#11/#32/#44）学费与 1 年含租房总账",
+          "body_html": "• <b>普通非纯商（人文/社科/部分理工）</b>：<br>◦ <b>学费区间</b>：<b>HK$198,000–260,000</b>（<b>16.83万–22.10万 CNY</b>）<br>◦ <b>1 年总账</b>：连校外合租/中等生活费约 <b>27.54万–37.40万 CNY</b><br>• <b>热门理工 CS / AI 与商科热门（27/28 续涨）</b>：<br>◦ <b>CS / AI 代表</b>：HKU CS <b>28.46万</b>（AI <b>31.88万</b>），CUHK CS 27/28 涨至 <b>25.50万</b>，总账 <b>33.15万–47.18万</b><br>◦ <b>商科热门</b>：HKU/CUHK/UST 金融、BA、会计多落 <b>30.60万–39.27万</b>，总账 <b>41.31万–54.57万</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "港前三 Offer 常限 <b>2 周内</b>缴清不可退押金；而且 1 年硕士仅抵 7 年永居第 1 年，后续还要在港工作 6 年。UGC 统计香港学士均薪约 <b>2.38万/月</b>（JIJIS 中位 <b>1.70万/月</b>），高价商科靠首年打工很难立刻回本。<br>⚠️ <b>劝退</b>：借钱凑 <b>45万–55万</b> 冲高溢价水硕、既无粤语/流利英文职场面试力又指望“靠名校光环躺拿高薪”的同学。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-04",
+      "top_left": "03 · 中坚与后三",
+      "top_mid": "",
+      "title_html": "路径 2：中坚（PolyU/CityU）与后三<br><span class=\"hl-yellow\">25万–51万</span> 差出一倍，别看错价",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "amber",
+          "badge": "🎓 26/27–27/28 港前五中坚与后三学费及 1 年总账（同享 24 个月 IANG）",
+          "body_html": "• <b>港前五中坚（PolyU #54 / CityUHK #63）</b>：<br>◦ <b>PolyU 主流</b>：学费 <b>18.70万–30.60万</b>（IT <b>24.23万</b>），含生活费总账 <b>29.41万–45.90万 CNY</b><br>◦ <b>CityUHK 热门</b>：30 学分商管/工程约 <b>33.15万–35.70万</b>，1 年总账冲至 <b>43.86万–51.00万</b><br>• <b>港后三（HKBU #244 / EdUHK #530 / Lingnan #701档）</b>：<br>◦ <b>学费区间</b>：主流 <b>10.20万–21.25万+</b>（27/28 EdUHK 科管、Lingnan AI 均已涨至 <b>17.00万+</b>）<br>◦ <b>1 年总账</b>：主流 <b>25.16万–36.55万 CNY</b>（教育/社科/应用科技留港实操友好）"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "千万别默认“学校排名靠后就一定便宜”——CityU 热门学分制硕士总账已反超不少港前三普通专业；同时后三新兴 AI/科技专业 27/28 学费也已跨过 20 万港币线。<br>⚠️ <b>劝退</b>：把后三当成“花 25 万就能白嫖香港永居”、连续签的岗位匹配与本地语言要求都不核对就盲申的人。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-05",
+      "top_left": "04 · IANG三红线",
+      "top_mid": "",
+      "title_html": "路径 3：从 IANG 到 7 年永居<br>入境处死守的 <span class=\"hl-yellow\">3 条续签红线</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🪪 入境处（immd.gov.hk）IANG 申请与 2+3+3 续签硬门槛",
+          "body_html": "• <b>红线 1：6 个月无雇主窗口期</b>：<br>◦ <b>应届生初申</b>：毕业日起 <b>6 个月内</b>递交免先找雇主，直批 <b>24 个月</b><br>◦ <b>回港生（超 6 个月）</b>：须先拿到合规香港雇主聘书才能申请<br>• <b>红线 2：续签（2+3+3）严查真实受雇或自雇</b>：<br>◦ <b>受雇核查</b>：岗位须<b>通常由学位持有人担任</b>、薪酬达市场水平，查合约、评税通知书与 <b>MPF</b><br>◦ <b>自雇核查</b>：须交商业登记、<b>经审计财报</b>、业务合约、办公租约与雇员 MPF（高薪人才年入息 <b>170万 CNY</b> 起批 6 年）"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "续签不是自动给满 3 年，会按你的雇佣合约期和公司真实流水批；“找中介买空壳挂靠发假薪、或交了保单就以为能续”一旦被入境处抽查直接拒签甚至涉刑责。<br>⚠️ <b>劝退</b>：指望读完 1 年就回内地远程上班、靠挂靠混够 <b>6 年</b>续签去拿 7 年 PR 的投机家庭。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-06",
+      "top_left": "05 · 本地就业账",
+      "top_mid": "",
+      "title_html": "留港到底值不值？<br>对照 <span class=\"hl-green\">香港起薪</span> 与 <span class=\"hl-yellow\">租房成本</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "💵 官方起薪参照与 12 个月留港硬开支（1 HKD = 0.85 CNY）",
+          "body_html": "• <b>香港应届生真实起薪基准（UGC & JIJIS 口径）</b>：<br>◦ <b>UGC 全日制学士均值</b>：约 <b>2.38万 CNY/月</b>（医护 3.66万+、教育 <b>2.55万–2.64万</b>、商/社/理 <b>1.87万–2.13万</b>）<br>◦ <b>JIJIS 八大联招中位</b>：约 <b>1.70万 CNY/月</b>（硕士全港统一官方均值未单列，实际视过往履历浮动）<br>• <b>首年留港硬支出提醒</b>：<br>◦ <b>租房大头</b>：合租单间 <b>5,525–6,800 CNY/月</b>，独立 Studio <b>8,500–14,025+ CNY/月</b><br>◦ <b>算平心理账</b>：留港前期靠本地应届薪资很难一年回本，核心价值在长期职场跳板与 7 年 PR 累计"
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 顾问给 2027 申港硕的 2 句实话：",
+          "body_html": "能吃得住本地 <b>紧缺行业</b>（工程/IT/教育/金融合规）或本身有 1–3 年国内工作经验再申港硕，起薪和续签稳得多；纯零经验应届转泛商科，务必做好“前两年租房紧巴巴+高强度投简历”的心理准备。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-07",
+      "top_left": "06 · 同分推演",
+      "top_mid": "",
+      "title_html": "同为双非均分 82：<br>同样想拿香港身份，为什么甲稳过、乙卡死？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 我力挺学生甲的方案（工科/教育背景均分 82 · 预算 32 万 · 踏实留港工作）",
+          "body_html": "甲同学有明确职业路线、预算 <b>32 万</b>不借债，目标是毕业用 <b>24 个月 IANG</b> 在香港稳稳扎根。我建议她避开动辄 45–55 万的高溢价泛商科，主申 <b>PolyU（#54）工程/IT</b> 或 <b>EdUHK（#530）/HKBU（#244）</b>教育与实用技术项目（总账约 <b>25.2万–36.6万</b>）。<br>毕业后拿本地紧缺岗位全职合约、老实交税与 MPF，既有香港职场经验保底，又稳步把 <b>1+6 年</b>永居长跑跑通。"
+        },
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "🛑 我劝退学生乙的方案（同均分 82 · 凑 45 万冲泛商科 · 想毕业回内地挂靠续签）",
+          "body_html": "乙同学把家里 <b>45 万</b>全压进港校高学费泛商科（单学费就接近 34–39 万），既不想练粤语和英语商业面试、也没打算长期住香港，心里盘算的是“先拿 24 个月 IANG 回内地工作，后面找人代交强积金混够 7 年”。<br>我当场按下止损：这种算盘不仅 <b>1 年花光 45 万</b>拿不到本地溢价，到第 2 年续签审核 MPF 与居住重心时大概率直接断签，人财两空。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-08",
+      "top_left": "07 · 速查总表",
+      "top_mid": "",
+      "title_html": "港八大硕士 <span class=\"hl-yellow\">4 档预算</span> 总账<br>学费 · 1年全包 · IANG续签对照表",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "港校梯队与方向",
+            "1年全包总账 (CNY)",
+            "IANG与押金红线",
+            "买方结论"
+          ],
+          "rows": [
+            {
+              "tone": "green",
+              "cells": [
+                "港前三普通非商<br>(#11/#32/#44)",
+                "<b>27.54万–37.40万</b><br>(学费16.8–22.1万)",
+                "初申24月免雇主<br>押金约2周内不可退",
+                "✅ 有明确技能路线<br>名校+预算最平衡"
+              ]
+            },
+            {
+              "tone": "normal",
+              "cells": [
+                "港前三理工 CS/AI<br>(HKU/CUHK/UST)",
+                "<b>33.15万–47.18万</b><br>(CUHK CS 27涨至25.5万)",
+                "续签查学位匹配<br>工程/IT本地好找工",
+                "✅ 刷题+英语过关<br>留港最稳主力档"
+              ]
+            },
+            {
+              "tone": "amber",
+              "cells": [
+                "港前三商科 & CityU热门",
+                "<b>41.31万–54.57万+</b><br>(CityU热门43.9–51.0万)",
+                "高溢价须高强度求职<br>别混过24月缓冲期",
+                "⚠️ 仅建议无债家庭<br>且有强实习/粤英基础"
+              ]
+            },
+            {
+              "tone": "alt",
+              "cells": [
+                "PolyU常规 & 后三<br>(#54/#244/#530/#701)",
+                "<b>25.16万–36.55万</b><br>(PolyU主流29.4–45.9万)",
+                "同享24月IANG<br>均须真实纳税+MPF",
+                "✅ 预算控30万级<br>严禁买壳挂靠"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 汇率与口径注记（1 HKD = 0.85 CNY）：",
+          "body_html": "上表含 12 个月校外合租/中等生活费（<b>10.71万–15.30万</b>）；若选港岛独立 Studio（年租及生活可达 <b>22.44万+</b>）总账再上浮约 7 万；高薪人才年入息达 <b>170万 CNY</b> 可直接续签 <b>6 年</b>。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-09",
+      "top_left": "08 · 决策边界",
+      "top_mid": "",
+      "kicker_html": "⚠️ 同样花 30–50 万去读 1 年港硕，为什么有人顺手留港冲永居，有人 2 年后被迫离港？",
+      "title_html": "决定港硕值不值的 <span class=\"hl-yellow\">3 个分叉口</span><br>差一项条件，直接换路线",
+      "lead_html": "1. <b>行业是否贴合香港本地刚需</b>：IT/工程/教育/金融合规容易满足“学位匹配且达市场薪资”，纯泛人文商科零经验留港竞争极其激烈。<br>2. <b>粤语与英语职场通关度</b>：能流利切换两文三语（尤其粤语+英文）面试，拿到合规本地 Offer 的概率翻倍。<br>3. <b>6 年连续通常居住的真实意愿</b>：1 年港硕只是入场券，后 6 年是否真打算在香港工作纳税并维持生活重心，直接决定能否拿到 PR。",
+      "blocks": [
+        {
+          "type": "cta_box",
+          "prompt_html": "💬 你计划申港硕留港吗？评论区直接打字母（5 秒对号入座）：",
+          "pill_text": "【A. 冲港前三怕学费太贵 / B. 看中PolyU/后三稳留港 / C. 想拿7年PR怕续签卡壳】",
+          "examples": [
+            "📌 <b>处境 A</b>：「双非/211 均分83，想冲港前三非商或CS，纠结 35–47 万预算值不值」",
+            "📌 <b>处境 B</b>：「预算 30 万上下，想选 PolyU/HKBU/EdUHK 实用方向拿 IANG 找本地工作」",
+            "📌 <b>处境 C</b>：「有工作经验想靠 1 年港硕衔接身份，不确定续签和居住时间怎么卡」"
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "green",
+          "title_html": "💬 大熙备忘（同合集连看）：",
+          "body_html": "同合集前篇已拆过《双非78-83申香港好录清单》（含八大六级免雅思与均分门槛），建议 ⭐ 收藏两篇连看对照。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    }
+  ]
+}

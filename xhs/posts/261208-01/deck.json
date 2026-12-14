@@ -1,0 +1,285 @@
+{
+  "post_id": "261208-01",
+  "track": "masters",
+  "template": {
+    "master_style": "custom",
+    "cover_mode": "text",
+    "cover_variant": "B1_swiss_duel",
+    "bg_texture": "ruled_paper",
+    "palette": "notes_gold",
+    "card_style": "soft_white",
+    "typo_style": "sans_marker",
+    "chrome_style": "ios_memo",
+    "chrome_density": "minimal",
+    "body_style": "apple_notes",
+    "typo": {
+      "title_px": 50,
+      "body_px": 25,
+      "spacing_scale": 1.08,
+      "table_px": 21
+    },
+    "preset_id": "masters_B_editorial_ivory"
+  },
+  "cover": {
+    "has_cover": true,
+    "has_image": false,
+    "bg_mode": "bg_color",
+    "color_layout": "editorial_frame",
+    "bg_color_key": "ivory_paper",
+    "underline_key": "marker_yellow",
+    "font_key": "serif_editorial",
+    "topic_lines": [
+      "11.23新西兰工签新政",
+      "Level 7 GD <span class=\"hl-1\">1年PSWV</span> 回归",
+      "与奥大硕士 <span class=\"hl-2\">6分制总账</span> 对照"
+    ],
+    "sub_verdict": "双非72–82必看：19.5万读GD vs 24.1–42.9万读Level 9硕士，工签/配偶/绿卡全拆清",
+    "masthead": {
+      "badge": "11.23新政实操清单",
+      "column": "大熙教育 · 本申硕专栏",
+      "right_meta": ""
+    },
+    "title_lines": [
+      "新西兰GD与硕士",
+      "11.23工签新政",
+      "账单与门槛清单"
+    ],
+    "verdict": {
+      "one_liner_html": "别被“读24周就发工签”带偏！GD 1年签与短期 6个月签各有暗坑，先算清配偶权与6分制差再定。"
+    },
+    "footer": {
+      "left": "大熙教育 · 本申硕专栏",
+      "right": "右滑看完整拆解 →"
+    },
+    "typo": {
+      "scale": 1,
+      "line_height": null,
+      "letter_spacing": 0.01
+    }
+  },
+  "slides": [
+    {
+      "id": "xhs-02",
+      "top_left": "01 · 认知纠偏",
+      "top_mid": "",
+      "title_html": "11.23 新政别听偏：<br>GD 能拿 <span class=\"hl-yellow\">1年工签</span>，但别当 <span class=\"hl-green\">万能捷径</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "💬 我最近劝住最多的一句话：“随便读个半年/1年课程就能稳留新西兰”",
+          "body_html": "自 <b>2026-11-23</b> 新西兰移民局（INZ）正式上线新政后，网上一边还在传“非绿名单 GD 一律没工签”的旧黄历，另一边又有人把新增的 <b>6 个月短期毕业生工签</b>吹成零门槛拿身份。<br>说句大实话：新政确实给有本科学位、预算压在 <b>20–28 万</b>的同学重新打开了 1 年开放工签窗口，但把配偶工签、6 分制学历分和雇主担保全放进一张表里，差距立刻就拉开了。"
+        },
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 先锚定 2026-12-07 实算账本（1 NZD = 3.60 CNY）",
+          "body_html": "新西兰学签法定年生活费证明为 <b>NZD 20,000/年（7.20万 CNY）</b>，工签递交须有至少 <b>NZD 5,000（1.80万 CNY）</b>资金证明，且合资格全日制学生学期内合法兼职已放宽至 <b>25 小时/周</b>。<br>下面把 Level 7 GD、6 个月短期工签、120 学分与 180 学分硕士四条路径一页一页摊开。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-03",
+      "top_left": "02 · Level7 GD",
+      "top_mid": "",
+      "title_html": "路径 1：Level 7 GD（1 年）<br><span class=\"hl-yellow\">19.5–28.1 万</span> 换 <span class=\"hl-green\">1 年 PSWV</span> 开放工签",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🎓 11.23 新政资格与 6 校 2026/27 参考总账（含 NZD 20,000 生活费）",
+          "body_html": "• <b>1 年 PSWV 硬门槛（缺一不可）</b>：<br>◦ <b>前置学位</b>：必须已持受认可学士学位（海内外均可，不限毕业年限）<br>◦ <b>学制红线</b>：全日制读满课程全部标准时长，<b>严禁转学分或 RPL 缩短</b><br>• <b>主力院校 1 年参考总账（1 NZD = 3.60 CNY）</b>：<br>◦ <b>坎特伯雷（#261）</b>：1 年总账 <b>19.48万–20.27万+</b>（文/商科，雅思 6.0–6.5）<br>◦ <b>维多利亚（=#240）/ 奥塔哥（=#197）</b>：1 年总账 <b>20.70万–25.56万+</b><br>◦ <b>梅西（=#230）/ AUT</b>：1 年总账 <b>21.24万–24.14万+</b>（AUT 认可单科重考）<br>◦ <b>奥克兰大学（#65）</b>：1 年总账 <b>22.32万–28.08万+</b>（主流雅思 6.5/6.0）"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "Level 7 GD 非绿名单专业在读期间<b>不自动担保配偶开放工签</b>，且一生只批 <b>1 次</b> PSWV；部分学院 GD 总账已逼近奥大 120 学分硕士。<br>⚠️ <b>劝退</b>：没有前置本科学位者、需要带配偶同行拿陪读工签者、以及指望读 1 年 GD 就直接凑够 6 分制拿永居的同学。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-04",
+      "top_left": "03 · 6个月短期签",
+      "top_mid": "",
+      "title_html": "路径 2：6 个月短期毕业生工签<br>读满 <span class=\"hl-yellow\">≥24 周</span> 就能申，但 <span class=\"hl-green\">限制极死</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "amber",
+          "badge": "⏳ Short-Term Graduate Work Visa（2026-11-23 新增）",
+          "body_html": "• <b>适用人群与递交门槛</b>：<br>◦ <b>核心对象</b>：完成合资格 NZQCF Level 5–7 课程但不符标准 PSWV 者（含无本科学位读完 GD 者）<br>◦ <b>课时与时限</b>：须全日制读满 <b>≥24 周</b>（不含语言/预科），学签到期后 <b>3 个月内</b>线上递交<br>◦ <b>资金门槛</b>：须提供至少 <b>NZD 5,000（约 1.80万 CNY）</b>生活资金证明<br>• <b>签证权限与后续出路</b>：<br>◦ <b>6 个月开放工签</b>：允许合法受雇找工作，并可后续衔接转申认证雇主工签（AEWV）"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "这张签<b>一生仅一次、不可续签、严禁自雇或开公司</b>，且<b>完全不可担保配偶工签或子女受养人学生签</b>；6 个月内跑完投递、面试到认证雇主转签，容错率极低。<br>⚠️ <b>劝退</b>：英语口语弱且无本地行业人脉指望靠 6 个月从零找担保者、带配偶子女陪读家庭、或曾持过 PSWV 的同学。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-05",
+      "top_left": "04 · Level9 硕士",
+      "top_mid": "",
+      "title_html": "路径 3：奥大（#65）授课硕<br><span class=\"hl-yellow\">120学分 24.1万+</span> vs <span class=\"hl-green\">180学分 36.1万+</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🏛️ Level 9 硕士双通道账单与门槛（1 NZD = 3.60 CNY）",
+          "body_html": "• <b>120-pt 本专业 1 年制硕士</b>：<br>◦ <b>总账明细</b>：学费+SSF <b>16.90万–21.38万+</b>，含生活费 1 年总账 <b>24.10万–28.58万+</b><br>◦ <b>硬门槛</b>：严格限本科同源专业，GPE 5.0 卡陆本清单内 <b>78.4%</b> / 清单外 <b>81.7%</b>，雅思 6.5(6.0)<br>• <b>180-pt 跨专业 1.5 年制硕士</b>：<br>◦ <b>总账明细</b>：学费+SSF <b>25.34万–32.07万+</b>，含 1.5 年生活费总账 <b>36.14万–42.87万+</b><br>◦ <b>核心优势</b>：支持跨专业申请，读满 <b>≥30 周</b>即享 <b>3 年 PSWV</b> 开放工签"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "180 学分比 120 学分硬生生多出 <b>12万–14万+ CNY</b>；但 120 学分一年读完同时抢实习和认证雇主 offer，时间非常紧。<br>⚠️ <b>劝退</b>：预算死卡 25 万以内硬冲 180 学分者、均分低于 78.4%（清单外低于 81.7%）却只报奥大者，以及本专业对口却被多推荐读 1.5 年的同学。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-06",
+      "top_left": "05 · 身份与配偶",
+      "top_mid": "",
+      "title_html": "GD 和硕士的 <span class=\"hl-yellow\">真正分水岭</span>：<br>配偶开放工签 + <span class=\"hl-green\">6 分制</span> 直接差 2 年",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "amber",
+          "badge": "🧭 为什么同一张预算表，有人选 GD、有人咬牙上硕士？",
+          "body_html": "• <b>配偶开放工签权限</b>：<br>◦ <b>Level 9 硕士</b>：在读期间即可自动担保配偶申请开放工签，实现一人读书一人全职打工<br>◦ <b>Level 7 GD / 6个月签</b>：非绿名单 GD 不自动带配偶开放工签；6 个月短期签严禁担保配偶与子女<br>• <b>6 分制技术移民（SMC）学历分</b>：<br>◦ <b>Level 9 硕士（≥30周）</b>：直接拿满 <b>6 分</b>学历分，手握认证雇主全职（≥30小时/周）技能 offer 即可递交<br>◦ <b>Level 7 GD</b>：<b>无单独学历分</b>！凭境外学士仅计 <b>4 分</b>，须先转 AEWV 攒满 <b>2 年</b>本地技能工作经验"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "哪怕拿满 6 分学历分，SMC 仍硬性绑定<b>认证雇主全职（≥30小时/周）永久或 ≥12 个月技能工作 offer</b>，并不是毕业自动发永居。<br>⚠️ <b>劝退</b>：把“硕士 6 分”理解成“不用找工作就能拿绿卡”，或者以为 1 年 GD 的 1 年工签刚好够攒 SMC 本地经验的同学。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-07",
+      "top_left": "06 · 同分推演",
+      "top_mid": "",
+      "title_html": "同样双非均分 78、雅思 6.5：<br>预算差 14 万，甲乙 <span class=\"hl-green\">怎么选最划算</span>？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 我给学生甲的方案（双非78 · 预算22万 · 单身有3年工作经验）",
+          "body_html": "甲同学本科已毕业拿学位、单身、预算卡死在 <b>22 万</b>以内，不想找家里大额负债，只想趁 11.23 新政先去新西兰落脚找技术工作。<br>我让他避开奥大高学费专业，锁定 <b>坎特伯雷（#261）或维多利亚（=#240）Level 7 GD</b>（1 年总账 <b>19.5万–25.0万</b>），用学士学位保住 <b>1 年 PSWV</b>，入学起就按每周 <b>25 小时</b>兼职攒本地履历并提前冲刺认证雇主转 AEWV。"
+        },
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🧭 我给学生乙的方案（同双非78 · 预算36万 · 跨专业+带配偶）",
+          "body_html": "乙同学同样 78 分，但打算跨专业读商科/IT、家里已婚需要配偶同行打工贴补生活费，且想避开 GD 漫长的 2 年本地工作攒分期。<br>我帮他直接放弃 GD，选 <b>奥大（#65）180 学分 1.5 年制或同档 Level 9 跨专业硕士</b>（36.1 万起，清单内 78.4% 压线冲奥大、清单外配同档公立保底）：在读即激活配偶开放工签，毕业稳拿 <b>3 年 PSWV</b> 并直接拿满 SMC <b>6 分</b>学历分。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-08",
+      "top_left": "07 · 速查总表",
+      "top_mid": "",
+      "title_html": "新西兰 11.23 工签新政 <span class=\"hl-yellow\">四条路径</span><br>总账 · 工签 · 绿卡一图对照",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "路径方案",
+            "门槛与1年+总账",
+            "工签与配偶权",
+            "SMC 6分制与建议"
+          ],
+          "rows": [
+            {
+              "tone": "red",
+              "cells": [
+                "6个月短期签（Level 5–7）",
+                "读满 <b>≥24周</b><br>约 <b>10–18万</b> 起",
+                "<b>6个月</b>（一生1次）<br>禁自雇/无配偶签",
+                "极短窗口转AEWV<br>⚠️ 无资源别硬赌"
+              ]
+            },
+            {
+              "tone": "normal",
+              "cells": [
+                "Level 7 GD（1年制）",
+                "有学士/无RPL<br><b>19.5万–28.1万+</b>",
+                "最长 <b>1年 PSWV</b><br>非绿名单无配偶签",
+                "无单独分（境外4分）<br>须转AEWV攒2年"
+              ]
+            },
+            {
+              "tone": "green",
+              "cells": [
+                "奥大 120-pt 硕（1年）",
+                "限本专业/78.4%+<br><b>24.1万–28.6万+</b>",
+                "<b>3年 PSWV</b><br>自动带配偶开放签",
+                "直接拿满 <b>6分</b><br>✅ 本专业高性价比"
+              ]
+            },
+            {
+              "tone": "alt",
+              "cells": [
+                "奥大 180-pt 硕（1.5年）",
+                "可跨专业<br><b>36.1万–42.9万+</b>",
+                "<b>3年 PSWV</b><br>自动带配偶开放签",
+                "直接拿满 <b>6分</b><br>✅ 跨专业/家庭优选"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 大熙提醒（按 1 NZD = 3.60 CNY 核算）：",
+          "body_html": "无论是 1 年 GD 还是 6 个月短期签，递交工签时均须备齐至少 <b>NZD 5,000（约 1.80万 CNY）</b>资金证明；而且 PSWV 一生只批 <b>1 次</b>，别用短期签白白耗掉资格。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-09",
+      "top_left": "08 · 决策边界",
+      "top_mid": "",
+      "kicker_html": "⚠️ 同样 11.23 新政放开后申请新西兰，为什么有人 20 万顺利留下来，有人半年签过期只能回国？",
+      "title_html": "选 GD 还是硕士必看的 <span class=\"hl-yellow\">3 个分叉口</span><br>差一项条件，结局完全不同",
+      "lead_html": "1. <b>前置学位与转学分（RPL）</b>：有受认可本科学位且不缩学制才能拿 GD 的 <b>1 年 PSWV</b>；无本科学位或做过转学分，最多只够 <b>6 个月短期签</b>。<br>2. <b>配偶陪读与 6 分制诉求</b>：单身试水找工可看 GD；已婚带配偶或想毕业直接拿满 <b>6 分</b>学历分，别犹豫直接上 Level 9 硕士。<br>3. <b>本科学历清单与预算承压</b>：奥大（<b>#65</b>）GPE 5.0 区分清单内 <b>78.4%</b> 与清单外 <b>81.7%</b>，120 与 180 学分总账相差 <b>12万–14万+</b>。",
+      "blocks": [
+        {
+          "type": "cta_box",
+          "prompt_html": "💬 你目前卡在哪一步？评论区直接打字母（5 秒对号入座）：",
+          "pill_text": "【A. 预算25万内看GD1年签 / B. 跨专业或带配偶冲3年硕 / C. 卡奥大120vs180均分线】",
+          "examples": [
+            "📌 <b>处境 A</b>：「双非均分76 + 有本科学位单身 + 预算22万，想先拿GD 1年工签试水」",
+            "📌 <b>处境 B</b>：「普通本科79 + 已婚带配偶 + 想跨专业读硕士冲3年PSWV与6分制」",
+            "📌 <b>处境 C</b>：「双非均分80 + 商科背景 + 纠结奥大120学分还是换180学分」"
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "green",
+          "title_html": "💬 大熙备忘（同合集连看）：",
+          "body_html": "同合集《10-25万高性价比澳纽马硕》前篇已把其他 10 万级方案和奥大总账算清，两篇连看能帮你少走弯路；建议 ⭐ 收藏对照。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    }
+  ]
+}

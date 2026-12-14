@@ -1,0 +1,262 @@
+{
+  "post_id": "261212-03",
+  "track": "masters",
+  "template": {
+    "master_style": "custom",
+    "cover_mode": "text",
+    "cover_variant": "B3_tier_ladder",
+    "bg_texture": "ruled_paper",
+    "palette": "dossier_espresso",
+    "card_style": "soft_white",
+    "typo_style": "sans_marker",
+    "chrome_style": "ios_memo",
+    "chrome_density": "minimal",
+    "body_style": "apple_notes",
+    "typo": {
+      "title_px": 50,
+      "body_px": 25,
+      "spacing_scale": 1.08,
+      "table_px": 21
+    },
+    "preset_id": "masters_B_quote_oat"
+  },
+  "cover": {
+    "has_cover": true,
+    "has_image": false,
+    "bg_mode": "bg_color",
+    "color_layout": "quote_left",
+    "bg_color_key": "warm_oat",
+    "underline_key": "coral_orange",
+    "font_key": "sans_heavy",
+    "topic_lines": [
+      "12.11 美劳工部最终规则实锤",
+      "H-1B Level I 工资门槛",
+      "从 <span class=\"hl-1\">17分位</span> 翻倍至 <span class=\"hl-2\">34分位</span>"
+    ],
+    "sub_verdict": "2027-02-09 赶在抽签季前生效：叠加薪资加权抽签，普通文商科低薪留美被双杀，但这两类美硕依然抗打",
+    "masthead": {
+      "badge": "美国新政急报",
+      "column": "大熙教育 · 本申硕专栏",
+      "right_meta": ""
+    },
+    "title_lines": [
+      "H-1B 门槛翻倍涨薪",
+      "2027.2.9 正式生效",
+      "去美国读硕还值吗"
+    ],
+    "verdict": {
+      "one_liner_html": "算清 DOL 2026-25225 四级薪资跳涨、白宫 F-1 审查令，以及 44–74 万公立 STEM vs 154 万非 STEM 回本账。"
+    },
+    "footer": {
+      "left": "大熙教育 · 本申硕专栏",
+      "right": "右滑看新政账本 →"
+    },
+    "typo": {
+      "scale": 1,
+      "line_height": null,
+      "letter_spacing": 0.01
+    }
+  },
+  "slides": [
+    {
+      "id": "xhs-02",
+      "top_left": "01 · 新政拆解",
+      "top_mid": "",
+      "title_html": "12.11 联邦公报 <span class=\"hl-yellow\">2026-25225</span> 实锤<br>H-1B 与 PERM 到底涨了多少？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "💬 昨天（12.11）美国劳工部正式公布最终规则，2027-02-09 生效且无缓冲期：",
+          "body_html": "这纸公报（FR Doc. <b>2026-25225</b>）直接卡在明年 3 月 FY2028 H-1B 注册季前落地，把 H-1B 与 PERM 的四级 OEWS 现行工资百分位全线拉高：<b>Level I 从第 17 百分位翻倍到第 34</b>、<b>Level II 从第 34 到第 52</b>、Level III 从 50 到 70、Level IV 从 67 到 88（DOL 估算人均最低年薪要涨约 <b>$14,000</b>）。<br>另外 <b>12-10</b> 白宫刚发布签证审查令强化 F-1/J-1 领事与社媒背调（暂不改签证费与表格），美签也得更早约、材料更严丝合缝。"
+        },
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 先锚定本帖实算汇率（2026-12-11 Spark 报价）",
+          "body_html": "下文美元账单与起薪统一按 <b>1 USD = 6.68 CNY</b> 折算；此前已获批的 PWD 与已认证 LCA 不被追溯推翻。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-03",
+      "top_left": "02 · 留美双杀",
+      "top_mid": "",
+      "title_html": "为什么说 <span class=\"hl-yellow\">门槛翻倍 + 加权抽签</span><br>对新人是一记组合重拳？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "amber",
+          "badge": "🇺🇸 两大规则咬合：不只门更窄，拿高倍率签更难（DOL / USCIS）",
+          "body_html": "• <b>入场费硬抬约 9.35 万人民币</b>：<br>◦ <b>Level I 翻倍</b>：刚毕业新人最常走的入门线跳至 <b>第 34 百分位</b>，原本压线招人的小厂与外包直接出局<br>◦ <b>抽签倍率压扁</b>：现行薪资加权下 Level I–IV 分别计 <b>1–4 签</b>，原本拿 Level II 的薪水在新规下只够摸 Level I 单签<br>• <b>绿卡通道叠加拉长</b>：<br>◦ <b>PERM 审理拖慢</b>：DOL OIG <b>12-04</b> 启动欺诈审计，当前 PERM 常规平均要等 <b>300–360 天</b>且也适用新工资线"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "很多机构还在拿前两年的老数据告诉你“只要抽中 35% 左右的 H-1B 就行”。实际上 <b>2027-02-09</b> 后，低薪岗位连雇主开 LCA 的门槛都过不去。<br>⚠️ <b>劝退</b>：指望毕业后靠中小非技术公司、低薪打杂岗擦边混过 Level I 留美拿身份的申请人。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-04",
+      "top_left": "03 · 公立STEM",
+      "top_mid": "",
+      "title_html": "路径 1：公立高性价比 <span class=\"hl-green\">STEM</span> + 纯回国<br>新政下为什么依然抗打？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "💻 43.7万–73.5万读出 36 个月 OPT + 行业高起薪兜底（1 USD = 6.68）",
+          "body_html": "• <b>学费可控 + 36 个月长缓冲</b>：<br>◦ <b>公立总账</b>：Purdue ECE（=#88）约 <b>43.7万–59.2万</b>、UIUC MCS（=#70）约 <b>49.8万–63.8万</b>、UTD CS <b>44.7万–66.8万</b><br>◦ <b>3 年实习期</b>：DHS STEM 享 <b>36 个月 OPT</b>，比非 STEM 多两次抽签和跳槽涨薪时间<br>• <b>起薪底座接近新门槛</b>：<br>◦ <b>NACE 2026 预测</b>：CS 起薪 <b>$94,212</b>（62.9万）、工程 <b>$92,873</b>（62.0万），头部科技大厂仍够得上高工资档<br>◦ <b>纯回国零冲击</b>：只刷排名回国考公/进大厂，完全不走 H-1B，只受 F-1 正常面签核查"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "注意 <b>UIUC On-Campus MCS 自 Fall 2027 起转 self-supporting</b> 收费、学费减免名额大幅缩水；且若走春季入学，受 2 学期限制首年暑假通常无法做校外 CPT。<br>⚠️ <b>劝退</b>：选 STEM 却不刷题找 E-Verify 实习，或误把低排名纯水理工当成一定能留美高薪的同学。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-05",
+      "top_left": "04 · 非STEM高费",
+      "top_mid": "",
+      "title_html": "路径 2：高学费 <span class=\"hl-yellow\">非 STEM / 文商科</span><br>花 70–154 万硬留美正被双杀",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "💸 12 个月单次抽签 × 低起薪落差（1 USD = 6.68 CNY）",
+          "body_html": "• <b>高投入对上短缓冲</b>：<br>◦ <b>私立高昂总账</b>：Columbia SIPA（=#38）2 年 COA 约 <b>153.7万</b>；USC Annenberg（=#146）1–2 年约 <b>69.6万–89.0万</b><br>◦ <b>12 个月窗口</b>：非 STEM 只有 <b>1 年 OPT</b>（失业上限 90 天），大多只有 1 轮正式 H-1B 抽签机会<br>• <b>新政下最致命的薪资倒挂</b>：<br>◦ <b>起薪与门槛错位</b>：比如 Columbia SIPA 2025 届中位起薪仅 <b>$69,000</b>（46.1万），在 Level I 翻倍至 34 百分位后更难找到愿担保的雇主"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "花 100 万–154 万读 1–2 年非 STEM，最后如果因为起薪够不到新 Level I 被迫回国拿 20–30 万年薪，现金流要五年以上才能打平。<br>⚠️ <b>劝退</b>：掏空家底甚至举债读高价美硕非 STEM 专业、还执念毕业靠普通文职留美拿绿卡的家庭。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-06",
+      "top_left": "05 · 同分推演",
+      "top_mid": "",
+      "title_html": "同为均分 83–84 筹备 27 美硕：<br>新政后为什么 <span class=\"hl-green\">甲不慌</span>，<span class=\"hl-yellow\">乙最危险</span>？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 我力挺学生甲的选择（工科均分 84、预算 55 万 · 锁定公立 STEM + 提前铺实习）",
+          "body_html": "甲同学本来就瞄准 UIUC（=#70）、Purdue（=#88）或 UTD（#597）的 CS/ECE 方向，总成本控制在 <b>44万–64万</b> 人民币。<br>对他而言进可攻美国高薪大厂（36 个月 STEM OPT 攒够实习和 Level II/III 薪资），退可凭硬核工科与排名回国进国内头部车企或大厂，进退自如。"
+        },
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "🛑 我劝退学生乙的选择（文商科均分 83、硬凑 110 万 · 幻想读私立非 STEM 留美）",
+          "body_html": "乙同学家里咬牙凑了 110 万去读高学费非 STEM 人文商科，算盘是“毕业找份 6–7 万美元的工作慢慢熬 H-1B”。<br>2027-02-09 新规落地后，Level I 跳到 34 百分位 + 仅 1 年 OPT 让他的留美成功率断崖下跌。我直接劝他：要么换申 STEM 商分控制预算，要么干脆省下几十万转看其他地区。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-07",
+      "top_left": "06 · 速查总表",
+      "top_mid": "",
+      "title_html": "DOL 涨薪后美硕 4 类人群决策表<br>新政冲击 · 成本起薪 · 买方结论",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "读硕路径",
+            "2027.2.9 新政冲击",
+            "成本与起薪对照 (CNY)",
+            "买方结论"
+          ],
+          "rows": [
+            {
+              "tone": "green",
+              "cells": [
+                "<b>纯回国刷学历/考公</b><br>(不抽 H-1B)",
+                "<b>几乎零冲击</b><br>仅需早约 F-1 面签",
+                "公立 <b>43.7万–73.5万</b><br>私立 <b>70万–153.7万</b>",
+                "✅ 照常可申！<br>卡准国内秋招实习"
+              ]
+            },
+            {
+              "tone": "normal",
+              "cells": [
+                "<b>公立强工科 STEM</b><br>(冲高薪科技/工程)",
+                "<b>Level I 抬高但抗打</b><br>36 月 OPT 冲高薪档",
+                "投入 <b>43.7万–73.5万</b><br>CS/工程预测 <b>62–63万</b>",
+                "✅ 性价比高选！<br>尽早锁 E-Verify 实习"
+              ]
+            },
+            {
+              "tone": "amber",
+              "cells": [
+                "<b>高学费 STEM 商分</b><br>(NYU/USC/BU 等)",
+                "<b>成本高 + 需高起薪</b><br>须防降回 1 签风险",
+                "投入 <b>78万–96万+</b><br>商科预测约 <b>57.8万</b>",
+                "⚠️ 量力而行<br>确认家庭能抗现金流"
+              ]
+            },
+            {
+              "tone": "red",
+              "cells": [
+                "<b>高价非 STEM 文商科</b><br>(原打算留美拿卡)",
+                "<b>1 年 OPT + 门槛翻倍</b><br>雇主担保难度剧增",
+                "SIPA 2 年约 <b>153.7万</b><br>中位起薪约 <b>46.1万</b>",
+                "🛑 劝退留美执念！<br>除非家里不差钱纯镀金"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 核心时间线锚定（FR 2026-25225 / White House）：",
+          "body_html": "<b>2026-12-10</b> 签证审查令已下达（不改表/费）→ <b>2027-02-09</b> H-1B/PERM 涨薪生效（Level I <b>34th</b> / II <b>52nd</b>）→ <b>2027-03</b> FY28 首抽执行新标。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-08",
+      "top_left": "07 · 决策边界",
+      "top_mid": "",
+      "title_html": "新政后还申不申美硕？盯紧这 <span class=\"hl-yellow\">3 个分叉口</span><br>先算退路，再交申请费",
+      "lead_html": "1. <b>专业在不在 DHS STEM 名单里</b>：12 个月单次抽签和 36 个月三次抽签在 Level I 翻倍时代完全是两个世界。<br>2. <b>全包预算卡在 50–70 万还是 100 万+</b>：选 UIUC/Purdue/UTD 这类公立 STEM，比硬凑百万去读高费非 STEM 抗风险能力高得多。<br>3. <b>毕业到底图留美挣美元还是回国刷履历</b>：只回国不抽签就别被新闻带偏焦虑；真想留美就必须正视 $14,000 级涨幅后的高薪硬门槛。",
+      "blocks": [
+        {
+          "type": "cta_box",
+          "prompt_html": "💬 H-1B 涨薪新政落地后，你对美硕还怎么打算？评论区打字母就行（5 秒对号入座）：",
+          "pill_text": "【A. 冲公立高性价比 STEM 拼高薪 / B. 纯刷学历回国不受影响 / C. 犹豫转看港新英澳备选】",
+          "examples": [
+            "📌 <b>处境 A</b>：「本科学理工/打算转码，想知道 45–65 万有哪些稳妥公立 STEM 美硕」",
+            "📌 <b>处境 B</b>：「本来就打算读完回国，只关心 F-1 签证审查和国内外校招认可度」",
+            "📌 <b>处境 C</b>：「预算有限又担心留美门槛太高，想对照下美硕和港新英澳性价比」"
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "green",
+          "title_html": "💬 大熙备忘（同合集连看）：",
+          "body_html": "建议搭配《美研H1B严查下留美还值不值》（261209-01）与今日《考研后转申美研秋季来得及吗》（261212-01）连看，⭐ 收藏对照两道美研关键账。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    }
+  ]
+}

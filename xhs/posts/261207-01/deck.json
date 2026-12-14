@@ -1,0 +1,285 @@
+{
+  "post_id": "261207-01",
+  "track": "masters",
+  "template": {
+    "master_style": "custom",
+    "cover_mode": "text",
+    "cover_variant": "B1_swiss_duel",
+    "bg_texture": "ruled_paper",
+    "palette": "notes_gold",
+    "card_style": "soft_white",
+    "typo_style": "sans_marker",
+    "chrome_style": "ios_memo",
+    "chrome_density": "minimal",
+    "body_style": "apple_notes",
+    "typo": {
+      "title_px": 52,
+      "body_px": 26,
+      "spacing_scale": 1.12,
+      "table_px": 21
+    },
+    "preset_id": "masters_B_editorial_obsidian"
+  },
+  "cover": {
+    "has_cover": true,
+    "has_image": false,
+    "bg_mode": "bg_color",
+    "topic_lines": [
+      "12月首轮全聚德别慌",
+      "英港二轮 <span class=\"hl-1\">跨院翻盘</span> 清单",
+      "避开二连拒与 <span class=\"hl-2\">5万押金坑</span>"
+    ],
+    "sub_verdict": "双非78–83必看：英国跨院+语言班死线 vs 香港六级+2周押金时间差",
+    "masthead": {
+      "badge": "12月补申翻盘复盘",
+      "column": "大熙教育 · 本申硕专栏",
+      "right_meta": ""
+    },
+    "title_lines": [
+      "12月全聚德补申",
+      "英港二轮跨院捡漏",
+      "止损与翻盘实操"
+    ],
+    "verdict": {
+      "one_liner_html": "别死磕同档热门商科连拒！用跨院通道与二轮时间差，把稳妥 Offer 抢回来。"
+    },
+    "footer": {
+      "left": "大熙教育 · 本申硕专栏",
+      "right": "右滑看完整拆解 →"
+    },
+    "typo": {
+      "scale": 1,
+      "line_height": null,
+      "letter_spacing": 0.01
+    },
+    "color_layout": "editorial_frame",
+    "bg_color_key": "obsidian_gold",
+    "underline_key": "marker_yellow",
+    "font_key": "serif_editorial"
+  },
+  "slides": [
+    {
+      "id": "xhs-02",
+      "top_left": "01 · 认知纠偏",
+      "top_mid": "",
+      "title_html": "12 月全聚德后别乱投：<br>先停掉 <span class=\"hl-yellow\">最坑的</span> 两个 <span class=\"hl-green\">错误动作</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "💬 我每年 12 月最常劝住的动作：病急乱投同档泛商科",
+          "body_html": "首轮被曼大（<b>#35</b>）、利兹（<b>#86</b>）或港前三商科连拒后，最怕立刻“照着原专业多加 6 所同档”。到了 12 月–次年 2 月二轮，热门商传名额已经收紧，学校 List 和均分划线只会比首轮更硬，硬撞大概率再吃一轮拒信。<br>另一个坑是直接签中介推的“保底水校”，花 <b>30–40 万</b> 去读完全不匹配自己职业目标的项目，半年后一样后悔。"
+        },
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 真正能翻盘的思路：换赛道切跨院 + 抢二轮时间差",
+          "body_html": "同样是 QS 前百或港八大，换去<b>工程学院交叉口、设计文创院或非纯商 MSc</b>，门槛和学费账单会直接松一截。<br>按 <b>1 GBP = 8.66 / 1 HKD = 0.85</b> 实算，只要提前卡死语言时间线和 2 周留位费现金流，12 月完全来得及把局面扭回来。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-03",
+      "top_left": "02 · 英国跨院",
+      "top_mid": "",
+      "title_html": "英国 12–1 月跨院翻盘口：<br><span class=\"hl-yellow\">36.8–44.4 万</span> 拿 <span class=\"hl-green\">QS 前百</span> 工文交叉口",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🇬🇧 英国跨院与分轮实账（1 GBP = 8.66 CNY）",
+          "body_html": "• <b>非商科/设计替代通道</b>：<br>◦ <b>Manchester（#35）CPM</b>：属工程学院 MACE，可无雅思先申（26/27 学费 £36,800，总账约 <b>44.37万</b>）<br>◦ <b>Leeds（#86）设计/Southampton（#87）WSA</b>：绕开利兹约 200 校传媒 List，学费 <b>27.71万–29.18万</b><br>• <b>泛工科与工签底线</b>：<br>◦ <b>非伦敦总账</b>：Bristol（<b>#51</b>）/Glasgow（<b>#79</b>）等含 12 月生活费约 <b>36.75万–42.55万</b><br>◦ <b>PSW 新政</b>：2027-01-01 起递交的毕业生工签标准时长缩至 <b>18 个月</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "Leeds 设计与 Southampton WSA 均须缴 <b>£2,000（约 ¥1.73万）</b>留位押金，曼大 CPM 押金最低 <b>£2,500（约 ¥2.17万）</b>，且设计向多要作品集或修课背景。<br>预算卡死在 <b>37 万以内</b>硬借钱赴英、或没作品集却硬申纯设计 studio 的同学，我直接劝退。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-04",
+      "top_left": "03 · 英国二轮坑",
+      "top_mid": "",
+      "title_html": "英国二轮补申 <span class=\"hl-yellow\">3 条暗线</span>：<br>别等 <span class=\"hl-green\">语言班截了</span> 才发现没考过",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "amber",
+          "badge": "⏳ 英国分轮、存款与语言班死线（2026–2027）",
+          "body_html": "• <b>分轮节奏与 List 卡线</b>：<br>◦ <b>Manchester（#35）CPM</b>：Stage 1 已截，Stage 2 截 <b>12-11</b>，Stage 3 截 <b>2027-02-19</b><br>◦ <b>带雅思硬门槛</b>：热门商传二轮多须带合格雅思进审，Birmingham（<b>#76</b>）延至 7 月初<br>• <b>语言班与 UKVI 存款新线</b>：<br>◦ <b>语言班窗口</b>：Bristol（<b>#51</b>）10 周约 4 月底截，Sheffield（<b>#92</b>）10 周 <b>05-31</b> 截（¥4.76万）<br>◦ <b>存单涨价</b>：11-30 起非伦敦 <b>£1,203/月</b>（9 月 ¥9.38万），伦敦贵 <b>¥3.81万/年</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "很多同学拿完 Con-offer 躺到次年 4 月才去考 UKVI 雅思，结果差 0.5 分时 10 周语言班已经截止，连 <b>£2,750–£5,500</b> 配语言的机会都赶不上。<br>当前雅思连 5.5 都考不到、却幻想靠明年暑假前裸考直出 <b>7.0(6.5)</b> 申曼大 CPM 的同学，趁早降档或先锁语言班。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-05",
+      "top_left": "04 · 香港二轮",
+      "top_mid": "",
+      "title_html": "香港 12–2 月二轮捡漏：<br><span class=\"hl-yellow\">21.3–42.1 万</span> 读港八大 + <span class=\"hl-green\">IANG 稳</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🇭🇰 香港二轮/滚动窗口与六级通道（1 HKD = 0.85 CNY）",
+          "body_html": "• <b>二轮窗口与总账分层</b>：<br>◦ <b>港前五交叉口</b>：HKU（<b>#11</b>）至 PolyU（<b>#54</b>）非纯商 MSc 总账 <b>23.63万–42.08万</b><br>◦ <b>CityU/HKBU/EdU/LN</b>：多延至 <b>27年4–6月</b>，主流总账 <b>21.25万–32.30万</b><br>• <b>六级直申与工签定心丸</b>：<br>◦ <b>六级口径</b>：港前四<b>不收六级</b>；CityU（#63）450–520+，HKBU（#244）/EdU（#530）限 <b>2年有效</b><br>◦ <b>IANG 维稳</b>：12-02 港府确认 <b>24个月</b> 初申无雇主要求不变，2025 续签批约 11,600 宗"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "香港授课型硕士极少配校内宿舍，校外租房多在 <b>HK$3,000–HK$8,000+/月</b>；而且 IANG 只是前 2 年不卡雇主，2 年后续签必须真在港受聘或创业。<br>拿着早已过 <b>2 年有效期</b>的六级想捡漏浸会/教大，或误以为港前四能先拿六级占坑的同学，全部劝退。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-06",
+      "top_left": "05 · 港硕押金坑",
+      "top_mid": "",
+      "title_html": "香港补申最肉疼的坑：<br>保底 Offer <span class=\"hl-yellow\">2 周催缴</span> <span class=\"hl-green\">数万不退</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "amber",
+          "badge": "💸 香港留位押金与滚动满额实况（1 HKD = 0.85 CNY）",
+          "body_html": "• <b>不可退押金与短催缴期</b>：<br>◦ <b>缴费窗口</b>：CUHK（<b>#32</b>）等多要求发 Offer 后 <b>2 周内（14天）</b> 缴清，一律不退不转<br>◦ <b>金额跨度大</b>：HKBU/CityU 常见 <b>¥0.43万起</b>，PolyU 约 <b>¥1.87万–3.66万</b>，CUHK 可达 <b>¥5.61万</b> 或 50%<br>• <b>滚动满员与语言硬门槛</b>：<br>◦ <b>早满即关</b>：看似 4–6 月终截，热门交叉口其实 12–2 月就会因满位提前关停<br>◦ <b>Lingnan（#701–710）</b>：收 5 年内六级 <b>≥450</b> 仍须加英文面试，文科至 5 月中"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "我见过最冤的翻车，就是保底校 1 月发 Offer 催 2 周交 <b>3–5 万</b>留位费，交完 3 月梦校来 Offer 却只能白白打水漂；不交又怕最后两头空。<br>现金流特别紧、拿不出 <b>2–6 万押金试错成本</b>，或者不排梯队闭眼海投 8 个项目的同学，我直接劝退。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-07",
+      "top_left": "06 · 同分推演",
+      "top_mid": "",
+      "title_html": "同样双非均分 81、预算 38 万：<br>12 月全聚德后，甲乙 <span class=\"hl-green\">各怎么翻盘</span>？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 我给学生甲的方案（双非81 · 有2年内六级485 · 预算38万）",
+          "body_html": "甲同学 12 月首轮泛商全拒，但她手里有 <b>2 年内有效六级 485</b> 且打算毕业留大湾区或试水 <b>24 个月 IANG</b>。<br>我让她立刻停掉无效加申，分两梯队切香港：先递 <b>CityUHK（#63）/ HKBU（#244）</b> 泛管理交叉口，并严格按“先冲后保”拉开投递节奏，全包压在 <b>21.3万–32.3万</b>，还留出余钱应对 2 周留位押金。"
+        },
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🧭 我给学生乙的方案（同双非81 · 暂未考雅思 · 预算38万）",
+          "body_html": "乙同学同样 81 分、预算 38 万，但 12 月手里既没有有效六级也没有合格雅思，直接申香港只会被语言门槛卡死。<br>我帮他把英国主战场切去 <b>Glasgow（#79）/ Birmingham（#76）</b> 非纯商交叉口先无雅思占 Con-offer（非伦敦总账 <b>36.8万–42.6万</b>），同时立刻考出 UKVI 5.5+ 赶在 <b>4–5 月语言班截止前</b>锁定夏校席位。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-08",
+      "top_left": "07 · 速查总表",
+      "top_mid": "",
+      "title_html": "12 月英港二轮补申 <span class=\"hl-yellow\">四类通道</span><br>门槛 · 总账 · 截止与建议总表",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "补申通道",
+            "语言与门槛",
+            "1年全包总账",
+            "截止与红线"
+          ],
+          "rows": [
+            {
+              "tone": "green",
+              "cells": [
+                "英国非伦敦跨院工文口",
+                "部分可无雅思先申",
+                "<b>36.8–44.4 万</b>",
+                "曼大R2 <b>12/11</b>·R3 <b>2/19</b>"
+              ]
+            },
+            {
+              "tone": "normal",
+              "cells": [
+                "英国跨院 + 配语言班",
+                "UKVI 雅思赶语言线",
+                "加 <b>2.4–4.8 万</b>",
+                "语言班多 <b>4–5月底</b> 截"
+              ]
+            },
+            {
+              "tone": "alt",
+              "cells": [
+                "香港前五非纯商交叉口",
+                "不收六级 · 需合格雅思",
+                "<b>23.6–42.1 万</b>",
+                "押金高达 <b>1.9–5.6万+</b>"
+              ]
+            },
+            {
+              "tone": "red",
+              "cells": [
+                "香港城大/浸会/教大/岭南",
+                "城大/浸会/教大收六级",
+                "<b>21.3–32.3 万</b>",
+                "<b>2周催押金</b> · 浸/教2年有效"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 大熙提醒（1 GBP=8.66 / 1 HKD=0.85）：",
+          "body_html": "英国伦敦生活费 11-30 起比非伦敦硬性多出 <b>¥3.81 万/年</b>（存款须存满 28 天）；香港所有留位押金一律不退不转，先拿保底 Offer 前一定要想清楚等不等下一批。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-09",
+      "top_left": "08 · 决策边界",
+      "top_mid": "",
+      "kicker_html": "⚠️ 同样 12 月首轮全聚德，为什么有人 2 月前顺利翻盘，有人交完押金再二连拒？",
+      "title_html": "英港补申翻盘必看的 <span class=\"hl-yellow\">3 个分叉口</span><br>差一项条件，选校名单全变",
+      "lead_html": "1. <b>手上有没有现成语言成绩</b>：有 2 年内有效六级或合格雅思，优先冲香港二轮；暂无合格雅思且需保底心态，走英国可无雅思占位的跨院口盯紧语言班。<br>2. <b>本科院校在不在卡线 List 里</b>：像 Leeds 传媒 200 校 List 卡得极死，必须主动转战设计院、WSA 或非纯商交叉口，别死磕原专业。<br>3. <b>押金与总预算承受力</b>：香港 2 周内催缴数万不可退押金，英国非伦敦总账 36.8 万起配语言班再加 2.4–4.8 万。",
+      "blocks": [
+        {
+          "type": "cta_box",
+          "prompt_html": "💬 刚收到 12 月拒信正在重新定校？欢迎评论区聊聊你的真实处境：",
+          "pill_text": "【本科背景 + 均分 + 现有语言(雅思/六级) + 已拒方向 + 预算】",
+          "examples": [
+            "📌 <b>处境 1</b>：「双非均分81 + 有六级490(2年内) + 港商科全拒 + 预算38万」",
+            "📌 <b>处境 2</b>：「末流211均分77 + 暂无雅思 + 英传媒被拒 + 预算42万」",
+            "📌 <b>处境 3</b>：「双非均分79 + 雅思6.0 + 刚转考研后留学 + 纠结英国还是香港」"
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "green",
+          "title_html": "💬 大熙备忘（建议 ⭐ 收藏对照）：",
+          "body_html": "全聚德后千万别把“加申同档热门商科”当救命稻草，先把院校 List、语言班截止日和 2 周押金规则对齐再出手，欢迎同批补申的同学评论区交流。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 本申硕专栏",
+      "bottom_right": ""
+    }
+  ]
+}

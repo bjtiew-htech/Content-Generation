@@ -1,0 +1,300 @@
+{
+  "post_id": "261207-02",
+  "track": "undergrad",
+  "template": {
+    "master_style": "custom",
+    "cover_mode": "graphical",
+    "cover_variant": "A2_single_hero",
+    "bg_texture": "blueprint_grid",
+    "palette": "cornell_oxford",
+    "card_style": "left_accent_note",
+    "typo_style": "sans_marker",
+    "chrome_style": "academic_bar",
+    "chrome_density": "minimal",
+    "body_style": "cornell_grid",
+    "typo": {
+      "title_px": 52,
+      "body_px": 26,
+      "spacing_scale": 1.12,
+      "table_px": 21
+    },
+    "preset_id": "undergrad_A_frosted_oxford"
+  },
+  "cover": {
+    "has_cover": true,
+    "has_image": true,
+    "bg_mode": "bg_image",
+    "font_key": "sans_heavy",
+    "topic_lines": [
+      "二本线走英澳国际大一：",
+      "真能 <span class=\"hl-1\">省 1 年 + 30–42 万</span>？",
+      "这 3 类学生千万别硬冲！"
+    ],
+    "sub_verdict": "英国IY1 vs 澳洲八大Diploma：升大二红线 + 打包CoE避坑 · 450–510分家庭必看",
+    "masthead": {
+      "badge": "二本线本科路径复盘",
+      "column": "大熙教育 · 高申本专栏",
+      "right_meta": ""
+    },
+    "title_lines": [
+      "二本线走英澳国际大一",
+      "省1年少花30到42万",
+      "门槛与劝退真实复盘"
+    ],
+    "verdict": {
+      "one_liner_html": "高三毕业且雅思 5.5–6.0 走 1+2 省 1 年同拿学位；高二或英语弱硬冲极易挂科延毕！"
+    },
+    "media": {
+      "frame_style": "frameless",
+      "show_badges": false,
+      "slots": [
+        {
+          "id": "bg",
+          "src": "./cover_uk_aus_iy1.jpg",
+          "zoom": 1.0,
+          "pan_x": 50,
+          "pan_y": 50,
+          "brightness": 100,
+          "contrast": 100,
+          "warmth": 0,
+          "saturation": 100
+        }
+      ]
+    },
+    "footer": {
+      "left": "大熙教育 · 高申本专栏",
+      "right": "右滑看完整拆解 →"
+    },
+    "typo": {
+      "scale": 1,
+      "line_height": null,
+      "letter_spacing": 0.01
+    },
+    "image_layout": "frosted_glass_box"
+  },
+  "slides": [
+    {
+      "id": "xhs-02",
+      "top_left": "01 · 认知纠偏",
+      "top_mid": "",
+      "title_html": "二本线家庭最冤的 <span class=\"hl-yellow\">30 万+</span>：<br>把 <span class=\"hl-green\">1+3 预科</span> 当成独木桥？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "💬 我每年帮普高家长省下 1 年的底层逻辑",
+          "body_html": "很多家长一听到“孩子模考在本科二本线上下（450–510 分）”，就会被默认推去读 <b>1 年预科 + 3 年本科</b>，4 年下来轻松花掉一百三四十万。<br>其实如果高三正常毕业拿证、英语底子也不算太差，走英国 <b>International Year 1（IY1）</b> 或澳洲八大 <b>Diploma</b>，用 1 年国际大一学分直接衔接大二，<b>3 年拿的毕业证和直录完全一样</b>，直接少花 1 年学费和生活费。"
+        },
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "🚨 但先泼盆冷水：它不是给所有二本线学生准备的",
+          "body_html": "如果孩子<b>高二读完就想离境</b>，或者英语只考 90 分上下、高强度全英专业课极易挂科，硬冲国际大一反而会被淘汰延毕。<br>加上澳洲 <b>2026-11-28</b> 境内续签涨价新政刚落地，走错签约方式甚至会再多掏一笔冤枉钱。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-03",
+      "top_left": "02 · 英国国际大一",
+      "top_mid": "",
+      "title_html": "英国 IY1（1+2 国际大一）：<br>哪些名校开？<span class=\"hl-green\">实省 29.7–38.9 万</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🇬🇧 英国 IY1 代表院校、门槛与账单（1 GBP = 8.66 CNY）",
+          "body_html": "• <b>主流开设校（均须高三毕业拿证）</b>：<br>◦ <b>Leeds（#86）</b>：商管/生物/土木/国关，26/27 学费 <b>21.87万–24.68万</b>，高三均分约 80%<br>◦ <b>Newcastle（#137）</b>：商科/工程，26/27 约 <b>21.22万–21.65万</b>，均分 60%+ 起<br>◦ <b>Exeter（=#155）</b>：会计/CS/工程，26/27 约 <b>21.00万–21.61万</b>，1+2 总账 <b>93.6万–103.0万</b><br>• <b>语言与省钱账差</b>：<br>◦ <b>UKVI 雅思 5.5–6.0</b>：达标免重考雅思、免重走 UCAS，少读 1 年非伦敦预科实省 <b>29.73万–38.91万</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "英国 IY1 大多要求大一核心模块考到 <b>60%–70%</b> 且内部 EAP 过关才能保底升大二，而且 <b>11-30</b> 起非伦敦生活费存款已涨到 <b>£1,203/月</b>（9 个月 ¥9.38万）。<br>高二没拿毕业证、UKVI 雅思不到 5.5（写作卡 5.0）或理科底子弱怕大一全英挂科的同学，我直接劝退。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-04",
+      "top_left": "03 · 英国预科对照",
+      "top_mid": "",
+      "title_html": "什么时候英国老实走 <span class=\"hl-yellow\">1+3 预科</span>？<br>这 <span class=\"hl-green\">3 类顶校</span> 本来就没开 IY1",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "amber",
+          "badge": "🏫 英国预科边界与 2026/27 预科年学费（1 GBP = 8.66 CNY）",
+          "body_html": "• <b>必须走预科（1+3）的硬边界</b>：<br>◦ <b>无 IY1 顶校</b>：G5、爱丁堡（<b>#34</b>）、曼大（<b>#35</b>）、布里斯托（<b>#51</b>）、华威（<b>#74</b>）均无大众普高 IY1<br>◦ <b>高二直申通道</b>：高二结束未拿高中毕业证，英国 IY1 门槛卡死只能走预科<br>• <b>1+3 预科学费对比</b>：<br>◦ <b>Leeds/Newcastle</b>：预科 <b>20.35万–25.11万/年</b>；Manchester INTO 预科 <b>24.38万–26.41万/年</b><br>◦ <b>Bristol IFP</b>：预科 <b>22.08万–24.25万+/年</b>，4 年总账比 1+2 多出近 <b>30万–39万</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "名校预科也绝非“交钱就进”，曼大、布里斯托等依然卡高二/高三均分和数学单科，热门商工方向升读还有配额筛选。<br>反过来，如果孩子高三已毕业、预算卡在 <b>100 万</b>、目标本来就是利兹/纽卡/埃克塞特拿 QS 前 160 学位，却听中介硬读 1+3 多花一年 30 多万，我直接劝退。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-05",
+      "top_left": "04 · 澳洲 Diploma",
+      "top_mid": "",
+      "title_html": "澳洲八大 Diploma 1+2：<br><span class=\"hl-yellow\">95.3–120.8 万</span> 读 <span class=\"hl-green\">QS 前 90</span> 省 1 年",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🇦🇺 澳洲八大国际大一门槛与账单（1 AUD = 4.40 CNY）",
+          "body_html": "• <b>代表八大 Diploma 实账</b>：<br>◦ <b>UNSW（#20）</b>：2027 传媒/工CS/商科 <b>20.37万–24.47万</b>；须高三毕业 + 雅思 6.0(5.5)<br>◦ <b>Monash（=#36）Part 2</b>：商/IT/工 <b>17.73万–18.44万</b>，高三均分 60%–75%+、雅思 5.5(5.0) 起（高二须 Part 1）<br>◦ <b>UWA（#77）/Adelaide（=#82）</b>：学费 <b>14.52万–18.48万</b>，标准 5.5–6.0；ANU（=#32）仅认高考分<br>• <b>3 年总账 vs 4 年预科</b>：<br>◦ <b>Diploma 1+2 三年总账</b>：约 <b>95.32万–120.76万</b>，比 1+3（134.7万–162.9万）实省 <b>30.75万–42.13万</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "先提醒工科家长：澳洲工程荣誉学士是 <b>4 年制</b>，Diploma 只能抵大一，读完大一再读 3 年一共仍要 <b>4 年</b>（只是比预科+工程少 1 年）。<br>UNSW 不收高二、ANU Diploma 不认平时分；英语仅 5.0 拒读语言班或自律极差易挂科重修的学生，我都劝退。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-06",
+      "top_left": "05 · 澳洲预科与签证",
+      "top_mid": "",
+      "title_html": "墨大悉大无 Diploma！<br>办澳洲国际大一必看 <span class=\"hl-yellow\">Package CoE</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "⚠️ 墨大/悉大 1+3 红线与 11-28 签证新政避坑",
+          "body_html": "• <b>墨大与悉大须走 1+3 预科</b>：<br>◦ <b>Melbourne（#19）Trinity</b>：2027 预科 <b>20.58万–25.54万</b>，商科升读常须 <b>86%+</b>，拒线上网考<br>◦ <b>USYD（=#25）Taylors</b>：2027 预科 <b>14.19万–21.91万</b>，商科升读提至 <b>GPA 8.5/10 + 英语 C+</b><br>• <b>Package CoE 避开 11-28 涨价坑</b>：<br>◦ <b>境内续签大涨</b>：11-28 起澳洲境内续签 500 涨到 <b>A$4,000（¥1.76万）</b>，多掏 ¥0.66万<br>◦ <b>打包主签铁律</b>：境外须一次办 <b>Diploma + 本科打包 CoE</b> 仅缴 ¥1.10万，避开 10-02 换校限制"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "最坑的操作就是机构图省事给你签“单段预科/Diploma 500 签证”，等读完大一在澳洲境内续本科签，直接撞上 <b>A$4,000 境内费</b>和 12 个月转学等待期。<br>找不肯出打包 CoE 的中介，或者迷信“进了 Trinity / Taylors 就稳进墨大悉大商科”的家庭，我直接劝退。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-07",
+      "top_left": "06 · 同分推演",
+      "top_mid": "",
+      "title_html": "同样模考 485 分、预算 100 万：<br>为什么甲能 <span class=\"hl-green\">3 年省 35 万</span>，乙得 <span class=\"hl-yellow\">读预科</span>？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 我给家庭甲的方案（高三毕业拿证 · 英语112/雅思5.5+ · 预算100万）",
+          "body_html": "甲同学高三能稳拿毕业证、英语底子过关，家长只想 3 年省钱拿个 QS 前 90 本科。<br>我直接帮他按 <b>1+2 国际大一</b>规划：想在 100 万内稳住选 <b>Monash（=#36）商科 Part 2 打包 CoE</b>（三年约 98.5万–106.5万）或 <b>Exeter（=#155）商科 IY1</b>（93.6万–103.0万），避开境内续签附加费，省出 1 年时间和 30 多万生活学费。"
+        },
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🧭 我给家庭乙的方案（高二读完想走 · 英语90/雅思5.0 · 预算100万）",
+          "body_html": "乙同学模考同样二本线上下，但高二结束就要离境，且英语只有 90 分左右、连基础全英作业都吃力。<br>如果硬塞国际大一不仅英国与 UNSW 资质都不够，强进也极易大一挂科重修、反超预算。我劝家长老实走 <b>1+3 预科</b>（或 Monash Part 1+2）用一年把学术英语和专业词汇补齐，再稳步进本科。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-08",
+      "top_left": "07 · 速查总表",
+      "top_mid": "",
+      "title_html": "二本线英澳 <span class=\"hl-yellow\">国际大一 vs 预科</span><br>门槛 · 总账 · 升读与签证总表",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "通道与代表校",
+            "学历与语言",
+            "全程总账参考",
+            "升读与签证红线"
+          ],
+          "rows": [
+            {
+              "tone": "green",
+              "cells": [
+                "英国 IY1（利兹/纽卡/埃克）",
+                "高三毕业 · UKVI 5.5–6.0",
+                "约 <b>93.6–103.0 万</b>",
+                "省 <b>29.7–38.9万</b> · 均分60%+"
+              ]
+            },
+            {
+              "tone": "normal",
+              "cells": [
+                "英国预科（曼大/布大等）",
+                "高二/高三 · UKVI 5.0–5.5",
+                "3年+1年多 <b>30–39万</b>",
+                "无IY1顶校必走 · 数学英语卡线"
+              ]
+            },
+            {
+              "tone": "alt",
+              "cells": [
+                "澳洲 Diploma（UNSW/莫纳）",
+                "高三毕业 · 雅思 5.5–6.0",
+                "<b>95.3–120.8 万</b>",
+                "省 <b>30.8–42.1万</b> · 必办打包CoE"
+              ]
+            },
+            {
+              "tone": "red",
+              "cells": [
+                "澳洲预科（墨大/悉大）",
+                "高二/高三 · 雅思 5.5–6.5",
+                "<b>134.7–162.9 万</b>",
+                "墨86%/悉8.5 · 境内续签A$4千"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 大熙提醒（1 GBP=8.66 / 1 AUD=4.40）：",
+          "body_html": "表内已计入英国 11-30 非伦敦生活费（<b>£1,203/月</b>）与澳洲法定年生活费（<b>A$29,710</b>），未含澳洲每年 4%–7% 学费涨幅；工科荣誉 4 年制在澳洲 Diploma 后仍需再读 3 年。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-09",
+      "top_left": "08 · 决策边界",
+      "top_mid": "",
+      "kicker_html": "⚠️ 同样二本线 450–510 分出国，为什么有人 3 年稳省 35 万，有人大一挂科多花一年钱？",
+      "title_html": "国际大一 vs 预科必看的 <span class=\"hl-yellow\">3 个分叉口</span><br>差一项条件，直接换路线",
+      "lead_html": "1. <b>高二走还是高三毕业走</b>：高二未拿毕业证只能走 1+3 预科（或 Monash Part 1+2）；高三毕业才有资格进英国 IY1 与 UNSW/Monash Part 2。<br>2. <b>英语与理科抗压度</b>：雅思能考到 5.5–6.0 且能扛住全英大一 60%–70% 升读考核，才能赚回这 1 年差价；否则预科缓冲更安全。<br>3. <b>目标校与打包签证</b>：非曼大/布里斯托/墨大/悉大不去必须走预科；选澳洲 Diploma 务必境外一次性拿 Package CoE，避开境内 A$4,000 续签坑。",
+      "blocks": [
+        {
+          "type": "cta_box",
+          "prompt_html": "💬 正在替孩子对比英澳国际大一和 1+3 预科？欢迎评论区聊聊真实情况：",
+          "pill_text": "【所在省份 + 高二或高三 + 模考分数 + 英语水平 + 总预算】",
+          "examples": [
+            "📌 <b>家庭 1</b>：「山东高三 + 模考485分 + 英语110分 + 总预算100万」",
+            "📌 <b>家庭 2</b>：「广东高二 + 模考460分 + 英语90分 + 纠结澳洲还是英国」",
+            "📌 <b>家庭 3</b>：「浙江高三 + 模考510分 + 雅思5.5 + 想读工科不知道3年还是4年」"
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "green",
+          "title_html": "💬 大熙备忘（建议 ⭐ 收藏对照）：",
+          "body_html": "签机构前先问清三句话：能不能直接出打包 CoE、大二升读率与及格线多少、高二没毕业证走的是不是 Part 1/预科，欢迎家长们评论区交流。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    }
+  ]
+}

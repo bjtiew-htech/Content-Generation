@@ -1,0 +1,262 @@
+{
+  "post_id": "261214-02",
+  "track": "undergrad",
+  "template": {
+    "master_style": "custom",
+    "cover_mode": "text",
+    "cover_variant": "B1_swiss_duel",
+    "bg_texture": "blueprint_grid",
+    "palette": "cornell_oxford",
+    "card_style": "left_accent_note",
+    "typo_style": "sans_marker",
+    "chrome_style": "academic_bar",
+    "chrome_density": "minimal",
+    "body_style": "cornell_grid",
+    "typo": {
+      "title_px": 48,
+      "body_px": 24,
+      "spacing_scale": 1.04,
+      "table_px": 21
+    },
+    "preset_id": "undergrad_B_frame_ivory"
+  },
+  "cover": {
+    "has_cover": true,
+    "has_image": false,
+    "bg_mode": "bg_color",
+    "color_layout": "editorial_frame",
+    "bg_color_key": "ivory_paper",
+    "underline_key": "marker_yellow",
+    "font_key": "serif_editorial",
+    "topic_lines": [
+      "加拿大四大名校本科",
+      "4 年真花 <span class=\"hl-1\">127–210 万+</span>",
+      "别漏算 <span class=\"hl-2\">淘汰率与 PAL 门槛</span>"
+    ],
+    "sub_verdict": "多大工程/商科 4 年实操直奔 185–210 万+，还卡大二 POSt 淘汰；滑铁卢 Co-op 拉长到 5 年：4 校学费与 1 月死线一表算清",
+    "masthead": {
+      "badge": "加拿大本科账单",
+      "column": "大熙教育 · 高申本专栏",
+      "right_meta": ""
+    },
+    "title_lines": [
+      "加拿大本科 4 校",
+      "多大·UBC·麦吉尔",
+      "滑铁卢 4 年账单"
+    ],
+    "verdict": {
+      "one_liner_html": "一次算清 2026/27 四大名校文理与商工学费差价、1 月集中死线、IRCC 新资金门槛与 PGWP 3 年工签红线。"
+    },
+    "footer": {
+      "left": "大熙教育 · 高申本专栏",
+      "right": "右滑看 4 校总账 →"
+    },
+    "typo": {
+      "scale": 1,
+      "line_height": null,
+      "letter_spacing": 0.01
+    }
+  },
+  "slides": [
+    {
+      "id": "xhs-02",
+      "top_left": "01 · 认知纠偏",
+      "top_mid": "",
+      "title_html": "加拿大本科比美本便宜一半？<br>先拆掉这 <span class=\"hl-yellow\">2 个预算错觉</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "red",
+          "badge": "💬 说句大实话：每年给高申本家庭算加本账时，家长最容易被两句老黄历误导：",
+          "body_html": "一是还以为“加本一年三四十万封顶，四年 120 万妥妥拿下”。现实是 2026/27 国际生学费按专业剧烈分化，<b>多大、滑铁卢的工程与商科光年学费就破 33万–34万 CNY</b>，4 年实操直奔 185万–210万+。<br>二是以为“进去了就能稳稳毕业拿 3 年工签”。加本宽进严出，大一升大二专业分流刷人狠，学签也新增了 <b>PAL 省证明信</b>与涨价后的资金门槛。"
+        },
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 先锚定本帖实算汇率（2026-12-14 Spark 报价）",
+          "body_html": "下文加币全口径统一按 <b>1 CAD = 4.65 CNY</b> 折算；QS 排名采用 QS WUR 2026 官方发布版本。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-03",
+      "top_left": "02 · 多大与麦吉尔",
+      "top_mid": "",
+      "title_html": "路径 1：多大（#29）& 麦吉尔（#27）<br>文理 vs 商工 <span class=\"hl-yellow\">4 年差价超 60 万</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "navy",
+          "badge": "🍁 2026/27 学费、食宿与 4 年总账（1 CAD = 4.65 CNY · 均截 2027-01-15）",
+          "body_html": "• <b>多伦多大学（U of T #29 · OUAC 主申 01-15 截）</b>：<br>◦ <b>年学费+杂费</b>：文理 <b>30.74万</b>、工程 <b>33.88万</b>、Rotman 大二起 <b>33.48万–34.88万+</b>（杂费医保再加 1.28万–1.65万/年）<br>◦ <b>4 年基准总账</b>：文理 <b>170.60万–182.49万</b>；工程/商科基准 <b>178.81万–195.04万+</b>（实操常达 <b>185万–210万+</b>）<br>• <b>麦吉尔大学（McGill #27 · 01-15 截 · 实行在读锁学费）</b>：<br>◦ <b>年总费+蒙城生活</b>：文理总费 <b>25.58万–26.97万+</b>、工/商 <b>29.30万–33.48万+</b>；蒙城生活 <b>6.98万–9.30万+/年</b><br>◦ <b>4 年制总账</b>：文理 <b>130.20万–145.08万</b>，工/商 <b>145.08万–171.12万</b>（IB/A-Level 最高转 30 学分缩至 3 年）"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "多大文理大一只进大类，升大二要过 <b>POSt Type 1/2/3</b> 分流，Type 3 热门方向卡高分不保底；麦吉尔学签前须先办魁省 <b>CAQ</b>。<br>⚠️ <b>劝退</b>：预算卡在 160 万以内硬冲多大商工、刚转国际体系抗压慢，或排斥麦吉尔法语环境的家庭。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-04",
+      "top_left": "03 · UBC 与滑铁卢",
+      "top_mid": "",
+      "title_html": "路径 2：UBC（#40）& 滑铁卢（#119）<br><span class=\"hl-green\">Co-op 赚工资</span> 能不能填平学费？",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "🌲 2026/27 学分学费、生活费与 Co-op 实算净账（1 CAD = 4.65 CNY）",
+          "body_html": "• <b>UBC（#40 · 01-15 常规截 · 学费年涨封顶 3%）</b>：<br>◦ <b>年学费+温哥华生活</b>：文理 <b>23.96万–24.68万</b>、工/Sauder <b>30.78万–31.01万</b>；生活费 <b>7.91万–11.63万+/年</b><br>◦ <b>4 年基准总账</b>：文理 <b>127.47万–145.23万</b>，工/商 <b>154.75万–170.52万</b>（实操 <b>165万–185万+</b>）<br>• <b>滑铁卢（Waterloo #119 · 工程 01-15 / CS·AFM 02-01 截）</b>：<br>◦ <b>学费与 Co-op 账</b>：Arts <b>20.93万–26.97万</b>、数学 <b>28.83万</b>、CS/工程 <b>33.95万–34.88万+</b>；Co-op 延至 <b>5 年</b>（实习免学费+管理费 3.11万）<br>◦ <b>5 年毛账 vs 净账</b>：数/CS/工程 5 年毛总账 <b>172.95万–197.13万</b>；扣 4–6 段税前工资 22.32万–61.38万+ 后净落 <b>111.57万–174.81万</b>"
+        },
+        {
+          "type": "callout",
+          "accent": "red",
+          "title_html": "💬 大熙实话（暗坑与劝退画像）：",
+          "body_html": "滑铁卢 <b>税前 5.58万–10.23万+/学期</b> 的 Co-op 工资得自己拼面试才拿得到，且<b>远不足以全额覆盖 CS/工程学费</b>；UBC 强制学信网认证高考。<br>⚠️ <b>劝退</b>：指望 Co-op“零成本自给”且家庭拿不出 150 万、或不参加高考的普高学生。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-05",
+      "top_left": "04 · 死线与工签",
+      "top_mid": "",
+      "title_html": "2027 网申死线 + 学签新门槛<br>漏掉 <span class=\"hl-yellow\">PAL 与 CLB 7</span> 照样白忙",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "amber",
+          "badge": "📋 1 月材料撞车点 + IRCC 2026/27 资金证明与 PGWP 新规（1 CAD = 4.65）",
+          "body_html": "• <b>学术与文书补件节点（普高均须高考，多大/麦吉尔加要会考）</b>：<br>◦ <b>1 月扎堆死线</b>：多大/麦吉尔/UBC/滑铁卢工程全在 <b>2027-01-15</b> 截（滑铁卢 AIF 与 CS 02-01）<br>◦ <b>雅思基准</b>：多大/UBC/麦吉尔 <b>6.5(6.0+)</b>，滑铁卢写/口 <b>6.5</b> 或 7.0(6.0)<br>• <b>IRCC 学签 PAL 省证明信与 3 年 PGWP 工签</b>：<br>◦ <b>资金门槛涨价</b>：魁省外生活费升至 <b>CAD 23,448/年</b>（10.90万/年）+ 首年全额学费；官费 <b>CAD 235</b>（1,093 元）<br>◦ <b>PAL 与 PGWP 语言</b>：本科新生<b>强制须拿 PAL</b>（魁省走 CAQ）；本科豁免专业清单，但申 3 年 PGWP 须考 <b>CLB 7</b>（不收雅思 Academic）"
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 顾问避坑提示：",
+          "body_html": "收到 Offer 别拖延缴费拿 <b>PAL 省证明信</b>；首年账户最好备齐 <b>31.8万–45.8万+ CNY</b> 流动资金证明，以免学签被卡。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-06",
+      "top_left": "05 · 同分推演",
+      "top_mid": "",
+      "title_html": "同为普高一本线+ / IB 38 档：<br><span class=\"hl-green\">甲选麦吉尔/UBC</span>，<span class=\"hl-yellow\">乙硬冲滑铁卢</span>",
+      "blocks": [
+        {
+          "type": "card",
+          "accent": "green",
+          "badge": "✅ 我给家庭甲的稳盘方案（IB 38 / 预算卡 155 万 · 想读理科/泛商后继续申硕）",
+          "body_html": "甲同学学术扎实但不想把青春押在“4 个月一轮找工”或多大 Type 3 分流高压里，家长现金流也卡在 155 万。<br>我建议重点配<b>麦吉尔理科/文理（#27，130.2万–145.1万，锁学费+转学分可缩 3 年）或 UBC 理科（#40，基准 127.5万–145.2万）</b>，省下 30–50 万留给研究生阶段，稳稳拿高 GPA。"
+        },
+        {
+          "type": "card",
+          "accent": "amber",
+          "badge": "🧭 我给家庭乙的冲刺方案（理科拔尖 · 预算备足 190 万 · 目标北美科技就业）",
+          "body_html": "乙同学英语听说强、高中刷过竞赛项目，目标明确“毕业直接北美找技术岗”。我才支持他主申<b>滑铁卢 CS/工程 Co-op（#119）搭配 UBC 工程</b>。<br>家里提前按 <b>5 年毛总账 173.0万–197.1万</b> 备足现金流，把大一没拿到头部实习当常态预案，拿到 Co-op 工资就算纯赚回血。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-07",
+      "top_left": "06 · 速查总表",
+      "top_mid": "",
+      "title_html": "加拿大 4 大名校本科账单总表<br>QS · 4 年总账 · 死线与买方结论",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "院校 (QS 2026)",
+            "4 年人民币总账",
+            "2027 死线与门槛",
+            "暗坑与买方结论"
+          ],
+          "rows": [
+            {
+              "tone": "amber",
+              "cells": [
+                "<b>多伦多大学</b><br>(#29 · 多伦多)",
+                "文理 <b>170.6–182.5万</b><br>工/商 <b>178.8–195万+</b><br>(实操 185–210万+)",
+                "OUAC <b>01-15</b> 截<br>高考+会考 · 雅思 6.5<br>Rotman 大二涨学费",
+                "⚠️ 慎防大二 POSt 分流<br>适合预算宽裕学霸"
+              ]
+            },
+            {
+              "tone": "green",
+              "cells": [
+                "<b>麦吉尔大学</b><br>(#27 · 蒙特利尔)",
+                "文理 <b>130.2–145.1万</b><br>工/商 <b>145.1–171.1万</b><br>(在读锁学费)",
+                "国际生 <b>01-15</b> 截<br>高考+会考 · 雅思 6.5+<br>IB 30–40+ 拒 AI SL",
+                "✅ 四校里性价比最稳<br>需先办魁省 CAQ"
+              ]
+            },
+            {
+              "tone": "normal",
+              "cells": [
+                "<b>UBC</b><br>(#40 · 温哥华)",
+                "文理 <b>127.5–145.2万</b><br>工/商 <b>154.8–170.5万</b><br>(实操 165–185万+)",
+                "常规 <b>01-15</b> 截<br>学信网认证高考 · 6.5<br>涨幅封顶 3%/年",
+                "📌 文理与商工差价大<br>大二搬出宿舍租金高"
+              ]
+            },
+            {
+              "tone": "alt",
+              "cells": [
+                "<b>滑铁卢大学</b><br>(#119 · 安省)",
+                "4 年文理 <b>127.3–151.5万</b><br>5 年 Co-op 毛 <b>173–197万</b><br>(扣薪净 <b>111.6–174.8万</b>)",
+                "工程 <b>01-15</b> / CS <b>02-01</b><br>AIF 必交 · 写/口 6.5<br>Co-op 实习期免学费",
+                "⚠️ 别指望工资零自付<br>适合抗压极强理工生"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "amber",
+          "title_html": "💬 汇率与学签基准备注（1 CAD = 4.65 CNY）：",
+          "body_html": "IRCC 魁省外生活费证明已升至 <b>CAD 23,448/年</b>，且 4 年本科毕业申 <b>3 年 PGWP</b> 须另考 <b>CLB 7</b>（IELTS General/CELPIP/PTE Core）。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    },
+    {
+      "id": "xhs-08",
+      "top_left": "07 · 决策边界",
+      "top_mid": "",
+      "title_html": "加本 4 校怎么落子？先核这 <span class=\"hl-yellow\">3 个分叉口</span><br>差一项条件，直接换路线",
+      "lead_html": "1. <b>家庭 4 年现金流上限在 150 万还是 190 万+</b>：150 万内重点看麦吉尔文理或 UBC 文理；多大与滑铁卢工程/商科务必按 180–200 万打底。<br>2. <b>孩子课程体系与高考规划</b>：普高直申 4 校均卡正式高考成绩（UBC 强制学信网认证，多大/麦吉尔加查会考）。<br>3. <b>抗压性格 vs 毕业出路</b>：不怕大二淘汰冲多大/滑铁卢 Co-op；求稳高 GPA 转硕或低生活费优先麦吉尔。",
+      "blocks": [
+        {
+          "type": "cta_box",
+          "prompt_html": "💬 准备孩子申加拿大本科，你家目前最拿不准哪一关？评论区打字母就行（5 秒对号入座）：",
+          "pill_text": "【A. 文理和工程商科差价太大怕超预算 / B. 纠结多大、UBC 还是滑铁卢 Co-op / C. 担心 1 月死线和 PAL 省证明信来不及】",
+          "examples": [
+            "📌 <b>处境 A</b>：「预算 150 万左右，想读商科或计算机，不知道麦吉尔、UBC 还是多大能不超支」",
+            "📌 <b>处境 B</b>：「担心多大 POSt 分流被刷，或者孩子去滑铁卢 Co-op 到底能不能找到带薪实习」",
+            "📌 <b>处境 C</b>：「高三走普高还是国际班，1 月 15 日前语言和个人文书怎么赶、PAL 怎么拿」"
+          ]
+        },
+        {
+          "type": "callout",
+          "accent": "green",
+          "title_html": "💬 大熙备忘（同合集连看）：",
+          "body_html": "同合集前篇已拆过《美本前50与加州转学TAG》（261120-02）与《90万澳纽本科怎么选不超支》（261210-02），建议 ⭐ 收藏三篇横向比账。"
+        }
+      ],
+      "bottom_left": "大熙教育 · 高申本专栏",
+      "bottom_right": ""
+    }
+  ]
+}
